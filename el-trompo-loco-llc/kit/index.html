@@ -46,7 +46,26 @@ video.media,.story{aspect-ratio:9/16;object-fit:cover}
 .offer li{padding:9px 0 9px 30px;border-top:1px solid var(--line);position:relative}
 .offer li::before{content:"";position:absolute;left:4px;top:17px;width:12px;height:12px;border-radius:50%;background:var(--amber);box-shadow:0 0 12px rgba(255,181,71,.7)}
 .found{background:rgba(255,181,71,.12);border:1px solid rgba(255,181,71,.45);border-radius:14px;padding:12px 14px;font-weight:600}
+.opt{padding:6px 0 4px}
+.opt+.opt{border-top:1px solid var(--line);margin-top:14px;padding-top:16px}
+.opt p{color:var(--muted);margin-top:6px}
+.more{font-size:14.5px;color:var(--muted);margin-top:14px}
+.desk{padding:4px 18px 20px}
+.desk .lead{color:var(--muted);font-size:15px;padding:12px 0 6px}
+.desk details{margin-top:10px}
+.desk summary{list-style:none;cursor:pointer;display:block;width:fit-content;max-width:85%;background:var(--cream);color:#1b140c;border-radius:18px 18px 4px 18px;padding:10px 14px;font-weight:600;font-size:15.5px;margin-left:auto}
+.desk summary::-webkit-details-marker{display:none}
+.desk summary:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+.desk details[open] summary{opacity:.85}
+.desk .a{background:#2c241c;border:1px solid var(--line);border-radius:18px 18px 18px 4px;padding:10px 14px;margin:8px 40px 0 0;font-size:15.5px}
+.desk .a small{display:block;color:var(--muted);font-size:12px;margin-top:6px}
+.desk .tap{font-size:13px;color:var(--muted);margin-top:12px}
+.notes{padding:0 20px 20px}
+.notes h2{padding:18px 0 0}
+.notes ol{margin:12px 0 0;padding-left:22px}
+.notes li{padding:6px 0;color:var(--cream);font-size:16px}
 .proof{padding:20px}
+.offer h2,.proof h2{padding:0 0 4px}
 .proof strong{display:block;font:800 40px/1 Archivo,sans-serif;color:var(--amber);margin:8px 0 6px}
 .src{font-size:12.5px;color:var(--muted);margin-top:8px}
 .cta{display:block;text-align:center;background:var(--amber);color:#1b140c;text-decoration:none;font:800 18px/1 Archivo,sans-serif;padding:18px;border-radius:16px;margin-top:26px}
@@ -69,14 +88,14 @@ video.media,.story{aspect-ratio:9/16;object-fit:cover}
 
   <section class="card rise">
     <h2>1. Short video (Reel, TikTok, Shorts)</h2>
-    <div class="prof"><img class="av" src="../img/logo-el-trompo-loco.webp" alt=""><div><b>El Trompo Loco</b><small>Springdale, AR</small></div></div>
+    <div class="prof"><img class="av" src="../img/logo-el-trompo-loco.webp" alt="" style="background:#ffffff"><div><b>El Trompo Loco</b><small>Springdale, AR</small></div></div>
     <video class="media" id="reel" src="reel.mp4" poster="poster.jpg" muted loop playsinline preload="metadata" controls></video>
     <p class="cap"><b>El Trompo Loco</b> Crispy, cheesy and made for dipping. Our special quesabirrias are on the grill at The Boardwalk Food Truck Court in Springdale. Look for the blue trailer! #Springdale #NWAeats #quesabirria #birria #foodtruck</p>
   </section>
 
   <section class="card rise">
     <h2>2. Photo post (swipe)</h2>
-    <div class="prof"><img class="av" src="../img/logo-el-trompo-loco.webp" alt=""><div><b>El Trompo Loco</b><small>Springdale, AR</small></div></div>
+    <div class="prof"><img class="av" src="../img/logo-el-trompo-loco.webp" alt="" style="background:#ffffff"><div><b>El Trompo Loco</b><small>Springdale, AR</small></div></div>
     <div class="slides" tabindex="0" aria-label="Sample carousel, swipe for more"><img src="post-1.jpg" alt="Sample post 1 for El Trompo Loco" loading="lazy" width="1080" height="1350"><img src="post-2.jpg" alt="Sample post 2 for El Trompo Loco" loading="lazy" width="1080" height="1350"><img src="post-3.jpg" alt="Sample post 3 for El Trompo Loco" loading="lazy" width="1080" height="1350"></div>
     <p class="hint">Swipe for more</p>
     <p class="cap"><b>El Trompo Loco</b> Birria, every which way: quesabirrias, BirriaRammen or the Pizza-Birria. Which one are you getting first? Tell us below. #NWAfood #SpringdaleAR #birria</p>
@@ -89,16 +108,23 @@ video.media,.story{aspect-ratio:9/16;object-fit:cover}
   </section>
 
   <section class="card offer rise">
-    <h2>What you would get</h2>
-    <h3>$299 <small>a month</small></h3>
-    <ul>
-      <li>8 short videos and 4 photo posts every month, on Instagram, Facebook and TikTok</li>
-      <li>Posted for you at the times your customers are scrolling</li>
-      <li>Messenger and Instagram auto-replies, so nobody waits on hours or location</li>
-      <li>You approve every post before it goes up</li>
-      <li>A one-page report each month: views, followers, messages</li>
-    </ul>
-    <p class="found">First month $99 for our first five Northwest Arkansas businesses. Month to month, cancel anytime.</p>
+    <h2>Want more like these?</h2>
+    <div class="opt">
+      <h3>$199 <small>one time: the Reel Pack</small></h3>
+      <p>8 more short videos and 4 photo posts made from your photos. You see every one before you pay, then they are yours to post whenever you like.</p>
+    </div>
+    <div class="opt">
+      <h3>$299 <small>a month: done for you</small></h3>
+      <ul>
+        <li>8 short videos and 4 photo posts every month, on Instagram, Facebook and TikTok</li>
+        <li>Posted for you at the times your customers are scrolling</li>
+        <li>Messenger and Instagram auto-replies for hours, location and how to book</li>
+        <li>You approve every post before it goes up</li>
+        <li>A one-page report each month: messages, views, followers and the best post</li>
+      </ul>
+    </div>
+    <p class="found">Month to month, cancel with a text. Not happy in the first 14 days? Full refund.</p>
+    <p class="more">Growth, $499 a month: 16 videos, one filming visit a month, drafted replies to your Google and Facebook reviews, and a chat assistant on your website.</p>
   </section>
 
   <section class="card proof rise">
