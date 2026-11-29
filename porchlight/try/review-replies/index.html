@@ -1,0 +1,640 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Review replies in your voice | Porchlight NWA demo</title>
+<meta name="description" content="Pick a sample review or paste your own, pick a voice, and watch a reply get drafted. Drafts only: you read and approve every reply.">
+<link rel="icon" href="../../favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--night:#17130f;--night2:#211b15;--line:#3a3027;--cream:#fff4e1;--muted:#d9cbb4;--amber:#ffb547;--ink:#1b140c;--field:#120f0c}
+*{box-sizing:border-box;margin:0}
+html{background:var(--night);color:var(--cream);-webkit-text-size-adjust:100%}
+body{font:400 17px/1.6 Figtree,system-ui,sans-serif;background:radial-gradient(1100px 620px at 50% -160px,rgba(255,181,71,.2),transparent 70%),var(--night)}
+a{color:var(--amber)}
+button,input,textarea{font:inherit;color:inherit}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,[tabindex="-1"]:focus-visible{outline:3px solid var(--cream);outline-offset:3px}
+[tabindex="-1"]:focus:not(:focus-visible){outline:none}
+[hidden]{display:none!important}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.skip{position:absolute;left:-9999px;top:10px;z-index:9;background:var(--amber);color:var(--ink);font:800 15px/1 Archivo,sans-serif;padding:12px 14px;border-radius:12px;text-decoration:none}
+.skip:focus{left:16px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 0}
+.brand{display:flex;align-items:center;gap:10px;font:800 15px/1 Archivo,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--cream);text-decoration:none}
+.brand span{color:var(--amber)}
+.brand svg{width:28px;height:28px}
+.hbtn{font:700 14px/1 Archivo,sans-serif;color:var(--cream);border:1px solid var(--line);padding:11px 14px;border-radius:12px;text-decoration:none;white-space:nowrap}
+.hbtn:hover{border-color:var(--amber)}
+
+/* intro */
+.intro{padding:18px 0 26px;display:grid;gap:28px;align-items:center}
+@media(min-width:900px){.intro{grid-template-columns:1.2fr .8fr;padding:34px 0 34px}}
+.kick{font:700 13px/1 Archivo,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--amber);margin-bottom:12px}
+h1{font:800 clamp(36px,8.6vw,64px)/1 Archivo,sans-serif;letter-spacing:-.015em}
+h1 em{font-style:normal;color:var(--amber)}
+.lede{color:var(--muted);font-size:18px;margin-top:16px;max-width:33em}
+.small{font-size:14px;color:var(--muted);margin-top:12px}
+.note{display:flex;gap:10px;align-items:flex-start;margin-top:18px;background:rgba(255,181,71,.1);border:1px solid rgba(255,181,71,.42);border-radius:14px;padding:12px 14px;font-weight:600;font-size:15.5px;line-height:1.45;max-width:34em}
+.note svg{flex:none;margin-top:2px}
+.shot{display:none}
+@media(min-width:900px){
+  .shot{display:block;position:relative;margin:0;border-radius:24px;overflow:hidden;border:1px solid var(--line);aspect-ratio:5/4;background:var(--night2)}
+  .shot img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;display:block}
+  .shot figcaption{position:absolute;left:14px;right:14px;bottom:14px;background:rgba(23,19,15,.86);border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:14px;line-height:1.4}
+  .shot b{color:var(--amber)}
+}
+
+/* demo layout */
+.demo{display:grid;gap:18px;padding:4px 0 44px}
+@media(min-width:960px){.demo{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:start;gap:22px}}
+.panel{background:var(--night2);border:1px solid var(--line);border-radius:22px;padding:18px}
+@media(min-width:600px){.panel{padding:22px}}
+fieldset{border:0;padding:0;margin:0 0 24px;min-width:0}
+legend{padding:0;margin-bottom:12px;width:100%}
+.lg{display:flex;align-items:center;gap:10px;font:800 18px/1.2 Archivo,sans-serif}
+.lg{flex-wrap:wrap}
+.lg small{flex-basis:100%;padding-left:38px;font:600 13px/1.3 Figtree,sans-serif;color:var(--muted)}
+@media(min-width:600px){.lg small{flex-basis:auto;padding-left:0;margin-left:auto;text-align:right}}
+.step{font:800 14px/1 Archivo,sans-serif;color:var(--ink);background:var(--amber);width:28px;height:28px;border-radius:50%;display:grid;place-items:center;flex:none}
+.vh{position:absolute;opacity:0;width:1px;height:1px;margin:0;pointer-events:none}
+
+/* review choices */
+.revlist{display:grid;gap:8px}
+.rev{position:relative;display:block;cursor:pointer}
+.rev .box{position:relative;display:block;border:1px solid var(--line);border-radius:16px;padding:12px 42px 12px 14px;background:rgba(23,19,15,.55);transition:border-color .15s ease,background-color .15s ease}
+.rev .box::after{content:"";position:absolute;top:14px;right:14px;width:16px;height:16px;border-radius:50%;border:2px solid #5a4a3a}
+.rev:hover .box{border-color:#5a4a3a}
+.vh:checked + .box{border-color:var(--amber);background:rgba(255,181,71,.09);box-shadow:inset 0 0 0 1px var(--amber)}
+.vh:checked + .box::after{border-color:var(--amber);background:radial-gradient(circle,var(--amber) 45%,transparent 50%);box-shadow:0 0 10px rgba(255,181,71,.6)}
+.vh:focus-visible + .box{outline:3px solid var(--cream);outline-offset:2px}
+.top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.stars{display:inline-flex;gap:2px}
+.st svg{width:15px;height:15px;display:block;fill:#4f4134}
+.st.on svg{fill:var(--amber)}
+.who{font:700 14.5px/1.2 Archivo,sans-serif}
+.bt{color:var(--muted);font-size:13px}
+.pill{font:700 10.5px/1 Archivo,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--amber);border:1px solid rgba(255,181,71,.5);border-radius:999px;padding:4px 7px}
+.txt{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:var(--muted);font-size:15px;line-height:1.45;margin-top:6px}
+.vh:checked + .box .txt{color:var(--cream)}
+.own{margin-top:10px;border:1px dashed #54453a;border-radius:16px;padding:14px}
+.f{display:block;font:700 14.5px/1.3 Archivo,sans-serif;margin:0 0 6px}
+.f span{font:400 13px Figtree,sans-serif;color:var(--muted)}
+textarea,input[type="text"]{display:block;width:100%;background:var(--field);color:var(--cream);border:1px solid var(--line);border-radius:12px;padding:12px;font:400 16px/1.5 Figtree,system-ui,sans-serif}
+textarea:focus-visible,input[type="text"]:focus-visible{outline:3px solid var(--cream);outline-offset:2px;border-color:var(--amber)}
+::placeholder{color:#a8977f;opacity:1}
+.hint{font-size:13.5px;color:var(--muted);margin:7px 0 0}
+.field{margin-top:14px}
+.starpick{margin:14px 0 0}
+.starpick legend{font:700 14.5px/1.3 Archivo,sans-serif;margin-bottom:8px}
+.err{color:#ffc2a8;font-size:14px;font-weight:600;margin-top:10px}
+.err:empty{display:none}
+
+/* pill radios: voices, business, stars */
+.voices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.vo{position:relative;display:block;cursor:pointer}
+.vo .box{display:block;height:100%;border:1px solid var(--line);border-radius:14px;padding:11px 10px;background:rgba(23,19,15,.55);transition:border-color .15s ease,background-color .15s ease}
+.vo b{display:block;font:800 15px/1.2 Archivo,sans-serif}
+.vo small{display:block;font-size:12.5px;line-height:1.35;color:var(--muted);margin-top:4px}
+@media(max-width:439px){.voices{grid-template-columns:minmax(0,1fr)}.vo .box{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:11px 14px}.vo small{margin-top:0;text-align:right}}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative;display:block;cursor:pointer}
+.chip .box{display:block;border:1px solid var(--line);border-radius:999px;padding:9px 13px;font-size:15px;line-height:1.2;background:rgba(23,19,15,.55);transition:border-color .15s ease,background-color .15s ease}
+.vo:hover .box,.chip:hover .box{border-color:#5a4a3a}
+.vo .vh:checked + .box,.chip .vh:checked + .box{border-color:var(--amber);background:rgba(255,181,71,.12);box-shadow:inset 0 0 0 1px var(--amber)}
+.chip .vh:checked + .box{color:var(--cream);font-weight:600}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--amber);color:var(--ink);border:0;border-radius:14px;padding:14px 18px;min-height:50px;font:800 16px/1.1 Archivo,sans-serif;cursor:pointer;text-align:center;transition:background-color .15s ease,border-color .15s ease}
+.btn:hover{background:#ffc366}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.ghost{background:transparent;color:var(--cream);border:1px solid var(--line)}
+.btn.ghost:hover{border-color:var(--amber)}
+.btn.wide{width:100%}
+
+/* output */
+.lbl{font:700 12px/1 Archivo,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--amber);margin-bottom:10px}
+.revcard{background:var(--cream);color:var(--ink);border-radius:16px;padding:14px 16px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.rc-head{display:flex;gap:11px;align-items:center}
+.av{width:40px;height:40px;border-radius:50%;background:#2b2118;color:var(--amber);display:grid;place-items:center;font:800 16px/1 Archivo,sans-serif;flex:none}
+.rc-name{font:800 15.5px/1.25 Archivo,sans-serif}
+.rc-meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px;color:#5b4a38;margin-top:3px}
+.revcard .st svg{fill:#d9c9ad}
+.revcard .st.on svg{fill:#d88a00}
+.revcard .pill{color:#7a4a00;border-color:#cf9a52}
+.rc-text{margin-top:10px;font-size:16px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+.rc-text.ph{color:#6b5a47;font-style:italic}
+.dhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:20px 0 8px}
+.dhead label{font:800 18px/1.2 Archivo,sans-serif}
+.drafting{display:inline-flex;gap:8px;align-items:center;font:700 13px/1 Archivo,sans-serif;color:var(--amber)}
+.drafting i{width:8px;height:8px;border-radius:50%;background:var(--amber);box-shadow:0 0 10px var(--amber);animation:pulse 1s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.35}}
+#draft{min-height:200px;resize:vertical;line-height:1.6;transition:border-color .2s ease,box-shadow .2s ease}
+.is-typing #draft{border-color:rgba(255,181,71,.65);box-shadow:0 0 0 3px rgba(255,181,71,.12)}
+.emptyd{border:1px dashed #54453a;border-radius:14px;padding:20px 16px;color:var(--muted);text-align:center;font-size:15.5px}
+.emptyd .btn{margin-top:14px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.row .btn{flex:1 1 180px}
+.status{display:flex;gap:8px;align-items:center;min-height:1.6em;margin-top:12px;font-weight:600}
+.status:empty{margin-top:0;min-height:0}
+.status.warn{color:#ffd9a0}
+.fine{font-size:14px;color:var(--muted);margin-top:8px}
+.noticed{margin-top:22px;border-top:1px solid var(--line);padding-top:16px}
+.noticed h3{font:800 17px/1.2 Archivo,sans-serif}
+ul.ticks{list-style:none;padding:0;margin:10px 0 0}
+ul.ticks li{padding:9px 0 9px 26px;border-top:1px solid var(--line);position:relative;font-size:15.5px;color:var(--muted)}
+ul.ticks li:first-child{border-top:0}
+ul.ticks li::before{content:"";position:absolute;left:3px;top:17px;width:10px;height:10px;border-radius:50%;background:var(--amber);box-shadow:0 0 10px rgba(255,181,71,.7)}
+ul.ticks b{color:var(--cream);font-weight:600}
+
+/* how and end */
+.how{border-top:1px solid var(--line);padding:42px 0}
+.how h2,.end h2{font:800 clamp(28px,6vw,42px)/1.05 Archivo,sans-serif}
+.how .grid{display:grid;gap:16px;margin-top:20px}
+@media(min-width:860px){.how .grid{grid-template-columns:1.1fr .9fr;align-items:start}}
+.how .card{background:var(--night2);border:1px solid var(--line);border-radius:20px;padding:20px}
+.how .card p{color:var(--muted)}
+.how ul.ticks li{color:var(--cream)}
+.end{border-top:1px solid var(--line);padding:42px 0 46px}
+.end .lede{margin-bottom:24px}
+.cta{display:inline-block;background:var(--amber);color:var(--ink);text-decoration:none;font:800 18px/1 Archivo,sans-serif;padding:18px 22px;border-radius:16px}
+.cta:hover{background:#ffc366}
+footer{border-top:1px solid var(--line);padding:28px 0 48px;font-size:14px;color:var(--muted)}
+
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important}
+  .drafting i{animation:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#demo">Skip to the demo</a>
+<div class="wrap">
+<header>
+  <a class="brand" href="../../" aria-label="Porchlight NWA home">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="14.5" y="1" width="3" height="5" fill="#fff4e1"/><rect x="9" y="6" width="14" height="3" rx="1.5" fill="#fff4e1"/><rect x="8" y="9.5" width="16" height="17" rx="4" fill="none" stroke="#fff4e1" stroke-width="2.2"/><ellipse cx="16" cy="18" rx="4" ry="4.8" fill="#ffb547"/><rect x="9" y="27" width="14" height="3" rx="1.5" fill="#fff4e1"/></svg>
+    Porchlight <span>NWA</span>
+  </a>
+  <a class="hbtn" href="../">All demos</a>
+</header>
+
+<main>
+<div class="intro">
+  <div>
+    <p class="kick">Demo: reviews</p>
+    <h1>Review replies in <em>your voice.</em></h1>
+    <p class="lede">Pick a review, pick how you talk, and watch a reply get drafted. Every draft thanks the person, uses their own words, never argues, and offers to make things right privately when the rating is low.</p>
+    <p class="note"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="#ffb547" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Drafts only. You read and approve every reply before it is posted.</p>
+    <p class="small">Anything you type stays in your browser. Nothing is saved or sent.</p>
+  </div>
+  <figure class="shot" aria-hidden="true">
+    <img src="../img/office-desk.webp" alt="" width="1080" height="1350">
+    <figcaption><b>After close.</b> Replies drafted and waiting for your yes, so you are not writing them at 10 pm.</figcaption>
+  </figure>
+</div>
+
+<section id="demo" class="demo" aria-labelledby="demoTitle" tabindex="-1">
+  <h2 id="demoTitle" class="sr-only">Try the review reply drafter</h2>
+
+  <div class="panel controls">
+    <fieldset>
+      <legend><span class="lg"><span class="step" aria-hidden="true">1</span>Pick a review<small>Made-up samples</small></span></legend>
+      <div class="revlist" id="revList"></div>
+      <div class="own" id="ownBox" hidden>
+        <label class="f" for="ownText">Paste a review</label>
+        <textarea id="ownText" rows="4" maxlength="1500" placeholder="Paste or type a review here" aria-describedby="ownHint ownErr"></textarea>
+        <p class="hint" id="ownHint">It stays in your browser. Nothing is saved or sent.</p>
+        <div class="field">
+          <label class="f" for="ownName">Their first name <span>(optional)</span></label>
+          <input type="text" id="ownName" maxlength="24" autocomplete="off" spellcheck="false" placeholder="Like Sam">
+        </div>
+        <fieldset class="starpick">
+          <legend>How many stars?</legend>
+          <div class="chips" id="starPick"></div>
+        </fieldset>
+        <p class="err" id="ownErr" role="alert"></p>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend><span class="lg"><span class="step" aria-hidden="true">2</span>Pick a voice</span></legend>
+      <div class="voices" id="voices"></div>
+    </fieldset>
+
+    <fieldset>
+      <legend><span class="lg"><span class="step" aria-hidden="true">3</span>Your business type<small>Shapes the closing line</small></span></legend>
+      <div class="chips" id="bizes"></div>
+    </fieldset>
+
+    <button type="button" class="btn wide" id="go">Draft a reply</button>
+  </div>
+
+  <div class="panel output" id="output">
+    <p class="lbl" id="revLbl">The review</p>
+    <article class="revcard" id="revCard" aria-labelledby="revLbl">
+      <div class="rc-head">
+        <span class="av" id="rcAv" aria-hidden="true">B</span>
+        <div>
+          <p class="rc-name" id="rcName"></p>
+          <p class="rc-meta" id="rcMeta"></p>
+        </div>
+      </div>
+      <p class="rc-text" id="rcText"></p>
+    </article>
+
+    <div id="draftWrap">
+      <div class="dhead">
+        <label for="draft" id="draftLabel">Your draft reply</label>
+        <span class="drafting" id="drafting" hidden><i aria-hidden="true"></i>Drafting</span>
+      </div>
+      <div class="emptyd" id="empty">
+        <p id="emptyText">Your draft shows up here. Pick a review and a voice, then tap Draft a reply.</p>
+        <button type="button" class="btn" id="go2">Draft a reply</button>
+      </div>
+      <div id="draftArea" hidden>
+        <textarea id="draft" rows="7" aria-describedby="draftHint" spellcheck="true"></textarea>
+        <p class="hint" id="draftHint">Change anything you like before you approve it.</p>
+        <div class="row">
+          <button type="button" class="btn" id="approve">Approve and copy</button>
+          <button type="button" class="btn ghost" id="another">Try another voice</button>
+        </div>
+        <p class="status" id="copyStatus" role="status"></p>
+      </div>
+      <p class="fine">Drafts only. You read and approve every reply before it is posted.</p>
+    </div>
+
+    <div class="noticed" id="noticedWrap" hidden>
+      <h3>What it picked up</h3>
+      <ul class="ticks" id="noticed"></ul>
+    </div>
+  </div>
+</section>
+
+<section class="how" aria-labelledby="howTitle">
+  <p class="kick">How it works</p>
+  <h2 id="howTitle">Five rules, every reply.</h2>
+  <div class="grid">
+    <ul class="ticks">
+      <li>Thank the person, by name when the review shows one.</li>
+      <li>Mention something they actually said: a staff name, what they ordered, how long they waited.</li>
+      <li>Never argue and never make excuses, even when the review stings.</li>
+      <li>Low rating? Offer to make it right offline, and leave staff names out of it.</li>
+      <li>Sign off as your team, then wait for your yes.</li>
+    </ul>
+    <div class="card">
+      <p>In this demo the drafts come from simple rules running in your browser. For a real business, AI writes the first draft, a real person at Porchlight checks it, and you approve every reply before anything is posted.</p>
+    </div>
+  </div>
+</section>
+
+<section class="end" aria-labelledby="endTitle">
+  <h2 id="endTitle">Want to see what we'd make for you?</h2>
+  <p class="lede">Start with 3 free sample posts made from your own photos. If help with review replies sounds good too, we can talk about it then.</p>
+  <a class="cta" href="sms:+15018176397">Get 3 free sample posts</a>
+  <p class="small">Or <a href="https://www.facebook.com/profile.php?id=61597113237614" target="_blank" rel="noopener">message Porchlight NWA on Facebook</a></p>
+</section>
+</main>
+
+<footer>Porchlight NWA &middot; Fayetteville, Arkansas &middot; The reviews in this demo are made up, and the drafts come from simple rules, not live AI.</footer>
+</div>
+<p class="sr-only" aria-live="polite" id="live"></p>
+
+<script src="engine.js"></script>
+<script>
+(function(){
+'use strict';
+
+/* Everything here runs in your browser. Nothing you type is saved or sent anywhere. */
+var E = window.PorchReplies;
+var RM = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : {matches:false};
+var STAR = '<svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 1.6l2.5 5.3 5.8.7-4.3 4 1.1 5.7L10 14.5l-5.1 2.8 1.1-5.7-4.3-4 5.8-.7z"/></svg>';
+var CHECK = '<svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8.5l3 3 7-7" fill="none" stroke="#ffb547" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+var PEN = '<svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20h4L19 9l-4-4L4 16v4z" fill="none" stroke="#ffb547" stroke-width="2" stroke-linejoin="round"/></svg>';
+
+function $(id){ return document.getElementById(id); }
+function el(tag, cls, text){
+  var e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text != null) e.textContent = text;
+  return e;
+}
+function starRow(n){
+  var w = el('span', 'stars');
+  w.setAttribute('aria-hidden', 'true');
+  for (var i = 1; i <= 5; i++){ var s = el('span', 'st' + (i <= n ? ' on' : '')); s.innerHTML = STAR; w.appendChild(s); }
+  return w;
+}
+function radio(name, value, checked){
+  var i = document.createElement('input');
+  i.type = 'radio'; i.name = name; i.value = value; i.className = 'vh'; i.checked = !!checked;
+  return i;
+}
+function checked(name){ var r = document.querySelector('input[name="' + name + '"]:checked'); return r ? r.value : ''; }
+function setChecked(name, value){ var r = document.querySelector('input[name="' + name + '"][value="' + value + '"]'); if (r) r.checked = true; }
+function sampleById(id){ for (var i = 0; i < E.SAMPLES.length; i++) if (E.SAMPLES[i].id === id) return E.SAMPLES[i]; return null; }
+var live = $('live');
+function announce(t){ live.textContent = ''; setTimeout(function(){ live.textContent = t; }, 60); }
+
+/* build the choices */
+var revList = $('revList');
+E.SAMPLES.forEach(function(s, i){
+  var lab = el('label', 'rev'), box = el('span', 'box'), top = el('span', 'top');
+  top.appendChild(starRow(s.stars));
+  top.appendChild(el('span', 'sr-only', s.stars + ' out of 5 stars, '));
+  top.appendChild(el('span', 'who', s.name));
+  top.appendChild(el('span', 'bt', E.BIZ[s.biz].short));
+  top.appendChild(el('span', 'pill', 'Sample'));
+  box.appendChild(top);
+  box.appendChild(el('span', 'txt', s.text));
+  lab.appendChild(radio('review', s.id, i === 0));
+  lab.appendChild(box);
+  revList.appendChild(lab);
+});
+(function(){
+  var lab = el('label', 'rev'), box = el('span', 'box'), top = el('span', 'top');
+  var ic = el('span'); ic.innerHTML = PEN; ic.style.display = 'flex';
+  top.appendChild(ic);
+  top.appendChild(el('span', 'who', 'Paste your own'));
+  box.appendChild(top);
+  box.appendChild(el('span', 'txt', 'Try a real review from your page. It stays in your browser.'));
+  lab.appendChild(radio('review', 'own', false));
+  lab.appendChild(box);
+  revList.appendChild(lab);
+})();
+
+var voices = $('voices');
+E.VOICE_ORDER.forEach(function(v, i){
+  var lab = el('label', 'vo'), box = el('span', 'box');
+  box.appendChild(el('b', null, E.VOICES[v].label));
+  box.appendChild(el('small', null, E.VOICES[v].hint));
+  lab.appendChild(radio('voice', v, i === 0));
+  lab.appendChild(box);
+  voices.appendChild(lab);
+});
+
+var bizes = $('bizes');
+Object.keys(E.BIZ).forEach(function(k){
+  var lab = el('label', 'chip');
+  lab.appendChild(radio('biz', k, k === E.SAMPLES[0].biz));
+  lab.appendChild(el('span', 'box', E.BIZ[k].label));
+  bizes.appendChild(lab);
+});
+
+var starPick = $('starPick');
+[['0', 'Let it guess'], ['5', '5'], ['4', '4'], ['3', '3'], ['2', '2'], ['1', '1']].forEach(function(o){
+  var lab = el('label', 'chip');
+  lab.appendChild(radio('ownStars', o[0], o[0] === '0'));
+  var b = el('span', 'box', o[1]);
+  if (o[0] !== '0') b.setAttribute('aria-label', o[1] + (o[1] === '1' ? ' star' : ' stars'));
+  lab.appendChild(b);
+  starPick.appendChild(lab);
+});
+
+/* dom */
+var ownBox = $('ownBox'), ownText = $('ownText'), ownName = $('ownName'), ownErr = $('ownErr');
+var rcAv = $('rcAv'), rcName = $('rcName'), rcMeta = $('rcMeta'), rcText = $('rcText');
+var draftWrap = $('draftWrap'), draftArea = $('draftArea'), draftEl = $('draft'), empty = $('empty'), emptyText = $('emptyText');
+var drafting = $('drafting'), approveBtn = $('approve'), anotherBtn = $('another'), copyStatus = $('copyStatus');
+var noticedWrap = $('noticedWrap'), noticedList = $('noticed'), output = $('output');
+
+var drafted = false, raf = 0, pending = null, doneMsg = '';
+
+function current(){
+  var v = checked('review');
+  if (v === 'own') return {source:'own', text:ownText.value.slice(0, 1500), stars:Number(checked('ownStars')) || 0, name:ownName.value};
+  var s = sampleById(v);
+  return {source:'sample', text:s.text, stars:s.stars, name:s.name.split(' ')[0], full:s.name, biz:s.biz};
+}
+
+function renderCard(a){
+  var c = current();
+  rcMeta.textContent = '';
+  if (c.source === 'sample'){
+    rcAv.textContent = c.full.charAt(0);
+    rcName.textContent = c.full;
+    rcMeta.appendChild(starRow(c.stars));
+    rcMeta.appendChild(el('span', 'sr-only', c.stars + ' out of 5 stars'));
+    rcMeta.appendChild(el('span', 'pill', 'Sample review'));
+    rcText.textContent = c.text;
+    rcText.className = 'rc-text';
+    return;
+  }
+  var nm = E.cleanName(c.name);
+  rcAv.textContent = nm ? nm.charAt(0) : '?';
+  rcName.textContent = nm || 'Your pasted review';
+  var stars = c.stars || (a ? a.stars : 0);
+  if (stars){
+    rcMeta.appendChild(starRow(stars));
+    rcMeta.appendChild(el('span', null, stars + ' of 5' + (!c.stars && a ? (a.starSource === 'text' ? ', found in the text' : ', guessed') : '')));
+  } else {
+    rcMeta.appendChild(el('span', null, 'Stars: guessed when you draft'));
+  }
+  rcMeta.appendChild(el('span', 'pill', 'Stays in your browser'));
+  if (c.text.trim()){ rcText.textContent = c.text; rcText.className = 'rc-text'; }
+  else { rcText.textContent = 'Paste a review and it shows up here.'; rcText.className = 'rc-text ph'; }
+}
+
+function renderNoticed(a, voice, name, source){
+  noticedList.textContent = '';
+  E.noticed(a, voice, name, source).forEach(function(r){
+    var li = el('li');
+    li.appendChild(el('b', null, r[0] + ': '));
+    li.appendChild(document.createTextNode(r[1]));
+    noticedList.appendChild(li);
+  });
+  noticedWrap.hidden = false;
+}
+
+function fit(growOnly){
+  var h = draftEl.scrollHeight + 2;
+  if (growOnly){ if (h > draftEl.offsetHeight) draftEl.style.height = h + 'px'; return; }
+  draftEl.style.height = 'auto';
+  draftEl.style.height = Math.max(200, draftEl.scrollHeight + 2) + 'px';
+}
+
+function setStatus(kind, text){
+  copyStatus.textContent = '';
+  copyStatus.className = 'status' + (kind ? ' ' + kind : '');
+  if (!text) return;
+  if (kind === 'ok'){ var ic = el('span'); ic.innerHTML = CHECK; ic.style.display = 'flex'; copyStatus.appendChild(ic); }
+  copyStatus.appendChild(document.createTextNode(text));
+}
+
+function stopTyping(){
+  if (raf) cancelAnimationFrame(raf);
+  raf = 0;
+}
+
+function finish(){
+  stopTyping();
+  if (pending != null){ draftEl.value = pending; pending = null; }
+  draftEl.readOnly = false;
+  draftEl.removeAttribute('aria-busy');
+  drafting.hidden = true;
+  draftWrap.classList.remove('is-typing');
+  approveBtn.disabled = false;
+  fit();
+  if (doneMsg){ announce(doneMsg); doneMsg = ''; }
+}
+
+function typeOut(text){
+  stopTyping();
+  setStatus('', '');
+  empty.hidden = true;
+  draftArea.hidden = false;
+  pending = text;
+  if (RM.matches){ finish(); return; }
+  draftEl.readOnly = true;
+  draftEl.setAttribute('aria-busy', 'true');
+  draftEl.value = '';
+  draftEl.style.height = '200px';
+  drafting.hidden = false;
+  draftWrap.classList.add('is-typing');
+  approveBtn.disabled = true;
+  var t0 = 0, dur = Math.min(2400, Math.max(1000, text.length * 8));
+  function step(now){
+    if (!t0) t0 = now;
+    var k = Math.min(text.length, Math.max(1, Math.round((now - t0) / dur * text.length)));
+    draftEl.value = text.slice(0, k);
+    fit(true);
+    if (k < text.length) raf = requestAnimationFrame(step);
+    else finish();
+  }
+  raf = requestAnimationFrame(step);
+}
+
+function showEmpty(msg){
+  stopTyping();
+  pending = null;
+  drafted = false;
+  draftEl.readOnly = false;
+  draftEl.removeAttribute('aria-busy');
+  drafting.hidden = true;
+  draftWrap.classList.remove('is-typing');
+  draftArea.hidden = true;
+  empty.hidden = false;
+  emptyText.textContent = msg;
+  noticedWrap.hidden = true;
+}
+
+function run(opts){
+  opts = opts || {};
+  var c = current();
+  if (c.source === 'own' && !c.text.trim()){
+    if (opts.fromButton){
+      ownErr.textContent = 'Paste a review first, then tap Draft a reply.';
+      ownText.focus();
+    }
+    return;
+  }
+  ownErr.textContent = '';
+  var voice = checked('voice'), biz = checked('biz');
+  var a = E.analyze(c.text, c.stars);
+  var text = E.draft(a, voice, biz, c.name);
+  renderCard(a);
+  renderNoticed(a, voice, c.name, c.source);
+  doneMsg = (opts.note || '') + 'Draft ready in the ' + E.VOICES[voice].label + ' voice. Read it, change anything, then approve.';
+  typeOut(text);
+  drafted = true;
+  if (opts.scroll && window.innerWidth < 960){
+    var r = output.getBoundingClientRect();
+    if (r.top > window.innerHeight * 0.5 || r.top < 0) output.scrollIntoView({behavior: RM.matches ? 'auto' : 'smooth', block: 'start'});
+  }
+}
+
+/* events */
+document.addEventListener('change', function(e){
+  var t = e.target;
+  if (!t || t.type !== 'radio') return;
+  if (t.name === 'review'){
+    var own = t.value === 'own';
+    ownBox.hidden = !own;
+    ownErr.textContent = '';
+    var note = '';
+    if (!own){
+      var s = sampleById(t.value);
+      if (checked('biz') !== s.biz){ setChecked('biz', s.biz); note = 'Business type set to ' + E.BIZ[s.biz].label + ' to match. '; }
+    }
+    renderCard();
+    if (own && !ownText.value.trim()){
+      if (drafted) showEmpty('Paste a review above, then tap Draft a reply.');
+      else emptyText.textContent = 'Paste a review above, then tap Draft a reply.';
+      announce('Paste your own review. A text box opened below the samples.');
+      return;
+    }
+    if (drafted) run({note: note});
+    else {
+      emptyText.textContent = 'Your draft shows up here. Pick a review and a voice, then tap Draft a reply.';
+      if (note) announce(note);
+    }
+  } else if (t.name === 'voice' || t.name === 'biz'){
+    if (drafted) run();
+  } else if (t.name === 'ownStars'){
+    renderCard();
+    if (drafted) run();
+  }
+});
+
+ownText.addEventListener('input', function(){ if (ownErr.textContent && ownText.value.trim()) ownErr.textContent = ''; renderCard(); });
+ownName.addEventListener('input', function(){ renderCard(); });
+
+$('go').addEventListener('click', function(){ run({fromButton:true, scroll:true}); });
+$('go2').addEventListener('click', function(){
+  if (checked('review') === 'own' && !ownText.value.trim()){ run({fromButton:true}); return; }
+  run({fromButton:true});
+});
+
+/* tapping the box while it types shows the whole draft right away */
+draftEl.addEventListener('pointerdown', function(){ if (pending != null) finish(); });
+draftEl.addEventListener('focus', function(){ if (pending != null) finish(); });
+draftEl.addEventListener('keydown', function(e){ if (pending != null && e.key === 'Escape') finish(); });
+draftEl.addEventListener('input', function(){ if (copyStatus.textContent) setStatus('', ''); fit(); });
+
+anotherBtn.addEventListener('click', function(){
+  var order = E.VOICE_ORDER, cur = checked('voice');
+  var next = order[(order.indexOf(cur) + 1) % order.length];
+  setChecked('voice', next);
+  run();
+});
+
+function copyText(t){
+  function legacy(){
+    return new Promise(function(res, rej){
+      var ta = document.createElement('textarea');
+      ta.value = t;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
+      document.body.removeChild(ta);
+      approveBtn.focus();
+      if (ok) res(); else rej(new Error('copy failed'));
+    });
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(t).catch(legacy);
+  return legacy();
+}
+
+approveBtn.addEventListener('click', function(){
+  if (pending != null) finish();
+  var t = draftEl.value.replace(/\s+$/, '');
+  if (!t.trim()){ setStatus('warn', 'The draft is empty. Write a reply or tap Try another voice.'); return; }
+  copyText(t).then(function(){
+    setStatus('ok', 'Copied. Nothing was posted.');
+  }, function(){
+    draftEl.focus();
+    draftEl.select();
+    setStatus('warn', 'Could not copy on this device. The reply is selected, so copy it yourself. Nothing was posted.');
+  });
+});
+
+renderCard();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,766 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>A missed call becomes a booked visit | Porchlight NWA demo</title>
+<meta name="description" content="A playable sample: a missed call turns into a text in your approved wording, the customer picks an open time, and you confirm with one tap.">
+<link rel="icon" href="../../favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--night:#17130f;--night2:#211b15;--line:#3a3027;--cream:#fff4e1;--muted:#d9cbb4;--amber:#ffb547;--ink:#1b140c;--deep:#0e0b08;--bub:#2d251d}
+*{box-sizing:border-box;margin:0}
+html{background:var(--night);color:var(--cream);-webkit-text-size-adjust:100%}
+body{font:400 17px/1.6 Figtree,system-ui,sans-serif;background:radial-gradient(1100px 620px at 50% -160px,rgba(255,181,71,.2),transparent 70%),var(--night);min-height:100vh}
+a{color:var(--amber)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--cream);outline-offset:3px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 0}
+.brand{display:flex;align-items:center;gap:10px;font:800 15px/1 Archivo,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--cream);text-decoration:none}
+.brand span{color:var(--amber)}
+.brand svg{width:28px;height:28px}
+.hbtn{font:700 14px/1 Archivo,sans-serif;color:var(--cream);border:1px solid var(--line);padding:11px 14px;border-radius:12px;text-decoration:none}
+.kick{font:700 13px/1 Archivo,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--amber);margin-bottom:12px}
+h1{font:800 clamp(34px,7.6vw,58px)/1.02 Archivo,sans-serif;letter-spacing:-.015em;max-width:13em}
+h1 em{font-style:normal;color:var(--amber)}
+h2{font:800 clamp(26px,5.6vw,38px)/1.08 Archivo,sans-serif;margin-bottom:10px}
+.lede{color:var(--muted);font-size:18px;margin-top:14px;max-width:36em}
+.intro{padding:22px 0 8px}
+.sample{display:inline-flex;align-items:center;gap:8px;margin-top:16px;font:700 13px/1 Archivo,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--amber);border:1px solid rgba(255,181,71,.45);background:rgba(255,181,71,.1);padding:9px 13px;border-radius:999px}
+.sample i{width:8px;height:8px;border-radius:50%;background:var(--amber);box-shadow:0 0 10px rgba(255,181,71,.8)}
+
+/* the demo stage */
+.demo{margin:20px 0 10px;background:var(--night2);border:1px solid var(--line);border-radius:24px;padding:16px 14px;display:grid;gap:14px;grid-template-columns:minmax(0,1fr);grid-template-areas:"cap" "tabs" "phones" "ctrl" "steps"}
+.cap{grid-area:cap}
+.stepno{font:700 12px/1 Archivo,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--amber)}
+#cap{font:700 19px/1.35 Archivo,sans-serif;margin-top:8px;min-height:4.05em}
+.demo.turn #cap{color:var(--amber)}
+.tabs{grid-area:tabs;display:flex;gap:4px;background:var(--night);border:1px solid var(--line);border-radius:14px;padding:4px}
+.tabs button{flex:1;min-height:44px;border:0;border-radius:10px;background:transparent;font:700 14px/1 Archivo,sans-serif;color:var(--muted);cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--night2);color:var(--cream);box-shadow:inset 0 0 0 1px var(--line)}
+.phones{grid-area:phones;display:flex;justify-content:center;gap:24px;min-width:0}
+.pw{margin:0;display:flex;flex-direction:column;align-items:center;gap:8px;width:100%;max-width:320px}
+.pw figcaption{font:700 12px/1 Archivo,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.phone{width:100%;height:550px;padding:7px;border-radius:34px;background:var(--deep);border:1px solid var(--line);box-shadow:0 30px 60px -30px #000,0 0 70px -24px rgba(255,181,71,.28)}
+.screen{position:relative;height:100%;border-radius:27px;overflow:hidden;background:#1c1712;display:flex;flex-direction:column}
+.sb{position:relative;z-index:5;display:flex;justify-content:space-between;padding:12px 20px 6px;font:700 12px/1 Archivo,sans-serif;color:var(--muted)}
+
+/* call screens */
+.callscr{position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:24px;text-align:center;background:radial-gradient(260px 260px at 50% 42%,rgba(255,181,71,.24),transparent 70%),#15110d;transition:opacity .35s ease,visibility 0s}
+.callscr.gone{opacity:0;visibility:hidden;transition:opacity .35s ease,visibility 0s linear .35s}
+.av{position:relative;width:84px;height:84px;border-radius:50%;display:grid;place-items:center;background:var(--night2);border:1px solid var(--line);font:800 26px/1 Archivo,sans-serif;color:var(--amber);margin:14px 0 16px}
+.av svg{width:34px;height:34px;fill:none;stroke:var(--amber);stroke-width:1.6;stroke-linejoin:round}
+.ringing::before,.ringing::after{content:"";position:absolute;inset:-1px;border-radius:50%;border:2px solid rgba(255,181,71,.55);animation:ring 1.8s ease-out infinite}
+.ringing::after{animation-delay:.9s}
+@keyframes ring{from{transform:scale(1);opacity:.9}to{transform:scale(1.75);opacity:0}}
+.ended .ringing::before,.ended .ringing::after{animation:none;opacity:0}
+.cname{font:800 20px/1.2 Archivo,sans-serif}
+.csub{font-size:13px;color:var(--muted)}
+.cstat{margin-top:8px;font:700 14px/1 Archivo,sans-serif;color:var(--amber)}
+.ended .cstat{color:var(--cream)}
+.away{margin-top:18px;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:rgba(23,19,15,.85)}
+
+/* customer: messages */
+.mhead{display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px 12px 10px;border-bottom:1px solid var(--line)}
+.mhead .av{width:36px;height:36px;font-size:13px;margin:0}
+.mhead b{font:700 13px/1.2 Archivo,sans-serif}
+.mhead span{font-size:11px;color:var(--muted)}
+.thread{flex:1;min-height:0;overflow-y:auto;list-style:none;padding:12px 12px 16px;display:flex;flex-direction:column;gap:8px;scrollbar-width:thin}
+.tstamp{align-self:center;font-size:11px;color:var(--muted)}
+.msg{max-width:88%;align-self:flex-start;background:var(--bub);border-radius:18px 18px 18px 6px;padding:9px 12px;font-size:14px;line-height:1.42;transform-origin:0 100%}
+.msg .stop{display:block;margin-top:7px;font-size:12px;color:var(--muted)}
+.msg.typing{display:flex;gap:4px;padding:13px 14px}
+.typing i{width:7px;height:7px;border-radius:50%;background:var(--muted);animation:dot 1s ease-in-out infinite}
+.typing i:nth-child(2){animation-delay:.15s}
+.typing i:nth-child(3){animation-delay:.3s}
+@keyframes dot{50%{opacity:.25}}
+.link{display:block;width:100%;margin-top:8px;text-align:left;border:1px solid var(--line);background:#1a1511;border-radius:12px;padding:9px 11px;cursor:pointer;transition:border-color .2s}
+.link:disabled{cursor:default}
+.link:hover:enabled{border-color:var(--amber)}
+.link b{display:block;font:800 13px/1.25 Archivo,sans-serif;color:var(--amber)}
+.link span{display:block;font-size:12px;color:var(--muted)}
+.scrim{position:absolute;inset:0;z-index:2;background:rgba(0,0,0,.5);opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s linear .3s}
+.sheet-open .scrim{opacity:1;visibility:visible;transition:opacity .3s,visibility 0s}
+.sheet{position:absolute;left:0;right:0;bottom:0;z-index:3;background:#261f18;border-top:1px solid var(--line);border-radius:22px 22px 0 0;padding:10px 16px 18px;transform:translateY(105%);visibility:hidden;transition:transform .4s cubic-bezier(.2,.8,.2,1),visibility 0s linear .4s;box-shadow:0 -20px 40px rgba(0,0,0,.5)}
+.sheet.open{transform:none;visibility:visible;transition:transform .4s cubic-bezier(.2,.8,.2,1),visibility 0s}
+.grab{width:40px;height:4px;border-radius:2px;background:var(--line);margin:0 auto 12px}
+.sheet h3{font:800 18px/1.2 Archivo,sans-serif}
+.sheet .sub{font-size:12.5px;line-height:1.4;color:var(--muted);margin:4px 0 12px}
+.slots{display:grid;gap:8px}
+.slot{min-height:48px;border-radius:14px;border:1px solid var(--line);background:var(--night);font:700 15px/1.2 Archivo,sans-serif;text-align:left;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;cursor:pointer;transition:border-color .2s,background-color .2s,opacity .2s}
+.slot small{font:600 12px/1 Figtree,sans-serif;color:var(--amber)}
+.slot:hover:enabled{border-color:var(--amber)}
+.slot:disabled{cursor:default}
+.is-sent .slot:not(.picked){opacity:.45}
+.slot.picked{background:var(--amber);color:var(--ink);border-color:var(--amber)}
+.slot.picked small{color:var(--ink)}
+.sheet .alt{font-size:12px;color:var(--muted);margin-top:10px}
+.sent{display:none;gap:8px;align-items:flex-start;margin-top:10px;background:rgba(255,181,71,.12);border:1px solid rgba(255,181,71,.45);border-radius:12px;padding:10px 12px;font-size:13px;font-weight:600;line-height:1.35}
+.sent svg{width:18px;height:18px;flex:none;margin-top:1px}
+.is-sent .sent{display:flex}
+.is-sent .alt{display:none}
+
+/* owner: phone home */
+.job{display:flex;gap:10px;align-items:center;margin:4px 12px 10px;padding:10px 12px;border-radius:14px;background:var(--night2);border:1px solid var(--line);font-size:12.5px;line-height:1.3;color:var(--muted)}
+.job svg{width:20px;height:20px;flex:none;fill:none;stroke:var(--amber);stroke-width:1.6;stroke-linejoin:round}
+.job b{display:block;font:800 13px/1.25 Archivo,sans-serif;color:var(--cream)}
+.notes{list-style:none;padding:0 12px;display:grid;gap:6px}
+.note{display:flex;gap:10px;align-items:center;min-width:0;padding:8px 11px;border-radius:12px;background:#262019;font-size:12px;line-height:1.3;color:var(--muted);transition:opacity .3s ease,transform .3s ease}
+.note.off{opacity:0;transform:translateY(-6px);visibility:hidden}
+.note svg{width:16px;height:16px;flex:none;fill:none;stroke:var(--amber);stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+.note > span{min-width:0}
+.note b{display:block;font:700 12.5px/1.25 Archivo,sans-serif;color:var(--cream)}
+.note .q{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.reqwrap{position:relative;margin:10px 12px 0;min-height:158px;border:1px dashed var(--line);border-radius:16px}
+.reqwrap .ph{position:absolute;inset:0;display:grid;place-items:center;padding:12px;font-size:12.5px;color:var(--muted);text-align:center}
+.req{position:relative;z-index:1;margin:-1px;padding:12px 14px;border-radius:16px;background:#2a2119;border:1px solid rgba(255,181,71,.55);box-shadow:0 0 28px -8px rgba(255,181,71,.5);opacity:0;transform:translateY(8px) scale(.98);visibility:hidden;transition:opacity .35s ease,transform .35s cubic-bezier(.2,.8,.2,1),visibility 0s linear .35s}
+.req.show{opacity:1;transform:none;visibility:visible;transition:opacity .35s ease,transform .35s cubic-bezier(.2,.8,.2,1),visibility 0s}
+.req .lbl{font:700 11px/1 Archivo,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--amber)}
+.req .big{font:800 20px/1.15 Archivo,sans-serif;margin:7px 0 4px}
+.req .rn{font-size:12.5px;color:var(--muted);line-height:1.35}
+.cfm{margin-top:10px;width:100%;min-height:46px;border:0;border-radius:12px;background:var(--amber);color:var(--ink);font:800 15px/1 Archivo,sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:background-color .2s,color .2s}
+.cfm svg{width:18px;height:18px;display:none}
+.cfm:disabled{cursor:default}
+.cfm.done{background:transparent;color:var(--amber);box-shadow:inset 0 0 0 1px rgba(255,181,71,.55)}
+.cfm.done svg{display:block}
+.cal{margin:auto 12px 12px;padding:10px 12px;border-radius:14px;background:var(--night);border:1px solid var(--line)}
+.cal h4{font:700 11px/1 Archivo,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.cgrid{display:grid;grid-template-columns:30px repeat(3,minmax(0,1fr));gap:5px;align-items:center}
+.cgrid .hd{font-size:10.5px;color:var(--muted);text-align:center}
+.cgrid .dy{font:700 11px/1 Archivo,sans-serif;color:var(--muted)}
+.cell{height:30px;border-radius:8px;display:grid;place-items:center;font:700 11px/1 Archivo,sans-serif;transition:background-color .3s,color .3s,border-color .3s}
+.cell.busy{background:#2a231c;color:var(--muted)}
+.cell.open{border:1px dashed rgba(255,181,71,.6);color:var(--amber)}
+.cell.held{border:1.5px solid var(--amber);color:var(--amber);background:rgba(255,181,71,.14)}
+.cell.booked{background:var(--amber);color:var(--ink)}
+.cal p{font-size:11px;color:var(--muted);margin-top:8px;line-height:1.35}
+
+/* taps and your-turn hints */
+.tapped{box-shadow:0 0 0 3px var(--cream)}
+.yourturn{box-shadow:0 0 0 3px var(--amber);animation:nudge 1.3s ease-in-out infinite}
+@keyframes nudge{50%{box-shadow:0 0 0 6px rgba(255,181,71,.35)}}
+
+/* controls */
+.ctrl{grid-area:ctrl;display:flex;flex-wrap:wrap;align-items:center;gap:12px 14px}
+.pp{width:52px;height:52px;flex:none;border-radius:50%;border:0;background:var(--amber);color:var(--ink);display:grid;place-items:center;cursor:pointer;box-shadow:0 0 22px rgba(255,181,71,.35)}
+.pp svg{width:22px;height:22px}
+.scrub{position:relative;flex:1;min-width:170px}
+.scrub input{-webkit-appearance:none;appearance:none;display:block;width:100%;height:32px;background:transparent;cursor:pointer;margin:0}
+.scrub input::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--amber) var(--p,0%),var(--line) var(--p,0%))}
+.scrub input::-moz-range-track{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--amber) var(--p,0%),var(--line) var(--p,0%))}
+.scrub input::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:20px;height:20px;margin-top:-7px;border-radius:50%;background:var(--cream);box-shadow:0 0 0 4px rgba(255,181,71,.35)}
+.scrub input::-moz-range-thumb{width:20px;height:20px;border:0;border-radius:50%;background:var(--cream);box-shadow:0 0 0 4px rgba(255,181,71,.35)}
+.scrub input:focus-visible{outline:3px solid var(--cream);outline-offset:4px;border-radius:8px}
+.marks{position:absolute;left:0;right:0;top:50%;height:0;pointer-events:none}
+.marks i{position:absolute;top:-7px;width:2px;height:14px;margin-left:-1px;border-radius:1px;background:rgba(255,244,225,.35)}
+.mode{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 16px 0 8px;border:1px solid var(--line);border-radius:999px;background:var(--night);font:700 14px/1 Archivo,sans-serif;cursor:pointer}
+.mode .sw{position:relative;width:38px;height:24px;border-radius:12px;background:var(--line);transition:background-color .2s}
+.mode .sw::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:var(--cream);transition:transform .2s}
+.mode[aria-pressed=true] .sw{background:var(--amber)}
+.mode[aria-pressed=true] .sw::after{transform:translateX(14px);background:var(--ink)}
+.tip{flex-basis:100%;font-size:14px;color:var(--muted)}
+.steps{grid-area:steps;list-style:none;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+.steps button{width:100%;min-height:44px;display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 2px;border:0;border-radius:12px;background:transparent;color:var(--muted);cursor:pointer;font:600 12px/1.2 Figtree,sans-serif;text-align:center}
+.steps .n{width:28px;height:28px;flex:none;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);font:800 13px/1 Archivo,sans-serif;color:var(--cream);transition:background-color .25s,color .25s}
+.steps .done .n{background:rgba(255,181,71,.16);border-color:rgba(255,181,71,.5)}
+.steps [aria-current=step]{color:var(--cream)}
+.steps [aria-current=step] .n{background:var(--amber);border-color:var(--amber);color:var(--ink);box-shadow:0 0 14px rgba(255,181,71,.6)}
+.steps .lg{display:none}
+.steps button:hover .n{border-color:var(--amber)}
+.scripted{font-size:14px;color:var(--muted);margin:6px 2px 0}
+
+@media (max-width:759px){
+  .pw figcaption{display:none}
+  .demo[data-view=c] .pw-o,.demo[data-view=o] .pw-c{display:none}
+}
+@media (min-width:760px){
+  .tabs{display:none}
+  .demo{padding:20px}
+  .pw{width:300px}
+  .phone{height:570px}
+}
+@media (min-width:1024px){
+  .demo{grid-template-columns:auto minmax(0,1fr);grid-template-areas:"phones cap" "phones steps" "ctrl ctrl";grid-template-rows:auto 1fr auto;column-gap:30px;row-gap:16px;align-items:start;padding:22px}
+  .pw{width:290px}
+  .phone{height:584px}
+  .cap{padding-top:26px}
+  #cap{font-size:22px;min-height:5.4em}
+  .steps{grid-template-columns:1fr;gap:4px}
+  .steps button{flex-direction:row;text-align:left;padding:10px 12px;font-size:15px;gap:12px}
+  .steps [aria-current=step]{background:rgba(255,181,71,.08)}
+  .steps .sh{display:none}
+  .steps .lg{display:block}
+}
+
+/* sections below the demo */
+section{padding:42px 0;border-top:1px solid var(--line)}
+.after{margin-top:34px}
+.grid{display:grid;gap:16px;margin-top:20px}
+@media(min-width:760px){.grid.three{grid-template-columns:repeat(3,1fr)}.grid.two{grid-template-columns:repeat(2,1fr)}}
+.card{background:var(--night2);border:1px solid var(--line);border-radius:20px;padding:22px}
+.card h3,.card .h3{font:800 22px/1.15 Archivo,sans-serif;margin:0 0 8px}
+.muted{color:var(--muted)}
+.card label{display:block;font:700 14px/1.2 Archivo,sans-serif;margin:16px 0 8px}
+textarea{display:block;width:100%;min-height:96px;resize:vertical;background:var(--night);color:var(--cream);border:1px solid var(--line);border-radius:12px;padding:12px;font:400 16px/1.45 Figtree,sans-serif}
+textarea:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.wrow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:10px}
+.count{font-size:14px;color:var(--muted)}
+.ghost{display:inline-flex;align-items:center;min-height:44px;background:transparent;color:var(--cream);font:700 14px/1 Archivo,sans-serif;padding:0 14px;border-radius:12px;border:1px solid var(--line);cursor:pointer}
+.ghost:hover{border-color:var(--amber)}
+.check{margin-top:10px;font-weight:600;font-size:15px}
+.check.ok{color:var(--muted)}
+.check.warn{color:var(--amber)}
+.fine{font-size:14px;color:var(--muted);margin-top:8px}
+ul.ticks{list-style:none;padding:0;margin:14px 0 0}
+ul.ticks li{padding:10px 0 10px 28px;border-top:1px solid var(--line);position:relative}
+ul.ticks li::before{content:"";position:absolute;left:3px;top:19px;width:11px;height:11px;border-radius:50%;background:var(--amber);box-shadow:0 0 10px rgba(255,181,71,.7)}
+.card p + p{margin-top:8px}
+footer{border-top:1px solid var(--line);padding:40px 0 50px}
+.fcta{max-width:40em}
+.cta{display:inline-block;margin-top:18px;background:var(--amber);color:var(--ink);text-decoration:none;font:800 18px/1 Archivo,sans-serif;padding:18px 22px;border-radius:16px}
+.fb{margin-top:12px;color:var(--muted)}
+footer .fine{margin-top:28px}
+
+.instant,.instant *,.instant *::before,.instant *::after{transition:none !important}
+.demo.paused .ringing::before,.demo.paused .ringing::after,.demo.paused .typing i{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none !important;transition:none !important}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <a class="brand" href="../../" aria-label="Porchlight NWA home">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="14.5" y="1" width="3" height="5" fill="#fff4e1"/><rect x="9" y="6" width="14" height="3" rx="1.5" fill="#fff4e1"/><rect x="8" y="9.5" width="16" height="17" rx="4" fill="none" stroke="#fff4e1" stroke-width="2.2"/><ellipse cx="16" cy="18" rx="4" ry="4.8" fill="#ffb547"/><rect x="9" y="27" width="14" height="3" rx="1.5" fill="#fff4e1"/></svg>
+    Porchlight <span>NWA</span>
+  </a>
+  <a class="hbtn" href="../">All demos</a>
+</header>
+
+<main id="top">
+<div class="intro">
+  <p class="kick">Demo · Missed calls</p>
+  <h1>A missed call becomes a <em>booked visit</em></h1>
+  <p class="lede">Here is what happens when a customer calls while you are on a job. Press play, pause, drag the timeline, or tap the choices yourself.</p>
+  <p class="sample"><i aria-hidden="true"></i>Sample: Cold Creek Heating and Air</p>
+</div>
+
+<div class="demo paused" id="demo" role="region" aria-label="Missed call demo" data-view="o">
+  <div class="cap">
+    <p class="stepno" id="stepno">Step 1 of 5</p>
+    <p id="cap" aria-live="polite">6:52 PM. You are under a house on a no-heat call when your business line rings.</p>
+  </div>
+
+  <div class="tabs" role="group" aria-label="Which phone to show">
+    <button type="button" data-v="c" aria-pressed="false">Customer's phone</button>
+    <button type="button" data-v="o" aria-pressed="true">Your phone</button>
+  </div>
+
+  <div class="phones">
+    <figure class="pw pw-c">
+      <figcaption>Your customer's phone</figcaption>
+      <div class="phone" role="group" aria-label="Customer's phone, sample">
+        <div class="screen" id="scrC">
+          <div class="sb"><span class="clk">6:52 PM</span><span>Customer</span></div>
+          <div class="callscr" id="callC">
+            <div class="av ringing" aria-hidden="true">CC</div>
+            <p class="cname">Cold Creek Heating and Air</p>
+            <p class="csub">Sample business</p>
+            <p class="cstat" id="callStat">Calling...</p>
+          </div>
+          <div class="mhead"><div class="av" aria-hidden="true">CC</div><b>Cold Creek (Sample)</b><span>Text message</span></div>
+          <ol class="thread" id="thread" aria-label="Texts from Cold Creek"><li class="tstamp">Today 6:53 PM</li></ol>
+          <div class="scrim" aria-hidden="true"></div>
+          <div class="sheet" id="sheet" role="group" aria-label="Cold Creek booking page" aria-hidden="true">
+            <div class="grab" aria-hidden="true"></div>
+            <h3>Pick a visit time</h3>
+            <p class="sub">Cold Creek Heating and Air (Sample) · open times from the owner's calendar</p>
+            <div class="slots" role="group" aria-label="Open times">
+              <button type="button" class="slot" data-k="a" disabled>Tue 8 to 10 AM<small>Open</small></button>
+              <button type="button" class="slot" data-k="b" disabled>Tue 1 to 3 PM<small>Open</small></button>
+              <button type="button" class="slot" data-k="c" disabled>Wed 10 AM to 12 PM<small>Open</small></button>
+            </div>
+            <p class="alt">Rather talk? Reply CALL to the text and they will call you back.</p>
+            <p class="sent"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="sentTxt"></span></p>
+          </div>
+        </div>
+      </div>
+    </figure>
+
+    <figure class="pw pw-o">
+      <figcaption>Your phone</figcaption>
+      <div class="phone" role="group" aria-label="Owner's phone, sample">
+        <div class="screen">
+          <div class="sb"><span class="clk">6:52 PM</span><span>Owner</span></div>
+          <div class="callscr" id="callO">
+            <p class="csub">Cold Creek business line</p>
+            <div class="av ringing" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5.5 3.5h3.2l1.6 4.3-2.1 1.3a10 10 0 0 0 5.7 5.7l1.3-2.1 4.3 1.6v3.2a1.7 1.7 0 0 1-1.8 1.7C10.4 18.6 5.4 13.6 3.8 5.3a1.7 1.7 0 0 1 1.7-1.8z"/></svg></div>
+            <p class="cname">(479) 555-0142</p>
+            <p class="cstat">Incoming call</p>
+            <p class="csub away">You are on a job. No one is free to answer.</p>
+          </div>
+          <p class="job"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3.6a4.6 4.6 0 0 0-5.6 5.9l-6 6a1.9 1.9 0 0 0 2.7 2.7l6-6A4.6 4.6 0 0 0 18 6.6l-2.6 2.6-2.4-.5-.5-2.4z"/></svg><span><b>On a job</b>No-heat call, Sample Rd.</span></p>
+          <ul class="notes">
+            <li class="note off" id="nMiss"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.6 3h2.7l1.3 3.6-1.8 1.1a8.3 8.3 0 0 0 4.7 4.7l1.1-1.8 3.6 1.3v2.7a1.4 1.4 0 0 1-1.5 1.4C8.6 15.5 4.5 11.4 3.2 4.5A1.4 1.4 0 0 1 4.6 3zM12 3.5l4 4m0-4l-4 4"/></svg><span><b>Missed call · 6:52 PM</b>(479) 555-0142</span></li>
+            <li class="note off" id="nSent"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4h12a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H9l-4 3v-3H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z"/></svg><span><b>Auto text sent · 6:53 PM</b><span class="q" id="nQ"></span></span></li>
+          </ul>
+          <div class="reqwrap">
+            <p class="ph" aria-hidden="true">Visit requests show up here</p>
+            <div class="req" id="req">
+              <p class="lbl" id="reqLbl">Visit request · 6:55 PM</p>
+              <p class="big" id="reqSlot">Tue 1 to 3 PM</p>
+              <p class="rn" id="reqNote"></p>
+              <button type="button" class="cfm" id="cfm" disabled><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="cfmTxt">Confirm</span></button>
+            </div>
+          </div>
+          <div class="cal">
+            <h4>Your calendar</h4>
+            <div class="cgrid">
+              <span></span><span class="hd">8 to 10</span><span class="hd">10 to 12</span><span class="hd">1 to 3</span>
+              <span class="dy">Tue</span>
+              <span class="cell open" data-c="a"><span class="sr-only">Tuesday 8 to 10 AM: </span><span class="v">Open</span></span>
+              <span class="cell busy"><span class="sr-only">Tuesday 10 AM to 12 PM: </span>Job</span>
+              <span class="cell open" data-c="b"><span class="sr-only">Tuesday 1 to 3 PM: </span><span class="v">Open</span></span>
+              <span class="dy">Wed</span>
+              <span class="cell busy"><span class="sr-only">Wednesday 8 to 10 AM: </span>Job</span>
+              <span class="cell open" data-c="c"><span class="sr-only">Wednesday 10 AM to 12 PM: </span><span class="v">Open</span></span>
+              <span class="cell busy"><span class="sr-only">Wednesday 1 to 3 PM: </span>Job</span>
+            </div>
+            <p>Only open times are offered. Jobs you already have stay blocked.</p>
+          </div>
+        </div>
+      </div>
+    </figure>
+  </div>
+
+  <div class="ctrl">
+    <button type="button" class="pp" id="pp" aria-label="Play demo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></button>
+    <div class="scrub">
+      <input type="range" id="range" min="0" max="18500" step="100" value="0" aria-label="Demo timeline">
+      <div class="marks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+    <button type="button" class="mode" id="mode" aria-pressed="false"><span class="sw" aria-hidden="true"></span>I'll make the choices</button>
+    <p class="tip" id="tip">Tap the link, a time, or Confirm yourself whenever they show up.</p>
+  </div>
+
+  <ol class="steps" id="steps" aria-label="Jump to a step">
+    <li><button type="button" data-i="0"><span class="n">1</span><span class="sh">Missed call</span><span class="lg">Missed call at 6:52 PM</span></button></li>
+    <li><button type="button" data-i="1"><span class="n">2</span><span class="sh">Auto text</span><span class="lg">Text goes out in your wording</span></button></li>
+    <li><button type="button" data-i="2"><span class="n">3</span><span class="sh">Picks a time</span><span class="lg">Customer picks an open time</span></button></li>
+    <li><button type="button" data-i="3"><span class="n">4</span><span class="sh">You confirm</span><span class="lg">You confirm with one tap</span></button></li>
+    <li><button type="button" data-i="4"><span class="n">5</span><span class="sh">Booked</span><span class="lg">Customer gets the confirmation</span></button></li>
+  </ol>
+</div>
+<p class="scripted">This demo is scripted. Nothing here sends a real text or touches a real calendar.</p>
+<noscript><p class="scripted">The demo needs JavaScript to play. The notes below still apply.</p></noscript>
+
+<section class="after">
+  <div class="grid two">
+    <div class="card">
+      <p class="kick">Try your wording</p>
+      <h2 class="h3">You approve the first text once</h2>
+      <p class="muted">Change it here and the demo uses your words right away.</p>
+      <label for="wording">First text after a missed call</label>
+      <textarea id="wording" rows="3" maxlength="140" aria-describedby="wfixed wlocal"></textarea>
+      <div class="wrow"><span class="count" id="wcount"></span><button type="button" class="ghost" id="wreset">Use the sample wording</button></div>
+      <p class="check ok" id="wcheck" aria-live="polite"></p>
+      <p class="fine" id="wfixed">Always added after your words: the link to pick a time and "Reply STOP to opt out."</p>
+      <p class="fine" id="wlocal">What you type here stays in your browser.</p>
+    </div>
+    <div class="card">
+      <p class="kick">The honest part</p>
+      <h2 class="h3">Before anything sends</h2>
+      <ul class="ticks">
+        <li>Business texting needs carrier registration (A2P 10DLC). We set that up with you before anything sends.</li>
+        <li>Every first text names your business and says Reply STOP to opt out.</li>
+        <li>We do not set up AI voice calls to your customers.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <p class="kick">Ground rules</p>
+  <h2>What it does, and what it leaves to you</h2>
+  <div class="grid three">
+    <div class="card"><h3>Only real open times</h3><p class="muted">It offers the times that are open on your calendar, and only those. Jobs you already have stay blocked.</p></div>
+    <div class="card"><h3>Nothing books without you</h3><p class="muted">A picked time is held, not booked. One tap confirms it, or you call them back instead.</p></div>
+    <div class="card"><h3>No prices, no guesses</h3><p class="muted">The texts never quote a price or guess what is wrong with the system. That stays with you.</p></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="fcta">
+    <h2>Curious what this looks like for your business?</h2>
+    <p class="muted">Start with 3 free sample posts made from your own photos, and ask us about missed-call texts anytime.</p>
+    <a class="cta" href="sms:+15018176397">Get 3 free sample posts</a>
+    <p class="fb">Or <a href="https://www.facebook.com/profile.php?id=61597113237614" target="_blank" rel="noopener">message Porchlight NWA on Facebook</a>.</p>
+  </div>
+  <p class="fine">Porchlight NWA · Fayetteville, Arkansas · Cold Creek Heating and Air is a made-up sample business.</p>
+</footer>
+</div>
+
+<script>
+/* Missed call demo. The whole story is a list of timed beats. The state at any moment is
+   "start fresh, then apply every beat up to now", so play, pause, scrub and jumps all agree. */
+(function () {
+  "use strict";
+  var mq = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
+  function rm() { return !!(mq && mq.matches); }
+  function $(id) { return document.getElementById(id); }
+  function all(sel, root) { return [].slice.call((root || document).querySelectorAll(sel)); }
+
+  var demo = $("demo");
+  if (!demo) return;
+
+  var PH = "(479) 555-0142";
+  var SAMPLE = "Sorry we missed you! This is Cold Creek. Want us to call you back, or pick a time here?";
+  var SLOT = {
+    a: { s: "Tue 8 to 10 AM", l: "Tuesday, 8 to 10 AM" },
+    b: { s: "Tue 1 to 3 PM", l: "Tuesday, 1 to 3 PM" },
+    c: { s: "Wed 10 AM to 12 PM", l: "Wednesday, 10 AM to 12 PM" }
+  };
+  var AUTO = "b", END = 18500;
+  var STEPS = [
+    { t: 0, name: "Missed call at 6:52 PM" },
+    { t: 3800, name: "Text goes out in your wording" },
+    { t: 6800, name: "Customer picks an open time" },
+    { t: 11600, name: "You confirm with one tap" },
+    { t: 15400, name: "Customer gets the confirmation" }
+  ];
+  var CAP = {
+    ring: "6:52 PM. You are under a house on a no-heat call when your business line rings.",
+    missed: "Nobody can pick up, and the caller hangs up without leaving a voicemail.",
+    text: "Within a minute, they get a text in the wording you approved.",
+    link: "They tap the link to see when you can come out.",
+    slots: "These are the three times that are really open on your calendar.",
+    req: "You get one text with the time filled in. One tap confirms it.",
+    done: "Booked. It is on your calendar, and you did not type a thing.",
+    conf: "They get the confirmation right away, and you keep working."
+  };
+  var TURN = {
+    link: "Your turn: tap the link in the text, as the customer.",
+    pick: "Your turn: pick a time, as the customer.",
+    confirm: "Your turn: tap Confirm, as the owner."
+  };
+  var ICON = {
+    play: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>',
+    pause: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z" fill="currentColor"/></svg>',
+    replay: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 12a6.5 6.5 0 1 0 2-4.7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M6.6 3.6v4.3h4.3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+  };
+
+  var E = {
+    cap: $("cap"), stepno: $("stepno"), callC: $("callC"), callStat: $("callStat"), callO: $("callO"),
+    scrC: $("scrC"), thread: $("thread"), sheet: $("sheet"), sentTxt: $("sentTxt"),
+    nMiss: $("nMiss"), nSent: $("nSent"), nQ: $("nQ"), req: $("req"), reqLbl: $("reqLbl"),
+    reqSlot: $("reqSlot"), reqNote: $("reqNote"), cfm: $("cfm"), cfmTxt: $("cfmTxt"),
+    pp: $("pp"), range: $("range"), mode: $("mode"), tip: $("tip"),
+    w: $("wording"), wcount: $("wcount"), wcheck: $("wcheck"), wreset: $("wreset")
+  };
+  var clocks = all(".clk", demo), slots = all(".slot", demo), cells = all(".cell[data-c]", demo);
+  var tabs = all(".tabs button", demo), stepBtns = all("#steps button", demo);
+
+  /* ---------- the story ---------- */
+  function fresh() {
+    return {
+      clk: "6:52 PM", focus: "o", cap: CAP.ring, step: 0, tap: null, pick: null,
+      c: { screen: "call", call: "calling", sheet: "closed", linkLive: false },
+      msgs: [],
+      o: { ring: true, missed: false, sent: false, req: "none" },
+      cal: { a: "open", b: "open", c: "open" }
+    };
+  }
+  var BEATS = [
+    [0, function () {}],
+    [2800, function (s) { s.c.call = "none"; s.o.ring = false; s.o.missed = true; s.cap = CAP.missed; }],
+    [3800, function (s) { s.c.screen = "msgs"; s.msgs = ["typing"]; s.clk = "6:53 PM"; s.focus = "c"; s.step = 1; s.cap = CAP.text; }],
+    [5000, function (s) { s.msgs = ["b1"]; s.o.sent = true; s.c.linkLive = true; }],
+    [6800, function (s) { s.tap = "link"; s.step = 2; s.cap = CAP.link; }],
+    [7400, function (s) { s.tap = null; s.c.linkLive = false; s.c.sheet = "open"; s.cap = CAP.slots; }],
+    [9600, function (s) { s.tap = "slot-" + (chosen || AUTO); }],
+    [10200, function (s) {
+      s.tap = null; s.pick = chosen || AUTO; s.c.sheet = "sent"; s.cal[s.pick] = "held"; s.clk = "6:55 PM";
+      s.cap = "They pick " + SLOT[s.pick].s + ". It is held for them, not booked yet.";
+    }],
+    [11600, function (s) { s.c.sheet = "closed"; s.o.req = "open"; s.focus = "o"; s.step = 3; s.cap = CAP.req; }],
+    [13800, function (s) { s.tap = "confirm"; s.clk = "6:58 PM"; }],
+    [14400, function (s) { s.tap = null; s.o.req = "done"; s.cal[s.pick] = "booked"; s.clk = "6:58 PM"; s.cap = CAP.done; }],
+    [15400, function (s) { s.msgs = ["b1", "typing"]; s.focus = "c"; s.step = 4; s.cap = CAP.conf; }],
+    [16400, function (s) { s.msgs = ["b1", "b2"]; }]
+  ];
+  /* in "I'll make the choices" mode the clock stops just before each of these and waits */
+  var GATES = [
+    { id: "link", t: 6700, ok: function () { return st.c.linkLive; } },
+    { id: "pick", t: 9500, ok: function () { return st.c.sheet === "open"; } },
+    { id: "confirm", t: 13700, ok: function () { return st.o.req === "open"; } }
+  ];
+  var JUMP = { link: 7400, slot: 10200, confirm: 14400 };
+
+  var st = fresh(), nb = 0, clock = 0, playing = false, last = 0, raf = 0;
+  var chosen = null, turn = null, waitMode = false, skipped = {}, touched = false, wasPlaying = false;
+  var wording = SAMPLE, lastTap = null, lastFocus = null, override = null, lastVT = "";
+
+  function txt() { var v = wording.replace(/\s+/g, " ").trim(); return v || SAMPLE; }
+  function linkBtn() { return E.thread.querySelector(".link"); }
+
+  /* ---------- drawing the current state ---------- */
+  function msgHTML(k) {
+    if (k === "typing") return '<i></i><i></i><i></i><span class="sr-only">Cold Creek is typing</span>';
+    if (k === "b1") return '<span class="sr-only">Cold Creek: </span><span class="wtext"></span><button type="button" class="link"><b>Pick a visit time</b><span>Cold Creek Heating and Air · open times</span></button><span class="stop">Reply STOP to opt out.</span>';
+    return '<span class="sr-only">Cold Creek: </span><span class="ctext"></span>';
+  }
+  function fillMsg(li, k) {
+    if (k === "b1") {
+      li.querySelector(".wtext").textContent = txt();
+      li.querySelector(".link").disabled = !st.c.linkLive;
+    } else if (k === "b2") {
+      li.querySelector(".ctext").textContent = "You're booked with Cold Creek for " + SLOT[st.pick || AUTO].l + ". We'll text when the tech is on the way. Reply here if you need to change it.";
+    }
+  }
+  function renderThread(anim) {
+    var want = st.msgs, have = {};
+    all("li[data-k]", E.thread).forEach(function (li) {
+      var k = li.getAttribute("data-k");
+      if (want.indexOf(k) < 0) E.thread.removeChild(li); else have[k] = li;
+    });
+    want.forEach(function (k) {
+      var li = have[k];
+      if (!li) {
+        li = document.createElement("li");
+        li.className = "msg" + (k === "typing" ? " typing" : "");
+        li.setAttribute("data-k", k);
+        li.innerHTML = msgHTML(k);
+        E.thread.appendChild(li);
+        if (anim && li.animate) li.animate([{ opacity: 0, transform: "translateY(10px) scale(.96)" }, { opacity: 1, transform: "none" }], { duration: 320, easing: "cubic-bezier(.2,.8,.2,1)" });
+      }
+      fillMsg(li, k);
+    });
+    E.thread.scrollTop = E.thread.scrollHeight;
+  }
+  function tapTarget(t) {
+    if (!t) return null;
+    if (t === "link") return linkBtn();
+    if (t === "confirm") return E.cfm;
+    return demo.querySelector('.slot[data-k="' + t.slice(5) + '"]');
+  }
+  function setView(v) {
+    demo.setAttribute("data-view", v);
+    tabs.forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-v") === v ? "true" : "false"); });
+  }
+  function renderCtrl() {
+    E.range.value = clock;
+    E.range.style.setProperty("--p", (clock / END * 100).toFixed(2) + "%");
+    var vt = "Step " + (st.step + 1) + " of 5, " + STEPS[st.step].name + ", " + st.clk;
+    if (vt !== lastVT) { E.range.setAttribute("aria-valuetext", vt); lastVT = vt; }
+  }
+  function render(anim) {
+    anim = !!anim && !rm();
+    if (!anim) demo.classList.add("instant");
+    var s = st, pk = s.pick || chosen || AUTO;
+    clocks.forEach(function (c) { c.textContent = s.clk; });
+
+    /* customer's phone */
+    E.callC.classList.toggle("gone", s.c.screen !== "call");
+    E.callC.classList.toggle("ended", s.c.call !== "calling");
+    E.callStat.textContent = s.c.call === "calling" ? "Calling..." : "No answer";
+    renderThread(anim);
+    var open = s.c.sheet !== "closed";
+    E.scrC.classList.toggle("sheet-open", open);
+    E.sheet.classList.toggle("open", open);
+    E.sheet.classList.toggle("is-sent", s.c.sheet === "sent");
+    E.sheet.setAttribute("aria-hidden", open ? "false" : "true");
+    if ("inert" in E.sheet) E.sheet.inert = !open;
+    slots.forEach(function (b) {
+      var k = b.getAttribute("data-k");
+      b.disabled = s.c.sheet !== "open";
+      b.classList.toggle("picked", s.pick === k);
+      b.setAttribute("aria-pressed", s.pick === k ? "true" : "false");
+    });
+    E.sentTxt.textContent = s.pick ? "Sent: " + SLOT[s.pick].l + ". Cold Creek will text you to confirm." : "";
+
+    /* owner's phone */
+    E.callO.classList.toggle("gone", !s.o.ring);
+    E.nMiss.classList.toggle("off", !s.o.missed);
+    E.nSent.classList.toggle("off", !s.o.sent);
+    E.nQ.textContent = '"' + txt() + '"';
+    E.req.classList.toggle("show", s.o.req !== "none");
+    E.req.classList.toggle("done", s.o.req === "done");
+    E.reqLbl.textContent = s.o.req === "done" ? "Booked · 6:58 PM" : "Visit request · 6:55 PM";
+    E.reqSlot.textContent = SLOT[pk].s;
+    E.reqNote.textContent = s.o.req === "done" ? "It is on your calendar, and they got a confirmation text." : PH + " picked one of your open times. Nothing is booked until you confirm.";
+    E.cfm.disabled = s.o.req !== "open";
+    E.cfm.classList.toggle("done", s.o.req === "done");
+    E.cfmTxt.textContent = s.o.req === "done" ? "Confirmed" : "Confirm visit";
+    cells.forEach(function (c) {
+      var v = s.cal[c.getAttribute("data-c")];
+      c.className = "cell " + v;
+      c.querySelector(".v").textContent = v === "open" ? "Open" : v === "held" ? "Held" : "Booked";
+    });
+
+    /* scripted taps, and the your-turn glow */
+    var tapEl = tapTarget(s.tap);
+    all(".tapped", demo).forEach(function (x) { if (x !== tapEl) x.classList.remove("tapped"); });
+    if (tapEl) {
+      tapEl.classList.add("tapped");
+      if (anim && s.tap !== lastTap && tapEl.animate) tapEl.animate([{ transform: "scale(1)" }, { transform: "scale(.95)" }, { transform: "scale(1)" }], { duration: 300, easing: "ease-out" });
+    }
+    lastTap = s.tap;
+    var want = turn === "link" ? [linkBtn()] : turn === "pick" ? slots : turn === "confirm" ? [E.cfm] : [];
+    all(".yourturn", demo).forEach(function (x) { if (want.indexOf(x) < 0) x.classList.remove("yourturn"); });
+    want.forEach(function (x) { if (x) x.classList.add("yourturn"); });
+    demo.classList.toggle("turn", !!turn);
+
+    /* caption and steps */
+    var cap = turn ? TURN[turn] : s.cap;
+    if (E.cap.textContent !== cap) E.cap.textContent = cap;
+    var sn = "Step " + (s.step + 1) + " of 5";
+    if (E.stepno.textContent !== sn) E.stepno.textContent = sn;
+    stepBtns.forEach(function (b, j) {
+      if (j === s.step) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current");
+      b.classList.toggle("done", j < s.step);
+    });
+
+    /* on narrow screens only one phone shows: follow the action unless the visitor picked a tab */
+    if (s.focus !== lastFocus) { override = null; lastFocus = s.focus; }
+    setView(override || s.focus);
+    renderCtrl();
+    if (!anim) { void demo.offsetWidth; demo.classList.remove("instant"); }
+  }
+  function updatePP() {
+    var ended = !playing && clock >= END;
+    E.pp.innerHTML = playing ? ICON.pause : ended ? ICON.replay : ICON.play;
+    E.pp.setAttribute("aria-label", playing ? "Pause demo" : ended ? "Replay demo" : "Play demo");
+    demo.classList.toggle("paused", !playing);
+    if (ended) E.tip.textContent = waitMode ? "That is the whole flow. Press replay to try it again." : "That is the whole flow. Press replay, or turn on I'll make the choices and try it yourself.";
+    else E.tip.textContent = waitMode ? "The demo stops at each choice and waits for you." : "Tap the link, a time, or Confirm yourself whenever they show up.";
+  }
+
+  /* ---------- the clock ---------- */
+  function run(anim) {
+    var moved = false;
+    while (nb < BEATS.length && BEATS[nb][0] <= clock) { BEATS[nb][1](st); nb++; moved = true; }
+    if (moved) render(anim); else renderCtrl();
+  }
+  function seek(t) {
+    clock = Math.max(0, Math.min(END, Math.round(t)));
+    if (clock < 9600) chosen = null;
+    GATES.forEach(function (g) { if (clock < g.t) skipped[g.id] = false; });
+    turn = null; st = fresh(); nb = 0; lastTap = null;
+    run(false);
+    updatePP();
+  }
+  function tick(now) {
+    if (!playing) return;
+    var dt = Math.max(0, Math.min(100, now - last));
+    last = now;
+    var next = Math.min(END, clock + dt);
+    if (waitMode) {
+      for (var i = 0; i < GATES.length; i++) {
+        var g = GATES[i];
+        if (!skipped[g.id] && clock <= g.t && next > g.t) {
+          clock = g.t; run(true);
+          if (g.ok()) { atGate(g.id); return; }
+        }
+      }
+    }
+    clock = next; run(true);
+    if (clock >= END) { pause(); return; }
+    raf = requestAnimationFrame(tick);
+  }
+  function atGate(id) {
+    var inDemo = demo.contains(document.activeElement);
+    playing = false; cancelAnimationFrame(raf);
+    turn = id; render(true); updatePP();
+    if (inDemo) {
+      var el = id === "link" ? linkBtn() : id === "pick" ? slots[0] : E.cfm;
+      if (el && !el.disabled) el.focus({ preventScroll: true });
+    }
+  }
+  function play() {
+    if (clock >= END) seek(0);
+    if (turn) { skipped[turn] = true; turn = null; }
+    if (!playing) { playing = true; last = performance.now(); raf = requestAnimationFrame(tick); }
+    render(true); updatePP();
+  }
+  function pause() { playing = false; cancelAnimationFrame(raf); updatePP(); }
+  function choose(kind, k) {
+    var inDemo = demo.contains(document.activeElement);
+    if (kind === "slot") chosen = k;
+    turn = null;
+    if (JUMP[kind] > clock) { clock = JUMP[kind]; run(true); }
+    play();
+    if (inDemo) {
+      var a = document.activeElement;
+      if (kind === "link" && !slots[0].disabled) slots[0].focus({ preventScroll: true });
+      else if (!a || a === document.body || a.disabled || !a.offsetParent) E.pp.focus({ preventScroll: true });
+    }
+  }
+
+  /* ---------- input ---------- */
+  demo.addEventListener("click", function (e) {
+    var b = e.target.closest ? e.target.closest("button") : null;
+    if (!b || b.disabled || !demo.contains(b)) return;
+    touched = true;
+    if (b.classList.contains("link")) { if (st.c.linkLive) choose("link"); }
+    else if (b.classList.contains("slot")) { if (st.c.sheet === "open") choose("slot", b.getAttribute("data-k")); }
+    else if (b === E.cfm) { if (st.o.req === "open") choose("confirm"); }
+    else if (b === E.pp) { if (playing) pause(); else play(); }
+    else if (b === E.mode) {
+      waitMode = !waitMode;
+      E.mode.setAttribute("aria-pressed", waitMode ? "true" : "false");
+      if (waitMode && clock > GATES[GATES.length - 1].t) { seek(0); play(); }
+      else if (!waitMode && turn) play();
+      else updatePP();
+    }
+    else if (b.hasAttribute("data-v")) { override = b.getAttribute("data-v"); setView(override); }
+    else if (b.hasAttribute("data-i")) { seek(STEPS[+b.getAttribute("data-i")].t); }
+  });
+  E.range.addEventListener("input", function () {
+    touched = true;
+    if (playing) { wasPlaying = true; pause(); }
+    seek(+E.range.value);
+  });
+  E.range.addEventListener("change", function () { if (wasPlaying) { wasPlaying = false; play(); } });
+  E.range.addEventListener("keydown", function (e) {
+    var d = { ArrowRight: 1000, ArrowUp: 1000, ArrowLeft: -1000, ArrowDown: -1000, PageUp: 3000, PageDown: -3000 }[e.key];
+    if (!d) return;
+    e.preventDefault(); touched = true; seek(clock + d);
+  });
+
+  function updWording() {
+    var v = E.w.value.trim(), named = /cold\s*creek/i.test(v);
+    E.wcount.textContent = E.w.value.length + " of 140 characters";
+    var msg = !v ? "Add a short message. Until then the demo uses the sample wording." : named ? "Names your business. Good." : "Add your business name. Every first text has to say who it is from.";
+    if (E.wcheck.textContent !== msg) E.wcheck.textContent = msg;
+    E.wcheck.className = "check " + (v && named ? "ok" : "warn");
+    var w = E.thread.querySelector('[data-k="b1"] .wtext');
+    if (w) w.textContent = txt();
+    E.nQ.textContent = '"' + txt() + '"';
+  }
+  E.w.value = SAMPLE;
+  E.w.addEventListener("input", function () { wording = E.w.value; updWording(); });
+  E.wreset.addEventListener("click", function () { E.w.value = SAMPLE; wording = SAMPLE; updWording(); });
+  updWording();
+
+  all(".marks i", demo).forEach(function (m, j) { m.style.left = "calc(10px + (100% - 20px) * " + (STEPS[j].t / END).toFixed(4) + ")"; });
+
+  seek(0);
+  if (!rm()) {
+    if ("IntersectionObserver" in window) {
+      var io = new IntersectionObserver(function (es) {
+        if (es[0].isIntersecting) { io.disconnect(); if (!touched) play(); }
+      }, { threshold: 0.4 });
+      io.observe(demo.querySelector(".phones"));
+    } else play();
+  }
+})();
+</script>
+</body>
+</html>

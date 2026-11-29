@@ -1,0 +1,715 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Your after-hours front desk | Porchlight NWA demo</title>
+<meta name="description" content="Try a sample after-hours chat for a made-up shop. It answers with the owner's approved answers and sends anything new to the owner.">
+<link rel="icon" href="../../favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--night:#17130f;--night2:#211b15;--line:#3a3027;--cream:#fff4e1;--muted:#d9cbb4;--amber:#ffb547;--bub:#2a2219;--ink:#1b140c}
+*{box-sizing:border-box;margin:0}
+html{background:var(--night);color:var(--cream);-webkit-text-size-adjust:100%}
+body{font:400 17px/1.6 Figtree,system-ui,sans-serif;background:radial-gradient(1100px 620px at 50% -160px,rgba(255,181,71,.2),transparent 70%),var(--night)}
+a{color:var(--amber)}
+button{font:inherit;color:inherit}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,[tabindex="-1"]:focus-visible{outline:3px solid var(--cream);outline-offset:3px}
+[tabindex="-1"]:focus:not(:focus-visible){outline:none}
+[hidden]{display:none!important}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.skip{position:absolute;left:-9999px;top:10px;z-index:9;background:var(--amber);color:var(--ink);font:800 15px/1 Archivo,sans-serif;padding:12px 14px;border-radius:12px;text-decoration:none}
+.skip:focus{left:16px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 0}
+.brand{display:flex;align-items:center;gap:10px;font:800 15px/1 Archivo,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--cream);text-decoration:none}
+.brand span{color:var(--amber)}
+.brand svg{width:28px;height:28px}
+.hbtn{font:700 14px/1 Archivo,sans-serif;color:var(--cream);border:1px solid var(--line);padding:11px 14px;border-radius:12px;text-decoration:none;white-space:nowrap}
+.hbtn:hover{border-color:var(--amber)}
+
+/* intro */
+.intro{padding:22px 0 24px;display:grid;gap:30px;align-items:center}
+@media(min-width:900px){.intro{grid-template-columns:1.15fr .85fr;padding:44px 0 36px}}
+.kick{font:700 13px/1 Archivo,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--amber);margin-bottom:12px}
+h1{font:800 clamp(36px,8.6vw,64px)/1 Archivo,sans-serif;letter-spacing:-.015em}
+h1 em{font-style:normal;color:var(--amber)}
+.lede{color:var(--muted);font-size:18px;margin-top:16px;max-width:33em}
+.small{font-size:14px;color:var(--muted);margin-top:12px}
+.shot{display:none}
+@media(min-width:900px){
+  .shot{display:block;position:relative;border-radius:28px;overflow:hidden;border:1px solid var(--line);aspect-ratio:1/1;background:var(--night2)}
+  .shot img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block}
+}
+.tag{position:absolute;left:16px;right:16px;bottom:16px;background:rgba(23,19,15,.86);border:1px solid var(--line);border-radius:16px;padding:12px 14px;font-size:14.5px;line-height:1.45}
+.tag b{color:var(--amber)}
+
+/* shop picker */
+.pick{border:0;padding:0;margin:0 0 20px;min-width:0}
+.pick legend{font:700 13px/1 Archivo,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--amber);margin-bottom:12px;padding:0}
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.opt{position:relative;display:block}
+.opt input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+.optbox{display:flex;flex-direction:column;align-items:flex-start;gap:8px;height:100%;background:var(--night2);border:1px solid var(--line);border-radius:16px;padding:11px 11px 12px;cursor:pointer;transition:border-color .2s,background-color .2s}
+.optbox:hover{border-color:rgba(255,181,71,.6)}
+.optbox .nm{display:block;line-height:1.2}
+.optbox small{display:block;font:600 12px/1.2 Figtree,sans-serif;color:var(--muted);margin-bottom:3px}
+.optbox b{display:block;font:800 14px/1.2 Archivo,sans-serif}
+.opt input:checked+.optbox{border-color:var(--amber);background:linear-gradient(rgba(255,181,71,.13),rgba(255,181,71,.13)),var(--night2);box-shadow:0 0 0 1px var(--amber) inset}
+.opt input:focus-visible+.optbox{outline:3px solid var(--cream);outline-offset:3px}
+@media(min-width:640px){.optbox{flex-direction:row;align-items:center;gap:12px;padding:13px 15px}.optbox b{font-size:16px}}
+.av{width:36px;height:36px;border-radius:50%;flex:none;display:grid;place-items:center;font:800 13px/1 Archivo,sans-serif;letter-spacing:.02em;color:var(--ink);background:var(--c,var(--amber));box-shadow:0 0 14px rgba(255,181,71,.35)}
+
+/* stage */
+.stage{display:grid;grid-template-columns:minmax(0,1fr);gap:26px;align-items:start;padding-bottom:46px}
+.stage>*{min-width:0}
+@media(min-width:900px){.stage{grid-template-columns:390px minmax(0,1fr);gap:38px}}
+
+/* phone */
+.phone{width:100%;max-width:390px;height:650px;margin:0 auto;padding:9px;border-radius:44px;background:#0d0a07;border:1px solid var(--line);box-shadow:0 34px 80px -34px rgba(255,181,71,.45),inset 0 0 0 1px rgba(255,244,225,.05);display:flex}
+@media(min-width:900px){.phone{height:690px}}
+.screen{flex:1;min-width:0;min-height:0;border-radius:35px;overflow:hidden;background:var(--night);display:flex;flex-direction:column;position:relative}
+.status{position:relative;display:flex;align-items:center;justify-content:space-between;padding:12px 24px 6px;font:700 13.5px/1 Archivo,sans-serif;flex:none}
+.island{position:absolute;left:50%;top:8px;width:92px;height:24px;margin-left:-46px;border-radius:14px;background:#0d0a07}
+.icons{display:flex;gap:6px;align-items:center;color:var(--cream)}
+.chathead{display:flex;align-items:center;gap:10px;padding:8px 14px 10px;border-bottom:1px solid var(--line);background:var(--night2);flex:none}
+.chathead h2{font:800 15px/1.2 Archivo,sans-serif}
+.chathead .st{font-size:12.5px;line-height:1.3;color:var(--muted);display:flex;align-items:center;gap:6px;margin-top:2px}
+.chathead .st i{width:7px;height:7px;border-radius:50%;background:var(--amber);box-shadow:0 0 8px rgba(255,181,71,.9);flex:none}
+.scroller{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:12px 12px 8px;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.info{background:var(--night2);border:1px solid var(--line);border-radius:16px;padding:11px 13px;font-size:13px;line-height:1.45;color:var(--muted);margin-bottom:12px}
+.info .ih{display:flex;align-items:center;gap:8px;margin-bottom:7px;font-size:12px}
+.pill{display:inline-block;font:700 11px/1 Archivo,sans-serif;letter-spacing:.07em;text-transform:uppercase;padding:5px 8px;border-radius:999px;border:1px solid rgba(255,181,71,.6);color:var(--amber);white-space:nowrap}
+.pill.done{background:var(--amber);border-color:var(--amber);color:var(--ink)}
+.info dl{display:grid;grid-template-columns:auto 1fr;gap:1px 12px}
+.info dt{color:var(--cream);font-weight:600}
+.info dd{margin:0}
+.addr{display:flex;align-items:center;gap:6px;margin-top:7px;color:var(--cream)}
+.addr svg{color:var(--amber);flex:none}
+#log{display:flex;flex-direction:column;gap:10px}
+.msg{display:flex;flex-direction:column;gap:4px;max-width:86%}
+.msg.me{align-self:flex-end;align-items:flex-end}
+.msg.bot{align-self:flex-start;align-items:flex-start}
+.bub{padding:9px 13px;border-radius:18px;font-size:15px;line-height:1.45;overflow-wrap:anywhere}
+.me .bub{background:var(--amber);color:var(--ink);border-bottom-right-radius:6px}
+.bot .bub{background:var(--bub);border:1px solid var(--line);border-bottom-left-radius:6px}
+.bub .from{display:block;font:800 11px/1 Archivo,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--amber);margin-bottom:6px}
+.bub .was{display:block;font-size:13px;color:var(--muted);margin-bottom:5px}
+.ok{display:flex;align-items:center;gap:5px;font-size:11.5px;line-height:1.2;color:var(--muted);padding-left:4px}
+.handoff{width:100%;margin-top:4px;border:1px dashed rgba(255,181,71,.65);background:rgba(255,181,71,.08);border-radius:14px;padding:10px 12px;font-size:13px;line-height:1.4}
+.handoff .ht{display:flex;align-items:center;gap:6px;font:800 13px/1.2 Archivo,sans-serif;color:var(--amber)}
+.handoff .hq{color:var(--cream);margin-top:5px;overflow-wrap:anywhere}
+.handoff .hs{color:var(--muted);font-size:12px;margin-top:3px}
+.tiny{margin-top:8px;background:none;border:1px solid var(--line);border-radius:10px;padding:7px 10px;font:700 12.5px/1 Archivo,sans-serif;color:var(--cream);cursor:pointer}
+.tiny:hover{border-color:var(--amber)}
+.typing{margin-top:10px}
+.typing .bub{display:flex;gap:5px;align-items:center;padding:13px 14px}
+.typing .bub span{width:7px;height:7px;border-radius:50%;background:var(--muted);opacity:.4;animation:dot 1.1s ease-in-out infinite}
+.typing .bub span:nth-child(2){animation-delay:.15s}
+.typing .bub span:nth-child(3){animation-delay:.3s}
+@keyframes dot{30%{opacity:1;transform:translateY(-3px)}60%,100%{opacity:.4;transform:none}}
+.msg{animation:pop .24s ease-out}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:9px 12px 8px;border-top:1px solid var(--line);flex:none;scrollbar-width:thin;scrollbar-color:var(--line) transparent;scroll-padding:12px}
+.chip{flex:none;display:inline-flex;align-items:center;gap:6px;background:transparent;border:1px solid rgba(255,181,71,.55);border-radius:999px;padding:9px 13px;font:600 13.5px/1.2 Figtree,sans-serif;white-space:nowrap;cursor:pointer}
+.chip:hover{background:rgba(255,181,71,.12)}
+.chip:focus-visible{outline-offset:1px}
+.newtag{font:800 10px/1 Archivo,sans-serif;letter-spacing:.06em;text-transform:uppercase;background:var(--amber);color:var(--ink);padding:3px 5px;border-radius:6px}
+.ask{display:flex;gap:8px;align-items:center;padding:8px 10px 6px;background:var(--night2);flex:none}
+.ask input{flex:1;min-width:0;height:44px;background:var(--night);border:1px solid var(--line);border-radius:999px;color:var(--cream);font:400 16px/1.2 Figtree,sans-serif;padding:0 16px}
+.ask input::placeholder{color:#a89a85}
+.ask input:focus-visible{outline-offset:1px}
+.send{width:44px;height:44px;flex:none;border-radius:50%;border:0;background:var(--amber);display:grid;place-items:center;cursor:pointer}
+.homebar{flex:none;background:var(--night2);padding:6px 0 9px;display:grid;place-items:center}
+.homebar span{width:118px;height:4px;border-radius:4px;background:rgba(255,244,225,.35)}
+.under{max-width:390px;margin:12px auto 0;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:14px;color:var(--muted)}
+.link{background:none;border:0;padding:6px 2px;font:700 14px/1 Archivo,sans-serif;color:var(--amber);text-decoration:underline;text-underline-offset:3px;cursor:pointer;white-space:nowrap}
+
+/* owner view */
+.owner{background:var(--night2);border:1px solid var(--line);border-radius:24px;padding:22px 18px}
+@media(min-width:640px){.owner{padding:26px 26px}}
+.owner h2{font:800 clamp(26px,5.4vw,34px)/1.05 Archivo,sans-serif}
+.owner .for{font:700 13px/1.3 Archivo,sans-serif;color:var(--amber);margin-top:6px}
+.owner .desc{color:var(--muted);font-size:15.5px;margin-top:10px}
+.count{display:flex;align-items:center;gap:10px;margin:18px 0 12px;font:800 16px/1.2 Archivo,sans-serif}
+.badge{min-width:28px;height:28px;padding:0 8px;border-radius:999px;display:grid;place-items:center;font:800 14px/1 Archivo,sans-serif;background:var(--line);color:var(--cream)}
+.badge.on{background:var(--amber);color:var(--ink);box-shadow:0 0 14px rgba(255,181,71,.55)}
+.queue{list-style:none;padding:0;display:grid;gap:12px}
+.item{background:var(--night);border:1px solid var(--line);border-radius:16px;padding:14px 15px}
+.item.waiting{border-color:rgba(255,181,71,.5)}
+.item .meta{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12.5px;color:var(--muted)}
+.item .q{font:600 16.5px/1.4 Figtree,sans-serif;margin:8px 0 12px;overflow-wrap:anywhere;border-radius:6px}
+.btn{display:inline-block;background:var(--amber);color:var(--ink);border:0;border-radius:12px;padding:13px 16px;font:800 15px/1 Archivo,sans-serif;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--cream);border:1px solid var(--line)}
+.btn:disabled{opacity:.55;cursor:default}
+.approve label{display:block;font:700 14px/1.3 Archivo,sans-serif;margin-bottom:6px}
+.approve textarea{display:block;width:100%;min-height:104px;resize:vertical;background:var(--night2);border:1px solid var(--line);border-radius:12px;color:var(--cream);font:400 16px/1.45 Figtree,sans-serif;padding:10px 12px}
+.approve textarea:focus-visible{outline-offset:1px}
+.hint{font-size:13.5px;color:var(--muted);margin:7px 0 10px}
+.err{color:#ffc2a8;font-size:14px;font-weight:600;margin:-4px 0 10px}
+.err:empty{display:none}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.said{border-left:3px solid var(--amber);padding:2px 0 2px 12px;margin-top:2px}
+.said .lbl{font:700 12px/1.2 Archivo,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--amber)}
+.said p{margin-top:3px;font-size:15.5px}
+.empty{border:1px dashed var(--line);border-radius:16px;padding:16px;color:var(--muted);font-size:15px}
+.empty .btn{margin-top:12px}
+.owner h3{font:800 18px/1.2 Archivo,sans-serif;margin-top:26px}
+ul.ticks{list-style:none;padding:0;margin:10px 0 0}
+ul.ticks li{padding:9px 0 9px 26px;border-top:1px solid var(--line);position:relative;font-size:15.5px;color:var(--muted)}
+ul.ticks li::before{content:"";position:absolute;left:3px;top:17px;width:10px;height:10px;border-radius:50%;background:var(--amber);box-shadow:0 0 10px rgba(255,181,71,.7)}
+
+/* end */
+.end{border-top:1px solid var(--line);padding:42px 0 46px}
+.end h2{font:800 clamp(28px,6vw,42px)/1.05 Archivo,sans-serif}
+.end .lede{margin-bottom:24px}
+.cta{display:inline-block;background:var(--amber);color:var(--ink);text-decoration:none;font:800 18px/1 Archivo,sans-serif;padding:18px 22px;border-radius:16px}
+footer{border-top:1px solid var(--line);padding:28px 0 48px;font-size:14px;color:var(--muted)}
+
+@media (prefers-reduced-motion:reduce){
+  .msg{animation:none}
+  .typing .bub span{animation:none;opacity:.75}
+  .optbox{transition:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#demo">Skip to the demo</a>
+<div class="wrap">
+<header>
+  <a class="brand" href="../../" aria-label="Porchlight NWA home">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="14.5" y="1" width="3" height="5" fill="#fff4e1"/><rect x="9" y="6" width="14" height="3" rx="1.5" fill="#fff4e1"/><rect x="8" y="9.5" width="16" height="17" rx="4" fill="none" stroke="#fff4e1" stroke-width="2.2"/><ellipse cx="16" cy="18" rx="4" ry="4.8" fill="#ffb547"/><rect x="9" y="27" width="14" height="3" rx="1.5" fill="#fff4e1"/></svg>
+    Porchlight <span>NWA</span>
+  </a>
+  <a class="hbtn" href="../">All demos</a>
+</header>
+
+<main>
+<div class="intro">
+  <div>
+    <p class="kick">Demo &middot; Front desk</p>
+    <h1>Your after-hours <em>front desk</em></h1>
+    <p class="lede">It's 9:14 PM and the shop is closed, but a customer still has a question. This chat answers with the owner's own approved answers. Anything it doesn't know goes to the owner instead of a guess.</p>
+    <p class="small">Pick a sample shop, then tap a question or type your own.</p>
+  </div>
+  <figure class="shot">
+    <img src="../img/shop-counter-chat.webp" alt="A phone lit up with a text conversation on a shop counter at night" width="1080" height="1350" loading="lazy" decoding="async">
+    <figcaption class="tag"><b>Closed for the night.</b> Customers still get an answer, and the owner gets the questions that need a person.</figcaption>
+  </figure>
+</div>
+
+<div id="demo" tabindex="-1">
+  <fieldset class="pick">
+    <legend>Pick a sample shop</legend>
+    <div class="opts">
+      <label class="opt"><input type="radio" name="shop" value="bakery" checked><span class="optbox"><span class="av" style="--c:#ffb547" aria-hidden="true">OC</span><span class="nm"><small>Sample:</small> <b>Ozark Crumb Bakery</b></span></span></label>
+      <label class="opt"><input type="radio" name="shop" value="fence"><span class="optbox"><span class="av" style="--c:#e9b27b" aria-hidden="true">RF</span><span class="nm"><small>Sample:</small> <b>Ridgetop Fence</b></span></span></label>
+      <label class="opt"><input type="radio" name="shop" value="salon"><span class="optbox"><span class="av" style="--c:#f4d0a8" aria-hidden="true">JL</span><span class="nm"><small>Sample:</small> <b>Juniper Lane Salon</b></span></span></label>
+    </div>
+  </fieldset>
+
+  <div class="stage">
+    <div>
+      <section class="phone" aria-labelledby="chatTitle">
+        <div class="screen">
+          <div class="status">
+            <span><span class="sr-only">Phone clock: </span>9:14 PM</span>
+            <span class="island" aria-hidden="true"></span>
+            <span class="icons" aria-hidden="true">
+              <svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg>
+              <svg width="25" height="12" viewBox="0 0 25 12"><rect x=".5" y=".5" width="21" height="11" rx="3" fill="none" stroke="currentColor" opacity=".55"/><rect x="2" y="2" width="14" height="8" rx="1.8" fill="currentColor"/><rect x="22.5" y="4" width="2" height="4" rx="1" fill="currentColor" opacity=".55"/></svg>
+            </span>
+          </div>
+          <div class="chathead">
+            <span class="av" id="chatAv" aria-hidden="true">OC</span>
+            <div>
+              <h2 id="chatTitle">Sample: Ozark Crumb Bakery</h2>
+              <p class="st"><i aria-hidden="true"></i>Closed now &middot; replies right away</p>
+            </div>
+          </div>
+          <div class="scroller" id="scroller">
+            <div class="info" id="info"></div>
+            <div id="log" role="log" aria-live="polite" aria-label="Chat messages"></div>
+            <div class="msg bot typing" id="typing" hidden aria-hidden="true"><div class="bub"><span></span><span></span><span></span></div></div>
+          </div>
+          <div class="chips" id="chips" role="group" aria-label="Suggested questions"></div>
+          <form class="ask" id="askForm" autocomplete="off">
+            <label for="askInput" class="sr-only">Type a question for the shop</label>
+            <input id="askInput" type="text" maxlength="200" placeholder="Type a question" enterkeyhint="send">
+            <button class="send" type="submit" aria-label="Send question"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" fill="none" stroke="#1b140c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          </form>
+          <div class="homebar" aria-hidden="true"><span></span></div>
+        </div>
+      </section>
+      <div class="under">
+        <p>What you type stays in this browser.</p>
+        <button type="button" class="link" id="reset">Start over</button>
+      </div>
+    </div>
+
+    <aside class="owner" id="owner" aria-labelledby="ownerTitle">
+      <p class="kick">What the owner sees</p>
+      <h2 id="ownerTitle" tabindex="-1">Owner view</h2>
+      <p class="for" id="ownerFor">Sample: Ozark Crumb Bakery</p>
+      <p class="desc">When the bot doesn't know, it doesn't guess. The question lands here. The owner answers it once, and the bot uses that answer from then on.</p>
+      <p class="count" id="ownerCount"></p>
+      <div id="queue"></div>
+      <h3>How this works for a real shop</h3>
+      <ul class="ticks">
+        <li>We load your hours, policies and the questions you get every week.</li>
+        <li>You read and approve every answer before it goes live.</li>
+        <li>Anything new comes to you. Answer it once and the bot uses your words next time.</li>
+        <li>It can sit on your website, or answer Messenger and Instagram.</li>
+      </ul>
+    </aside>
+  </div>
+</div>
+
+<section class="end" aria-labelledby="endTitle">
+  <h2 id="endTitle">Want to see what we'd make for you?</h2>
+  <p class="lede">Start with 3 free sample posts made from your own photos. If a front desk like this would help too, we can talk about it then.</p>
+  <a class="cta" href="sms:+15018176397">Get 3 free sample posts</a>
+  <p class="small">Or <a href="https://www.facebook.com/profile.php?id=61597113237614" target="_blank" rel="noopener">message Porchlight NWA on Facebook</a></p>
+</section>
+</main>
+
+<footer>Porchlight NWA &middot; Fayetteville, Arkansas &middot; The shops in this demo are made up, and the chat is scripted, not live AI.</footer>
+</div>
+<p class="sr-only" aria-live="polite" id="live"></p>
+
+<script>
+(function(){
+'use strict';
+
+/* Everything here runs in the browser. Nothing is saved or sent anywhere. */
+var RM = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : {matches:false};
+var HANDOFF = "I don't know that one yet, so I sent it to the owner. They usually answer by 9 am.";
+var CHECK = '<svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="#ffb547" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+var PLANE = '<svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l18-8-8 18-2-8-8-2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>';
+var PIN = '<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="9.5" r="2.5" fill="currentColor"/></svg>';
+
+/* Keyword rules. A plain word matches any word that starts with it ("deliver" matches "delivery").
+   A word ending in "=" must match exactly. A phrase with a space must appear in order.
+   The answer with the highest score wins if it scores 2 or more. */
+var HOURS = {hour:3, open:3, close:3, 'what time':2, today:1, tomorrow:1, tonight:1, morning:1, monday:1, tuesday:1, wednesday:1, thursday:1, friday:1, saturday:1, sunday:1, weekend:1};
+
+var SHOPS = {
+  bakery: {
+    name:'Ozark Crumb Bakery', mono:'OC', color:'#ffb547',
+    hours:[['Tue to Sat','6 am to 2 pm'],['Sunday','7 am to noon'],['Monday','Closed']],
+    topics:'hours, custom cakes, gluten-free options or pickup',
+    unknown:'Can I bring my dog inside?',
+    draft:'Dogs are welcome on the patio, and we keep a water bowl by the door. Inside, it is service animals only.',
+    qa:[
+      {q:'When are you open?', a:"We're open Tuesday to Saturday, 6 am to 2 pm, and Sunday 7 am to noon. We're closed on Mondays.", k:HOURS},
+      {q:"What's your best seller?", a:"The cinnamon rolls. They come out of the oven at 6 am and are usually gone by 10, so come early or pre-order.", k:{best:3, popular:3, recommend:3, favorite:3, favourite:3, cinnamon:3, roll:2, menu:2, 'what do you sell':3, 'what do you have':2, 'what do you make':3, bread:2, sourdough:2, pastr:2, kolache:2, croissant:2, cookie:2, muffin:2, donut:2, doughnut:2}},
+      {q:'Can I order a custom cake?', a:"Yes. Custom cakes need 3 days' notice. Text us the date, size and flavor during open hours and we'll send back a quote.", k:{cake:3, custom:3, birthday:2, wedding:2, cupcake:2, decorat:2, anniversar:2, flavor:1}},
+      {q:'Can I pre-order for pickup?', a:"Yes. Text your order the day before and it'll be boxed and waiting at the counter with your name on it.", k:{'pre order':3, preorder:3, pickup:3, 'pick up':3, order:3, reserv:2, ahead:2, hold:2, 'set aside':2, 'save me':2}},
+      {q:'Do you have gluten-free options?', a:"Yes. Every Saturday we bake gluten-free muffins and cookies. They're made in the same kitchen as wheat, so we can't promise they're safe for celiac.", k:{gluten:4, gf:4, celiac:4, allerg:3, nut:2, dairy:3, vegan:3, wheat:3, 'sugar free':3, diet:2}},
+      {q:'Do you deliver?', a:"Not right now. It's pickup only, but for big orders we're happy to bring it out to your car.", k:{deliver:3, ship:2, doordash:3, 'uber eats':3, mail:2, curbside:3, 'to my car':2}},
+      {q:'Do you cater events?', a:"Yes. We make breakfast trays for offices, showers and events of 10 people or more. Give us 2 days' notice.", k:{cater:3, event:3, office:3, party:2, parties:2, tray:3, meeting:3, dozen:2, shower:2, 'large order':3, 'big order':3, crowd:2}},
+      {q:'Where are you located?', a:"You'll find us at Sample address. There's free parking out front and more spots around back.", k:{where:2, address:3, locat:3, park:3, direction:3, find:1, 'how do i get':2}}
+    ]
+  },
+  fence: {
+    name:'Ridgetop Fence', mono:'RF', color:'#e9b27b',
+    hours:[['Mon to Fri','7 am to 5 pm'],['Saturday','8 am to noon'],['Sunday','Closed']],
+    topics:'estimates, the towns we cover, fence types or how long a job takes',
+    unknown:'Do you build decks?',
+    draft:"We stick to fences and gates, so no decks. We're glad to point you to a deck builder we trust.",
+    qa:[
+      {q:'What are your hours?', a:"Our office is open Monday to Friday, 7 am to 5 pm, and Saturday 8 am to noon. We're closed Sundays.", k:HOURS},
+      {q:'Do you give free estimates?', a:"Yes. We come out, measure your yard and text you a written estimate within 2 business days. There's no charge for it.", k:{estimat:3, quote:3, bid:3, price:3, cost:3, 'how much':3, measur:2, charge:2, expensive:2, afford:2, budget:2}},
+      {q:'What kinds of fence do you build?', a:"Wood privacy, cedar, chain link, vinyl and black aluminum. We build gates to match, too.", k:{kind:3, type:3, material:3, wood:3, cedar:3, vinyl:3, chain:3, aluminum:3, iron:3, privacy:3, metal:3, picket:3, farm:2, ranch:2, 'what do you build':3, style:2, option:2, pool:2, gate:2}},
+      {q:'How long does a fence take?', a:"Most backyard fences take 1 to 3 days once we start. Right now we're booking about 2 to 3 weeks out.", k:{'how long':3, timeline:3, 'how soon':3, soon:2, wait:2, schedul:2, book:2, start:2, week:2, take:1, fast:2, quick:2, rush:2, busy:2}},
+      {q:'What towns do you cover?', a:"Our yard is at Sample address, and we build in Fayetteville, Springdale, Rogers, Bentonville and the towns in between. Farther out? Ask and we'll check the schedule.", k:{town:3, area:3, cover:2, serve:2, fayetteville:3, springdale:3, rogers:3, bentonville:3, lowell:3, 'bella vista':3, siloam:3, 'pea ridge':3, 'prairie grove':3, farmington:3, 'how far':3, travel:2, 'come out':2, where:2, address:3, locat:3}},
+      {q:'Do you handle permits and HOA rules?', a:"We pull the city permit when one is needed and call 811 to mark utility lines. For an HOA, send us the rules and we'll draw the plan to match. Not sure where your property line is? A survey is the safest bet.", k:{permit:4, hoa:4, rule:2, city:2, '811':3, utilit:3, approv:2, code:2, 'property line':3, survey:3, neighbor:2, covenant:3}},
+      {q:'Can you fix a leaning fence?', a:"Yes. We fix leaning posts, broken boards and sagging gates. A photo helps us tell you if it's a quick repair or time for new sections.", k:{fix:3, repair:3, broke:3, lean:3, damag:3, sag:3, storm:3, fell:2, 'fall=':2, gate:2, replac:2, 'rot=':2, rotten:2, 'wind=':2, tree:2, post:2}},
+      {q:'Do you offer a warranty?', a:"Every fence we build comes with a 2-year workmanship warranty. If a post we set starts to lean, we come back and fix it.", k:{warrant:4, guarant:4, 'how long will':3, last:2, durab:2}}
+    ]
+  },
+  salon: {
+    name:'Juniper Lane Salon', mono:'JL', color:'#f4d0a8',
+    hours:[['Tue to Fri','9 am to 7 pm'],['Saturday','8 am to 3 pm'],['Sun and Mon','Closed']],
+    topics:'booking, walk-ins, services or parking',
+    unknown:'Do you sell gift cards?',
+    draft:"Yes. Gift cards come in any amount at the front desk, or text us during open hours and we'll have one ready for you.",
+    qa:[
+      {q:'What are your hours?', a:"We're open Tuesday to Friday, 9 am to 7 pm, and Saturday 8 am to 3 pm. We're closed Sundays and Mondays.", k:HOURS},
+      {q:'How do I book an appointment?', a:"Use the booking link on our page any time, day or night, or text us during open hours. Tell us the service and a day that works.", k:{book:3, appoint:3, schedul:3, reserv:2, availab:5, opening:5, slot:3, spot:2, 'get in':2, 'fit me in':3}},
+      {q:'Do you take walk-ins?', a:"On Saturdays, if a chair is free. On weekdays it's best to book ahead, even for the same day.", k:{walk:5, 'drop in':4, 'same day':3, 'without an appointment':5, 'no appointment':5, today:1, 'right now':1}},
+      {q:'What services do you offer?', a:"Cuts for all ages, color, highlights, balayage, blowouts and brow waxing. We don't do nails or lashes.", k:{servic:3, offer:2, cut:3, haircut:3, color:3, colour:3, highlight:3, balayage:3, blowout:3, wax:3, brow:3, perm:3, nail:3, lash:3, eyelash:3, trim:3, style:2, curl:2, 'men=':2, mens:2, kid:2, child:2, beard:2, extension:2, 'what do you do':3}},
+      {q:'How much is a haircut?', a:"It depends on your hair and the service. The full price list is on our booking page, and you'll see the total before you confirm.", k:{price:4, cost:4, 'how much':4, charge:3, rate:2, expensive:3, cheap:3}},
+      {q:'Can I get a color consultation first?', a:"Yes. Book a free 15-minute consult and bring photos of looks you like. We'll check your hair and plan it together.", k:{consult:5, 'first time':4, talk:2, 'new client':3, 'first visit':3, advice:2, 'not sure':2, photo:2, picture:2, inspo:2}},
+      {q:'What if I need to cancel?', a:"Please give us 24 hours' notice so someone else can have the spot. Running late? Text us and we'll do our best to fit you in.", k:{cancel:4, reschedul:4, late:3, 'move my':4, 'change my':3, change:2, miss:2, sick:2, 'no show':3}},
+      {q:'Where do I park?', a:"We're at Sample address. Park anywhere in the side lot. Our door is the one with the green awning.", k:{where:2, park:3, address:3, locat:3, direction:3, 'lot=':2, find:1}}
+    ]
+  }
+};
+
+var STOP = ('the and for are you your yours can could would should will what whats when where how who why which does did have has had with this that there here any anything some about they them their just please still also much many from into get got like want need know tell yall was were been being not dont doesnt its okay hey hello thanks thank our ours one out off too very really then than even ever every all way other more most lot lots let lets see say give take come going gonna able sure ask question isnt arent cant wont').split(' ');
+var THANKS = ['thanks','thank','thx','ty','appreciate','appreciated'];
+var ACK = ['ok','okay','k','cool','great','perfect','awesome','got it','sounds good','nice','good','alright','will do'];
+var GREET = /^(hi|hello|hey|howdy|hiya|yo|good (morning|afternoon|evening))( |$)/;
+
+function norm(s){ return String(s).toLowerCase().replace(/[’']/g,'').replace(/[^a-z0-9]+/g,' ').trim(); }
+
+function score(n, toks, k){
+  var s = 0, padded = ' ' + n + ' ';
+  for (var kw in k){
+    if (!Object.prototype.hasOwnProperty.call(k, kw)) continue;
+    var hit = false;
+    if (kw.indexOf(' ') > -1) hit = padded.indexOf(' ' + kw) > -1;
+    else if (kw.charAt(kw.length - 1) === '=') hit = toks.indexOf(kw.slice(0, -1)) > -1;
+    else if (kw.length < 3) hit = toks.indexOf(kw) > -1;
+    else { for (var i = 0; i < toks.length; i++){ if (toks[i].indexOf(kw) === 0){ hit = true; break; } } }
+    if (hit) s += k[kw];
+  }
+  return s;
+}
+
+function kwFrom(q){
+  var k = {};
+  norm(q).split(' ').forEach(function(t){ if (t.length >= 3 && STOP.indexOf(t) < 0) k[t] = 2; });
+  return k;
+}
+
+function decide(shop, st, text){
+  var n = norm(text), toks = n ? n.split(' ') : [];
+  var best = null, bs = 0;
+  shop.qa.concat(st.learned).forEach(function(e){
+    var s = score(n, toks, e.k) + (e.exact && e.exact === n ? 10 : 0);
+    if (s > bs){ bs = s; best = e; }
+  });
+  if (best && bs >= 2) return {text: best.a};
+  if (toks.length && toks.length <= 5 && toks.some(function(t){ return THANKS.indexOf(t) > -1; })) return {text: "You're welcome. Have a good night!"};
+  if (toks.length && toks.length <= 4 && GREET.test(n)) return {text: 'Hi there. Ask me about ' + shop.topics + ', or tap a question below.'};
+  if (ACK.indexOf(n) > -1) return {text: 'Glad that helps. Ask anything else, any time.'};
+  return {handoff: true};
+}
+
+/* state, one per shop, kept only in memory */
+var state = {};
+var cur = 'bakery';
+function fresh(id){
+  var s = SHOPS[id];
+  return {
+    messages:[{from:'bot', kind:'answer', text:"Hi, you've reached " + s.name + ". We're closed for the night, but I can answer the usual questions right now. Tap one below or type your own."}],
+    pending:[], learned:[], chain:Promise.resolve(), typing:0, editing:null, draft:'', nextId:1, focusNew:false
+  };
+}
+
+/* dom */
+function $(id){ return document.getElementById(id); }
+var log = $('log'), scroller = $('scroller'), typingEl = $('typing'), chips = $('chips'), info = $('info'),
+    queue = $('queue'), owner = $('owner'), live = $('live'), input = $('askInput');
+
+function h(tag, props, kids){
+  var e = document.createElement(tag);
+  if (props) for (var p in props){
+    var v = props[p];
+    if (v == null || v === false) continue;
+    if (p === 'class') e.className = v;
+    else if (p === 'text') e.textContent = v;
+    else if (p === 'svg') e.innerHTML = v; /* static icons only, never visitor text */
+    else e.setAttribute(p, v === true ? '' : v);
+  }
+  (kids || []).forEach(function(c){ if (c != null) e.appendChild(typeof c === 'string' ? document.createTextNode(c) : c); });
+  return e;
+}
+function announce(t){ live.textContent = ''; setTimeout(function(){ live.textContent = t; }, 60); }
+function scrollDown(){ scroller.scrollTo({top: scroller.scrollHeight, behavior: RM.matches ? 'auto' : 'smooth'}); }
+function isCur(id, st){ return cur === id && state[id] === st; }
+function getP(st, pid){ for (var i = 0; i < st.pending.length; i++) if (st.pending[i].id === pid) return st.pending[i]; return null; }
+function quote(t){ return '“' + t + '”'; }
+
+function statusText(p, m){
+  if (p.status === 'answered') return 'Answered by the owner';
+  return m.dup ? 'Already with the owner' : 'Waiting for the owner';
+}
+
+function renderMsg(m, st){
+  if (m.from === 'me') return h('div', {class:'msg me'}, [h('span', {class:'sr-only', text:'You: '}), h('div', {class:'bub', text:m.text})]);
+  var kids = [h('span', {class:'sr-only', text:'Front desk: '})];
+  if (m.kind === 'owner'){
+    kids.push(h('div', {class:'bub'}, [h('span', {class:'from', text:'Owner reply'}), h('span', {class:'was', text:'You asked: ' + quote(m.q)}), h('span', {text:m.text})]));
+  } else {
+    kids.push(h('div', {class:'bub', text:m.text}));
+  }
+  kids.push(h('p', {class:'ok'}, [h('span', {svg:CHECK, style:'display:flex'}), 'Approved by the owner']));
+  if (m.kind === 'handoff'){
+    var p = getP(st, m.pid);
+    kids.push(h('div', {class:'handoff', 'data-pid':m.pid}, [
+      h('p', {class:'ht'}, [h('span', {svg:PLANE, style:'display:flex'}), 'Sent to owner']),
+      h('p', {class:'hq', text:quote(p.q)}),
+      h('p', {class:'hs', text:statusText(p, m)}),
+      h('button', {type:'button', class:'tiny', 'data-go':m.pid, text:'Open Owner view'})
+    ]));
+  }
+  return h('div', {class:'msg bot'}, kids);
+}
+
+function addMsg(id, st, m){
+  st.messages.push(m);
+  if (isCur(id, st)){ log.appendChild(renderMsg(m, st)); scrollDown(); }
+}
+
+function syncTyping(){
+  var on = state[cur].typing > 0;
+  typingEl.hidden = !on;
+  if (on) scrollDown();
+}
+
+function typeThen(id, st, text, fn){
+  return new Promise(function(res){
+    st.typing++;
+    if (isCur(id, st)) syncTyping();
+    setTimeout(function(){
+      st.typing--;
+      if (state[id] === st) fn();
+      if (cur === id) syncTyping();
+      res();
+    }, 600 + Math.min(1100, text.length * 12));
+  });
+}
+
+function findWaiting(st, text){
+  var n = norm(text);
+  for (var i = 0; i < st.pending.length; i++){ var p = st.pending[i]; if (p.status === 'waiting' && norm(p.q) === n) return p; }
+  return null;
+}
+
+function respond(id, st, text){
+  var shop = SHOPS[id], r = decide(shop, st, text);
+  return typeThen(id, st, r.handoff ? HANDOFF : r.text, function(){
+    if (!r.handoff){ addMsg(id, st, {from:'bot', kind:'answer', text:r.text}); return; }
+    var dup = findWaiting(st, text);
+    var p = dup || {id: st.nextId++, q: text, status:'waiting', answer:''};
+    if (!dup) st.pending.push(p);
+    addMsg(id, st, {from:'bot', kind:'handoff', text:HANDOFF, pid:p.id, dup:!!dup});
+    if (cur === id){
+      var f = st.focusNew; st.focusNew = false;
+      renderOwner(f ? p.id : null);
+      if (!dup) announce('New question in Owner view: ' + text);
+    }
+  });
+}
+
+function ask(text){
+  text = String(text).replace(/\s+/g, ' ').trim().slice(0, 200);
+  if (!text) return;
+  var id = cur, st = state[id];
+  addMsg(id, st, {from:'me', text:text});
+  st.chain = st.chain.then(function(){ return respond(id, st, text); });
+}
+
+function approve(pid, answer){
+  var id = cur, st = state[id], p = getP(st, pid);
+  if (!p) return;
+  p.status = 'answered'; p.answer = answer; st.editing = null; st.draft = '';
+  st.learned.push({q:p.q, a:answer, k:kwFrom(p.q), exact:norm(p.q)});
+  renderChips();
+  var cards = log.querySelectorAll('.handoff[data-pid="' + pid + '"] .hs');
+  for (var i = 0; i < cards.length; i++) cards[i].textContent = 'Answered by the owner';
+  renderOwner(pid);
+  announce('Saved. The bot will use your answer from now on.');
+  st.chain = st.chain.then(function(){
+    return typeThen(id, st, answer, function(){ addMsg(id, st, {from:'bot', kind:'owner', q:p.q, text:answer}); });
+  });
+}
+
+/* renderers */
+function renderHead(){
+  var s = SHOPS[cur];
+  $('chatTitle').textContent = 'Sample: ' + s.name;
+  var av = $('chatAv'); av.textContent = s.mono; av.style.setProperty('--c', s.color);
+  $('ownerFor').textContent = 'Sample: ' + s.name;
+}
+
+function renderInfo(){
+  var s = SHOPS[cur];
+  info.textContent = '';
+  info.appendChild(h('h3', {class:'sr-only', text:'Hours and address'}));
+  info.appendChild(h('p', {class:'ih'}, [h('span', {class:'pill', text:'Sample'}), 'Made-up shop for this demo']));
+  var dl = h('dl');
+  s.hours.forEach(function(r){ dl.appendChild(h('dt', {text:r[0]})); dl.appendChild(h('dd', {text:r[1]})); });
+  info.appendChild(dl);
+  info.appendChild(h('p', {class:'addr'}, [h('span', {svg:PIN, style:'display:flex'}), 'Sample address']));
+}
+
+function renderLog(){
+  var st = state[cur];
+  log.setAttribute('aria-live', 'off');
+  log.textContent = '';
+  st.messages.forEach(function(m){ log.appendChild(renderMsg(m, st)); });
+  typingEl.hidden = !(st.typing > 0);
+  scroller.scrollTop = scroller.scrollHeight;
+  setTimeout(function(){ log.setAttribute('aria-live', 'polite'); }, 80);
+}
+
+function renderChips(){
+  var st = state[cur], shop = SHOPS[cur];
+  chips.textContent = '';
+  st.learned.slice().reverse().forEach(function(e){
+    chips.appendChild(h('button', {type:'button', class:'chip', 'data-q':e.q}, [h('span', {class:'newtag', text:'New'}), e.q]));
+  });
+  shop.qa.forEach(function(e){ chips.appendChild(h('button', {type:'button', class:'chip', 'data-q':e.q, text:e.q})); });
+  chips.scrollLeft = 0;
+}
+
+function renderOwner(focusPid){
+  var st = state[cur], shop = SHOPS[cur];
+  var ta = queue.querySelector('textarea');
+  if (ta && st.editing != null) st.draft = ta.value;
+  var hadFocus = owner.contains(document.activeElement);
+  var taFocus = ta && document.activeElement === ta ? {id:ta.id, pos:ta.selectionStart} : null;
+
+  var waiting = st.pending.filter(function(p){ return p.status === 'waiting'; }).length;
+  var cnt = $('ownerCount');
+  cnt.textContent = '';
+  cnt.appendChild(h('span', {class:'badge' + (waiting ? ' on' : ''), 'aria-hidden':'true', text:String(waiting)}));
+  cnt.appendChild(document.createTextNode(waiting ? (waiting + (waiting === 1 ? ' question' : ' questions') + ' waiting') : (st.pending.length ? 'All caught up' : 'Nothing waiting yet')));
+
+  queue.textContent = '';
+  if (!st.pending.length){
+    var b = h('button', {type:'button', class:'btn', id:'tryUnknown', text:'Ask it something it does not know'});
+    queue.appendChild(h('div', {class:'empty'}, [
+      h('p', {text:'No questions for the owner yet. Ask the bot something it was never told, like ' + quote(shop.unknown) + ', and watch it land here.'}),
+      b
+    ]));
+  } else {
+    var ul = h('ul', {class:'queue'});
+    st.pending.slice().reverse().forEach(function(p){
+      var done = p.status === 'answered';
+      var li = h('li', {class:'item' + (done ? '' : ' waiting')}, [
+        h('div', {class:'meta'}, [h('span', {text:'Asked in the chat at 9:14 PM'}), h('span', {class:'pill' + (done ? ' done' : ''), text: done ? 'Answered' : 'Waiting'})]),
+        h('p', {class:'q', id:'q-' + p.id, tabindex:'-1', text:quote(p.q)})
+      ]);
+      if (done){
+        li.appendChild(h('div', {class:'said'}, [h('span', {class:'lbl', text:'Your answer'}), h('p', {text:p.answer})]));
+        li.appendChild(h('p', {class:'hint', text:'The bot uses this answer now. Ask it again in the chat to see.'}));
+      } else if (st.editing === p.id){
+        var isDraft = norm(p.q) === norm(shop.unknown);
+        var area = h('textarea', {id:'ta-' + p.id, rows:'4', maxlength:'400', placeholder:"Type the answer the way you'd say it to a customer", 'aria-describedby':'hint-' + p.id + ' err-' + p.id});
+        area.value = st.draft;
+        li.appendChild(h('form', {class:'approve', 'data-pid':p.id, novalidate:true}, [
+          h('label', {for:'ta-' + p.id, text:'Your answer to the customer'}),
+          area,
+          h('p', {class:'hint', id:'hint-' + p.id, text: isDraft ? 'We filled in a suggested draft. Change anything you like, then save.' : 'The bot will send this to anyone who asks something similar.'}),
+          h('p', {class:'err', id:'err-' + p.id, role:'alert'}),
+          h('div', {class:'row'}, [
+            h('button', {type:'submit', class:'btn', text:'Save answer'}),
+            h('button', {type:'button', class:'btn ghost', 'data-act':'cancel', 'data-pid':p.id, text:'Cancel'})
+          ])
+        ]));
+      } else {
+        li.appendChild(h('button', {type:'button', class:'btn', 'data-act':'open', 'data-pid':p.id, 'aria-describedby':'q-' + p.id, text:'Approve an answer'}));
+      }
+      ul.appendChild(li);
+    });
+    queue.appendChild(ul);
+  }
+
+  var target = null;
+  if (focusPid != null) target = $('q-' + focusPid);
+  if (target){ target.focus({preventScroll:true}); target.scrollIntoView({block:'nearest', behavior: RM.matches ? 'auto' : 'smooth'}); }
+  else if (taFocus && $(taFocus.id)){ var nt = $(taFocus.id); nt.focus({preventScroll:true}); nt.setSelectionRange(taFocus.pos, taFocus.pos); }
+  else if (hadFocus && !owner.contains(document.activeElement)) $('ownerTitle').focus();
+}
+
+function renderAll(){ renderHead(); renderInfo(); renderLog(); renderChips(); renderOwner(); }
+
+/* events */
+document.querySelectorAll('input[name="shop"]').forEach(function(r){
+  r.addEventListener('change', function(){
+    if (!r.checked) return;
+    var ta = queue.querySelector('textarea');
+    if (ta && state[cur].editing != null) state[cur].draft = ta.value;
+    cur = r.value;
+    if (!state[cur]) state[cur] = fresh(cur);
+    renderAll();
+    announce('Now showing Sample: ' + SHOPS[cur].name + '.');
+  });
+});
+
+chips.addEventListener('click', function(e){
+  var b = e.target.closest('.chip');
+  if (b) ask(b.getAttribute('data-q'));
+});
+
+$('askForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  var v = input.value;
+  if (!v.trim()){ input.focus(); return; }
+  ask(v);
+  input.value = '';
+  input.focus();
+});
+
+log.addEventListener('click', function(e){
+  var b = e.target.closest('[data-go]');
+  if (!b) return;
+  var t = $('q-' + b.getAttribute('data-go'));
+  if (t){ t.scrollIntoView({block:'center', behavior: RM.matches ? 'auto' : 'smooth'}); t.focus({preventScroll:true}); }
+});
+
+$('reset').addEventListener('click', function(){
+  state[cur] = fresh(cur);
+  renderAll();
+  announce('Chat cleared for Sample: ' + SHOPS[cur].name + '.');
+  input.focus();
+});
+
+queue.addEventListener('click', function(e){
+  var st = state[cur];
+  if (e.target.closest('#tryUnknown')){
+    var tb = e.target.closest('#tryUnknown');
+    tb.disabled = true; tb.textContent = 'Asking the bot...';
+    st.focusNew = true;
+    ask(SHOPS[cur].unknown);
+    return;
+  }
+  var b = e.target.closest('[data-act]');
+  if (!b) return;
+  var pid = Number(b.getAttribute('data-pid'));
+  if (b.getAttribute('data-act') === 'open'){
+    var p = getP(st, pid);
+    st.editing = pid;
+    st.draft = norm(p.q) === norm(SHOPS[cur].unknown) ? SHOPS[cur].draft : '';
+    renderOwner();
+    var ta = $('ta-' + pid);
+    if (ta){ ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length); }
+  } else if (b.getAttribute('data-act') === 'cancel'){
+    st.editing = null; st.draft = '';
+    renderOwner();
+    var ob = queue.querySelector('[data-act="open"][data-pid="' + pid + '"]');
+    if (ob) ob.focus();
+  }
+});
+
+queue.addEventListener('submit', function(e){
+  var f = e.target.closest('form.approve');
+  if (!f) return;
+  e.preventDefault();
+  var pid = Number(f.getAttribute('data-pid'));
+  var ta = $('ta-' + pid), v = ta.value.replace(/\s+/g, ' ').trim();
+  if (!v){ $('err-' + pid).textContent = 'Type an answer first, then save.'; ta.focus(); return; }
+  approve(pid, v.slice(0, 400));
+});
+
+queue.addEventListener('keydown', function(e){
+  if (e.key === 'Escape' && e.target.tagName === 'TEXTAREA'){
+    var c = queue.querySelector('[data-act="cancel"]');
+    if (c) c.click();
+  }
+});
+
+state[cur] = fresh(cur);
+renderAll();
+})();
+</script>
+</body>
+</html>

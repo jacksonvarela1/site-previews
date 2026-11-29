@@ -1,0 +1,593 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>A Monday report that shows its work | Porchlight NWA demo</title>
+<meta name="description" content="Try a sample weekly report for a made-up salon. Tap any sentence to see the exact numbers it came from.">
+<link rel="icon" href="../../favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--night:#17130f;--night2:#211b15;--line:#3a3027;--cream:#fff4e1;--muted:#d9cbb4;--amber:#ffb547;--ink:#1b140c;--ease:cubic-bezier(.23,1,.32,1)}
+*{box-sizing:border-box;margin:0}
+html{background:var(--night);color:var(--cream);-webkit-text-size-adjust:100%}
+body{font:400 17px/1.6 Figtree,system-ui,sans-serif;background:radial-gradient(1100px 620px at 50% -160px,rgba(255,181,71,.2),transparent 70%),var(--night)}
+a{color:var(--amber)}
+button{font:inherit;color:inherit}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--cream);outline-offset:3px}
+[hidden]{display:none!important}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.skip{position:absolute;left:-9999px;top:10px;z-index:9;background:var(--amber);color:var(--ink);font:800 15px/1 Archivo,sans-serif;padding:12px 14px;border-radius:12px;text-decoration:none}
+.skip:focus{left:16px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 0}
+.brand{display:flex;align-items:center;gap:10px;font:800 15px/1 Archivo,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--cream);text-decoration:none}
+.brand span{color:var(--amber)}
+.brand svg{width:28px;height:28px}
+.hbtn{font:700 14px/1 Archivo,sans-serif;color:var(--cream);border:1px solid var(--line);padding:11px 14px;border-radius:12px;text-decoration:none;white-space:nowrap}
+.hbtn:hover{border-color:var(--amber)}
+
+/* intro */
+.intro{padding:22px 0 24px;display:grid;gap:30px;align-items:center}
+@media(min-width:900px){.intro{grid-template-columns:1.2fr .8fr;padding:36px 0 30px}}
+.kick{font:700 13px/1 Archivo,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--amber);margin-bottom:12px}
+h1{font:800 clamp(36px,8.6vw,62px)/1 Archivo,sans-serif;letter-spacing:-.015em}
+h1 em{font-style:normal;color:var(--amber)}
+.lede{color:var(--muted);font-size:18px;margin-top:16px;max-width:33em}
+.small{font-size:14px;color:var(--muted);margin-top:12px}
+.shot{display:none}
+@media(min-width:900px){
+  .shot{display:block;position:relative;border-radius:28px;overflow:hidden;border:1px solid var(--line);aspect-ratio:4/3;background:var(--night2)}
+  .shot img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;display:block}
+}
+.tag{position:absolute;left:14px;right:14px;bottom:14px;background:rgba(23,19,15,.86);border:1px solid var(--line);border-radius:16px;padding:11px 14px;font-size:14.5px;line-height:1.45}
+.tag b{color:var(--amber)}
+
+/* report */
+.report{position:relative;background:radial-gradient(720px 280px at 12% -60px,rgba(255,181,71,.11),transparent 70%),var(--night2);border:1px solid var(--line);border-radius:24px;padding:16px 14px 14px;margin-bottom:8px;scroll-margin-top:12px}
+@media(min-width:700px){.report{padding:22px 22px 18px}}
+.rp-top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 20px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.rp-top h2{font:800 23px/1.15 Archivo,sans-serif}
+.badge{display:inline-block;font:800 11px/1 Archivo,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);background:var(--amber);padding:5px 7px;border-radius:6px;vertical-align:4px;margin-right:4px}
+.rp-wk{font-size:14px;color:var(--muted);margin-top:5px}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:4px;border:1px solid var(--line);border-radius:14px;background:var(--night);width:100%}
+.seg button{min-height:44px;padding:6px 4px;border:0;border-radius:10px;background:none;cursor:pointer;font:700 13px/1.15 Archivo,sans-serif;color:var(--muted);white-space:nowrap;transition:background-color .2s ease,color .2s ease}
+.seg button:hover:not([aria-pressed=true]){color:var(--cream);background:rgba(255,244,225,.07)}
+.seg button[aria-pressed=true]{background:var(--amber);color:var(--ink)}
+.seg button:focus-visible{outline-offset:1px}
+@media(min-width:700px){.seg{width:auto}.seg button{padding:8px 14px;font-size:14px}}
+
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}
+@media(min-width:760px){.tiles{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0}}
+.tile{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;padding:12px 12px 11px;background:rgba(23,19,15,.55);border:1px solid var(--line);border-radius:16px;cursor:pointer;transition:border-color .2s ease,box-shadow .25s ease,background-color .25s ease}
+.tile:hover{border-color:rgba(255,181,71,.45)}
+.tl{font:700 11.5px/1.2 Archivo,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.tv{font:800 30px/1.05 Archivo,sans-serif;font-variant-numeric:tabular-nums;color:var(--cream);margin-top:2px}
+.tv small{font:600 13px/1 Figtree,sans-serif;color:var(--muted);margin-left:5px}
+.tt{font-size:13.5px;line-height:1.3;color:var(--cream)}
+.tc{font-size:13.5px;line-height:1.3;font-weight:600;color:var(--muted)}
+.tc.up{color:var(--amber)}
+.tc span{font-size:10px;vertical-align:1px;margin-right:2px}
+.ts{font-size:12px;line-height:1.3;color:var(--muted);opacity:.8;margin-top:auto;padding-top:3px}
+.tile.hint{border-color:rgba(255,181,71,.6)}
+.tile.lit{border-color:var(--amber);background:rgba(255,181,71,.11);box-shadow:0 0 0 1px var(--amber),0 0 28px rgba(255,181,71,.26)}
+.cite{position:absolute;top:-9px;right:-7px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--amber);color:var(--ink);font:800 12px/1 Archivo,sans-serif;box-shadow:0 0 12px rgba(255,181,71,.6);opacity:0;transform:scale(.5);transition:opacity .18s ease,transform .26s var(--ease)}
+.cite:empty{visibility:hidden}
+.tile.lit .cite{opacity:1;transform:none}
+
+.rp-body{display:grid;gap:14px;grid-template-areas:"sum" "charts"}
+.sum{grid-area:sum}
+.charts{grid-area:charts;display:grid;gap:12px}
+@media(min-width:900px){.rp-body{grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);grid-template-areas:"charts sum";gap:18px;align-items:start}}
+
+.chart{margin:0;background:rgba(23,19,15,.55);border:1px solid var(--line);border-radius:16px;padding:12px 12px 4px}
+.chart figcaption{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 10px;margin-bottom:2px}
+.chart h3{font:800 16px/1.2 Archivo,sans-serif}
+.chart figcaption span{font-size:12.5px;color:var(--muted)}
+.plot{position:relative}
+.plot svg{display:block;width:100%;overflow:visible}
+.cols{position:absolute;top:0;bottom:0;left:34px;right:8px;display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.col{border:0;background:none;padding:0;margin:0;cursor:pointer;border-radius:10px;transition:background-color .15s ease}
+.col:hover{background:rgba(255,244,225,.05)}
+.col:focus-visible{outline:2px solid var(--cream);outline-offset:-2px}
+.plot .g{stroke:var(--line);stroke-width:1}
+.plot .yl{fill:var(--muted);font:400 11px Figtree,sans-serif;opacity:.75}
+.plot .dl{fill:var(--muted);font:600 12px Figtree,sans-serif}
+.plot .dl.hi{fill:var(--cream)}
+.plot .dl.on{fill:var(--amber)}
+.plot .ar{fill:url(#gv)}
+.plot .ln{fill:none;stroke:var(--amber);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
+.plot .pt{fill:var(--night2);stroke:var(--amber);stroke-width:2}
+.plot .pt.hi{fill:rgba(255,181,71,.6)}
+.plot .pt.on{fill:var(--amber);stroke:var(--cream);stroke-width:2}
+.plot .halo{fill:var(--amber);opacity:.22}
+.plot .br{fill:rgba(255,181,71,.34)}
+.plot .br.hi{fill:rgba(255,181,71,.62)}
+.plot .br.on{fill:var(--amber)}
+.plot .bv{fill:var(--muted);font:700 12px Archivo,sans-serif}
+.plot .pb{fill:var(--amber)}
+.plot .pc{fill:var(--ink)}
+.plot .pn{fill:var(--amber);font:800 11px Archivo,sans-serif}
+.plot .pv{fill:var(--ink);font:800 12.5px Archivo,sans-serif}
+.tip{position:absolute;z-index:3;pointer-events:none;transform:translate(-50%,-100%);background:var(--night);border:1px solid rgba(255,181,71,.55);border-radius:10px;padding:6px 10px;font-size:13px;line-height:1.35;white-space:nowrap;box-shadow:0 10px 24px rgba(0,0,0,.45)}
+.tip b{color:var(--amber);font-weight:600}
+.tip i{display:block;font-style:normal;color:var(--muted);font-size:12px}
+
+.tbl summary{display:inline-flex;align-items:center;min-height:34px;font:600 13px/1.2 Figtree,sans-serif;color:var(--amber);cursor:pointer;list-style:none}
+.tbl summary::-webkit-details-marker{display:none}
+.tbl summary::before{content:"+";display:inline-block;width:14px;font-weight:600}
+.tbl[open] summary::before{content:"\2212"}
+.tbl table{width:100%;border-collapse:collapse;font-size:13.5px;margin:2px 0 10px;font-variant-numeric:tabular-nums}
+.tbl th,.tbl td{padding:5px 6px;border-bottom:1px solid var(--line);text-align:right;font-weight:400}
+.tbl thead th{color:var(--muted);font-weight:600}
+.tbl th:first-child{text-align:left}
+.tbl tr:last-child th,.tbl tr:last-child td{font-weight:600;border-bottom:0}
+
+.sum h3{font:800 19px/1.2 Archivo,sans-serif}
+.how{font-size:14px;color:var(--muted);margin:4px 0 12px}
+.sents{list-style:none;padding:0;display:grid;gap:8px}
+.sent{display:grid;grid-template-columns:26px minmax(0,1fr);gap:11px;align-items:start;width:100%;text-align:left;padding:11px 12px;background:rgba(23,19,15,.35);border:1px solid var(--line);border-radius:14px;cursor:pointer;font-size:16px;line-height:1.45;transition:border-color .2s ease,background-color .25s ease,box-shadow .25s ease}
+.sent:hover{border-color:rgba(255,181,71,.5)}
+.sent .n{display:grid;place-items:center;width:26px;height:26px;margin-top:-1px;border-radius:50%;border:1.5px solid var(--amber);color:var(--amber);font:800 13px/1 Archivo,sans-serif;transition:background-color .2s ease,color .2s ease}
+.sent b{font-weight:600;color:var(--amber)}
+.sent.hint{border-color:rgba(255,181,71,.6);background:rgba(255,181,71,.06)}
+.sent[aria-pressed=true]{background:rgba(255,181,71,.12);border-color:var(--amber);box-shadow:0 0 24px rgba(255,181,71,.16)}
+.sent[aria-pressed=true] .n{background:var(--amber);color:var(--ink)}
+.fx{transition:opacity .16s ease}
+.swap .fx{opacity:0}
+.src{margin-top:10px;font-size:14px;line-height:1.5;color:var(--muted);min-height:3.4em;padding:10px 12px;border:1px dashed var(--line);border-radius:12px}
+.src b{color:var(--cream);font-weight:600}
+.check{margin-top:10px;font-size:13.5px;color:var(--muted)}
+.foot{margin-top:16px;padding-top:12px;border-top:1px solid var(--line);font:700 14.5px/1.4 Archivo,sans-serif;color:var(--cream)}
+
+/* end */
+.end{border-top:1px solid var(--line);margin-top:34px;padding:42px 0 46px}
+.end h2{font:800 clamp(28px,6vw,42px)/1.05 Archivo,sans-serif}
+.end .lede{margin-bottom:24px}
+.cta{display:inline-block;background:var(--amber);color:var(--ink);text-decoration:none;font:800 18px/1 Archivo,sans-serif;padding:18px 22px;border-radius:16px}
+footer{border-top:1px solid var(--line);padding:28px 0 48px;font-size:14px;color:var(--muted)}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before{transition:none!important;animation:none!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#demo">Skip to the demo</a>
+<div class="wrap">
+<header>
+  <a class="brand" href="../../" aria-label="Porchlight NWA home">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="14.5" y="1" width="3" height="5" fill="#fff4e1"/><rect x="9" y="6" width="14" height="3" rx="1.5" fill="#fff4e1"/><rect x="8" y="9.5" width="16" height="17" rx="4" fill="none" stroke="#fff4e1" stroke-width="2.2"/><ellipse cx="16" cy="18" rx="4" ry="4.8" fill="#ffb547"/><rect x="9" y="27" width="14" height="3" rx="1.5" fill="#fff4e1"/></svg>
+    Porchlight <span>NWA</span>
+  </a>
+  <a class="hbtn" href="../">All demos</a>
+</header>
+
+<main>
+<div class="intro">
+  <div>
+    <p class="kick">Reports</p>
+    <h1>A Monday report that <em>shows its work.</em></h1>
+    <p class="lede">A sample weekly report for a made-up salon: four numbers, two charts and four plain sentences. Tap a sentence and the numbers behind it light up. Point at a day on a chart and the sentence that uses it lights up too.</p>
+    <p class="small">This runs in your browser. Nothing you tap here is sent anywhere.</p>
+  </div>
+  <div class="shot">
+    <img src="../img/monday-report.webp" alt="" width="1080" height="1350">
+    <div class="tag"><b>No mystery numbers.</b> If the report says it, you can see where it came from.</div>
+  </div>
+</div>
+
+<section class="report" id="demo" aria-labelledby="rpName">
+  <div class="rp-top">
+    <div>
+      <h2 id="rpName"><span class="badge">Sample:</span> Juniper Lane Salon</h2>
+      <p class="rp-wk fx" id="wk"></p>
+    </div>
+    <div class="seg" role="group" aria-label="Pick a sample week">
+      <button type="button" data-w="0" aria-pressed="false">Nov 2 to 8</button>
+      <button type="button" data-w="1" aria-pressed="false">Nov 9 to 15</button>
+      <button type="button" data-w="2" aria-pressed="true">Nov 16 to 22</button>
+    </div>
+  </div>
+
+  <div class="tiles">
+    <button type="button" class="tile" data-k="msgs"><span class="cite" aria-hidden="true"></span><span class="tl">Messages</span><span class="tv"><span class="num">0</span></span><span class="tc fx"></span><span class="ts">Facebook and Instagram inbox</span></button>
+    <button type="button" class="tile" data-k="views"><span class="cite" aria-hidden="true"></span><span class="tl">Video views</span><span class="tv"><span class="num">0</span></span><span class="tc fx"></span><span class="ts">All videos, IG, FB and TikTok</span></button>
+    <button type="button" class="tile" data-k="follow"><span class="cite" aria-hidden="true"></span><span class="tl">New followers</span><span class="tv"><span class="num">0</span></span><span class="tc fx"></span><span class="ts">IG, FB and TikTok together</span></button>
+    <button type="button" class="tile" data-k="best"><span class="cite" aria-hidden="true"></span><span class="tl">Best post</span><span class="tv"><span class="num">0</span><small>views</small></span><span class="tt fx"></span><span class="tc fx"></span></button>
+  </div>
+
+  <div class="rp-body">
+    <div class="sum">
+      <h3>This week in plain English</h3>
+      <p class="how">Tap a sentence to see where its numbers came from. Tap it again to clear.</p>
+      <ol class="sents">
+        <li><button type="button" class="sent" aria-pressed="false"><span class="n" aria-hidden="true">1</span><span><span class="sr-only">Sentence 1: </span><span class="st fx"></span></span></button></li>
+        <li><button type="button" class="sent" aria-pressed="false"><span class="n" aria-hidden="true">2</span><span><span class="sr-only">Sentence 2: </span><span class="st fx"></span></span></button></li>
+        <li><button type="button" class="sent" aria-pressed="false"><span class="n" aria-hidden="true">3</span><span><span class="sr-only">Sentence 3: </span><span class="st fx"></span></span></button></li>
+        <li><button type="button" class="sent" aria-pressed="false"><span class="n" aria-hidden="true">4</span><span><span class="sr-only">Sentence 4: </span><span class="st fx"></span></span></button></li>
+      </ol>
+      <p class="src" id="src" aria-live="polite"></p>
+      <p class="check">A real person checks every number before a report goes out.</p>
+    </div>
+
+    <div class="charts">
+      <figure class="chart" aria-labelledby="hV">
+        <figcaption><h3 id="hV">Video views by day</h3><span>All videos, every platform</span></figcaption>
+        <div class="plot" id="plotV"><svg aria-hidden="true" focusable="false"></svg><div class="cols" role="group" aria-label="Video views by day. Use the arrow keys to move between days."></div><div class="tip" aria-hidden="true" hidden></div></div>
+        <details class="tbl"><summary>Show as a table</summary><div class="tw"></div></details>
+      </figure>
+      <figure class="chart" aria-labelledby="hM">
+        <figcaption><h3 id="hM">Messages by day</h3><span>New conversations, FB and IG</span></figcaption>
+        <div class="plot" id="plotM"><svg aria-hidden="true" focusable="false"></svg><div class="cols" role="group" aria-label="Messages by day. Use the arrow keys to move between days."></div><div class="tip" aria-hidden="true" hidden></div></div>
+        <details class="tbl"><summary>Show as a table</summary><div class="tw"></div></details>
+      </figure>
+    </div>
+  </div>
+
+  <p class="foot">Every number shows where it came from. Sample data.</p>
+</section>
+
+<section class="end" aria-labelledby="endTitle">
+  <h2 id="endTitle">Want to see what we'd make for you?</h2>
+  <p class="lede">Start with 3 free sample posts made from your own photos. If a weekly report like this would help too, we can talk about it then.</p>
+  <a class="cta" href="sms:+15018176397">Get 3 free sample posts</a>
+  <p class="small">Or <a href="https://www.facebook.com/profile.php?id=61597113237614" target="_blank" rel="noopener">message Porchlight NWA on Facebook</a></p>
+</section>
+</main>
+
+<footer>Porchlight NWA &middot; Fayetteville, Arkansas &middot; Juniper Lane Salon is a made-up sample business, and every number on this page is sample data. The photo is an illustration made with AI.</footer>
+</div>
+<p class="sr-only" aria-live="polite" id="live"></p>
+
+<script>
+(function(){
+'use strict';
+var mq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+function still(){ return !!(mq && mq.matches); }
+
+var DAY = ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+var SH = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+var TN = {msgs:'Messages', views:'Video views', follow:'New followers', best:'Best post'};
+var ORDER = ['msgs','views','follow','best'];
+
+// Sample data. One object per week drives every tile, chart, table and sentence,
+// so the words can only say what the charts draw.
+// PRIOR is the week before the first sample week, used only for week-over-week change.
+var PRIOR = {msgs:31, views:4180, follow:12, best:960};
+var WEEKS = [
+  {start:2,  sent:'Nov 9',  views:[340,450,410,720,1180,910,430],  msgs:[3,7,5,6,4,8,2],   follow:15, post:{t:'Fall color refresh', d:3, v:1320}},
+  {start:9,  sent:'Nov 16', views:[380,520,1460,980,760,690,350],  msgs:[2,6,9,7,5,4,1],   follow:22, post:{t:'Silk press in 60 seconds', d:1, v:2050}},
+  {start:16, sent:'Nov 23', views:[410,560,600,640,820,1590,1240], msgs:[4,8,7,9,11,14,5], follow:19, post:{t:'Holiday updo try-on', d:4, v:1780}}
+];
+
+var S = {w:2, sel:0, hov:null, hovSent:-1};
+var shown = [0,0,0,0];
+
+function sum(a){ var s = 0; for (var i = 0; i < a.length; i++) s += a[i]; return s; }
+function top(a){ var b = 0; for (var i = 1; i < a.length; i++) if (a[i] > a[b]) b = i; return b; }
+function fmt(n){ return Math.round(n).toLocaleString('en-US'); }
+function tot(i){ var w = WEEKS[i]; return {msgs:sum(w.msgs), views:sum(w.views), follow:w.follow, best:w.post.v}; }
+function prev(i){ return i ? tot(i - 1) : PRIOR; }
+function pct(a, b){ return Math.round((a - b) / b * 100); }
+function dateOf(w, i){ return 'Nov ' + (w.start + i); }
+function b(x){ return '<b>' + x + '</b>'; }
+function cnt(d){ return d > 0 ? b(d) + ' more than last week' : d < 0 ? b(-d) + ' fewer than last week' : 'the same as last week'; }
+function pctWords(p){ return p > 0 ? 'up ' + b(p + '%') + ' from last week' : p < 0 ? 'down ' + b(-p + '%') + ' from last week' : 'about the same as last week'; }
+function bestWords(p){ return p > 0 ? b(p + '%') + ' more than last week’s best' : p < 0 ? b(-p + '%') + ' fewer than last week’s best' : 'the same as last week’s best'; }
+
+// Each sentence lists the keys it cites: t = tile, v = a day on the views chart, m = a day on the messages chart.
+function notes(i){
+  var w = WEEKS[i], t = tot(i), p = prev(i), mk = top(w.msgs), pk = top(w.views);
+  return [
+    {h:'You got ' + b(t.msgs) + ' messages, ' + cnt(t.msgs - p.msgs) + ', and ' + DAY[mk] + ' was the busiest day with ' + b(w.msgs[mk]) + '.', c:['tmsgs', 'm' + mk]},
+    {h:'Your videos got ' + b(fmt(t.views)) + ' views, ' + pctWords(pct(t.views, p.views)) + ', and ' + DAY[pk] + ' was the biggest day with ' + b(fmt(w.views[pk])) + '.', c:['tviews', 'v' + pk]},
+    {h:'Your best post was ' + DAY[w.post.d] + '’s “' + w.post.t + '” reel, with ' + b(fmt(t.best)) + ' views, ' + bestWords(pct(t.best, p.best)) + '.', c:['tbest', 'v' + w.post.d]},
+    {h:'You picked up ' + b(t.follow) + ' new followers, ' + cnt(t.follow - p.follow) + '.', c:['tfollow']}
+  ];
+}
+function revMap(N){
+  var r = {};
+  N.forEach(function(n, i){ n.c.forEach(function(k){ (r[k] = r[k] || []).push(i); }); });
+  return r;
+}
+function where(k){
+  if (k.charAt(0) === 't') return 'the ' + TN[k.slice(1)] + ' tile';
+  var i = +k.slice(1);
+  return DAY[i] + ', ' + dateOf(WEEKS[S.w], i) + ' on the ' + (k.charAt(0) === 'v' ? 'video views' : 'messages') + ' chart';
+}
+
+var root = document.getElementById('demo');
+var segs = [].slice.call(root.querySelectorAll('.seg button'));
+var sents = [].slice.call(root.querySelectorAll('.sent'));
+var TILE = {};
+[].forEach.call(root.querySelectorAll('.tile'), function(t){ TILE[t.getAttribute('data-k')] = t; });
+var srcEl = document.getElementById('src'), live = document.getElementById('live'), wkEl = document.getElementById('wk');
+
+// Chart geometry, in CSS pixels. .cols uses the same left and right insets.
+var L = 34, R = 8, T = 36, B = 26;
+function plotH(){ return window.innerWidth >= 900 ? 196 : 168; }
+var CH = [
+  {k:'v', kind:'line', plot:document.getElementById('plotV'), max:1800, ticks:[0,600,1200,1800], unit:'video views', data:'views',
+    tl:function(t){ return t >= 1000 ? (t / 1000) + 'k' : String(t); }},
+  {k:'m', kind:'bar', plot:document.getElementById('plotM'), max:15, ticks:[0,5,10,15], unit:'messages', data:'msgs',
+    tl:function(t){ return String(t); }}
+];
+var vals = {v:[0,0,0,0,0,0,0], m:[0,0,0,0,0,0,0]};
+
+CH.forEach(function(ch){
+  ch.svg = ch.plot.querySelector('svg');
+  ch.tip = ch.plot.querySelector('.tip');
+  ch.tw = ch.plot.parentNode.querySelector('.tw');
+  var cols = ch.plot.querySelector('.cols');
+  ch.btns = [];
+  for (var i = 0; i < 7; i++) {
+    var bt = document.createElement('button');
+    bt.type = 'button';
+    bt.className = 'col';
+    bt.tabIndex = i === 0 ? 0 : -1;
+    bt.setAttribute('data-key', ch.k + i);
+    cols.appendChild(bt);
+    ch.btns.push(bt);
+    wireCol(ch, bt, i);
+  }
+});
+
+function wireCol(ch, bt, i){
+  var key = ch.k + i;
+  function on(){ S.hov = key; paintLinks(); showTip(ch, i); }
+  function off(){ if (S.hov === key) { S.hov = null; paintLinks(); } ch.tip.hidden = true; }
+  bt.addEventListener('mouseenter', on);
+  bt.addEventListener('mouseleave', function(){ if (document.activeElement !== bt) off(); });
+  bt.addEventListener('focus', function(){ ch.btns.forEach(function(x){ x.tabIndex = -1; }); bt.tabIndex = 0; on(); });
+  bt.addEventListener('blur', off);
+  bt.addEventListener('click', function(){
+    var r = revMap(notes(S.w))[key];
+    if (r && r.length) { select(r[0], false); }
+    else {
+      var w = WEEKS[S.w];
+      live.textContent = DAY[i] + ', ' + dateOf(w, i) + ': ' + fmt(w[ch.data][i]) + ' ' + ch.unit + '. No sentence uses this day.';
+    }
+    showTip(ch, i);
+  });
+  bt.addEventListener('keydown', function(e){
+    var n = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? i + 1 : e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? i - 1 : e.key === 'Home' ? 0 : e.key === 'End' ? 6 : null;
+    if (n === null) return;
+    e.preventDefault();
+    n = (n + 7) % 7;
+    ch.btns[n].focus();
+  });
+}
+
+function showTip(ch, i){
+  if (!ch.geo) return;
+  var w = WEEKS[S.w], v = w[ch.data][i], r = revMap(notes(S.w))[ch.k + i];
+  var x = ch.geo.X(i), y = ch.geo.Y(vals[ch.k][i]), lit = S.lit && S.lit[ch.k + i];
+  ch.tip.innerHTML = SH[i] + ', ' + dateOf(w, i) + ': <b>' + fmt(v) + '</b> ' + ch.unit +
+    '<i>' + (r ? 'Used in sentence ' + r.map(function(n){ return n + 1; }).join(' and ') : 'Not used in a sentence') + '</i>';
+  ch.tip.hidden = false;
+  var half = ch.tip.offsetWidth / 2, W = ch.geo.W;
+  ch.tip.style.left = Math.max(half, Math.min(W - half, x)) + 'px';
+  ch.tip.style.top = Math.max(-8, y - (lit ? 40 : 12)) + 'px';
+}
+
+function pill(x, y, val, n, W){
+  var vs = String(val), w = Math.round(30 + vs.length * 7.4), h = 22;
+  var px = Math.max(L - 8, Math.min(W - R - w + 6, x - w / 2)), py = Math.max(1, y - h - 9);
+  return '<g><rect class="pb" x="' + px + '" y="' + py + '" width="' + w + '" height="' + h + '" rx="11"/>' +
+    '<circle class="pc" cx="' + (px + 11) + '" cy="' + (py + 11) + '" r="8"/>' +
+    '<text class="pn" x="' + (px + 11) + '" y="' + (py + 15) + '" text-anchor="middle">' + n + '</text>' +
+    '<text class="pv" x="' + (px + 23) + '" y="' + (py + 15.5) + '">' + vs + '</text></g>';
+}
+
+function render(ch){
+  var W = ch.plot.clientWidth || 320, H = plotH(), pw = W - L - R, ph = H - T - B, st = pw / 7, v = vals[ch.k];
+  var lit = S.lit || {}, hint = S.hint || {}, i, s = '', pills = '';
+  function X(j){ return L + (j + 0.5) * st; }
+  function Y(n){ return T + (1 - Math.max(0, Math.min(n, ch.max)) / ch.max) * ph; }
+  if (ch.kind === 'line') s += '<defs><linearGradient id="gv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb547" stop-opacity=".34"/><stop offset="1" stop-color="#ffb547" stop-opacity="0"/></linearGradient></defs>';
+  ch.ticks.forEach(function(t){
+    var y = Y(t).toFixed(1);
+    s += '<line class="g" x1="' + L + '" x2="' + (W - R) + '" y1="' + y + '" y2="' + y + '"/>' +
+      '<text class="yl" x="' + (L - 7) + '" y="' + (+y + 4) + '" text-anchor="end">' + ch.tl(t) + '</text>';
+  });
+  for (i = 0; i < 7; i++) {
+    var k = ch.k + i;
+    s += '<text class="dl' + (lit[k] ? ' on' : hint[k] ? ' hi' : '') + '" x="' + X(i).toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle">' + SH[i] + '</text>';
+  }
+  if (ch.kind === 'line') {
+    var d = '';
+    for (i = 0; i < 7; i++) d += (i ? 'L' : 'M') + X(i).toFixed(1) + ',' + Y(v[i]).toFixed(1);
+    s += '<path class="ar" d="' + d + 'L' + X(6).toFixed(1) + ',' + Y(0) + 'L' + X(0).toFixed(1) + ',' + Y(0) + 'Z"/><path class="ln" d="' + d + '"/>';
+    for (i = 0; i < 7; i++) {
+      var kk = ch.k + i, cx = X(i).toFixed(1), cy = Y(v[i]).toFixed(1);
+      if (lit[kk]) {
+        s += '<circle class="halo" cx="' + cx + '" cy="' + cy + '" r="13"/><circle class="pt on" cx="' + cx + '" cy="' + cy + '" r="6"/>';
+        pills += pill(X(i), Y(v[i]), fmt(v[i]), S.sel + 1, W);
+      } else {
+        s += '<circle class="pt' + (hint[kk] ? ' hi' : '') + '" cx="' + cx + '" cy="' + cy + '" r="' + (hint[kk] ? 5.5 : 4) + '"/>';
+      }
+    }
+  } else {
+    var bw = Math.min(30, st * 0.56);
+    for (i = 0; i < 7; i++) {
+      var kb = ch.k + i, x0 = (X(i) - bw / 2).toFixed(1), y0 = Y(v[i]), bh = Math.max(0, Y(0) - y0);
+      if (lit[kb]) s += '<rect class="halo" x="' + (X(i) - bw / 2 - 5).toFixed(1) + '" y="' + (y0 - 5).toFixed(1) + '" width="' + (bw + 10).toFixed(1) + '" height="' + (bh + 5).toFixed(1) + '" rx="7"/>';
+      s += '<rect class="br' + (lit[kb] ? ' on' : hint[kb] ? ' hi' : '') + '" x="' + x0 + '" y="' + y0.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + bh.toFixed(1) + '" rx="4"/>';
+      if (lit[kb]) pills += pill(X(i), y0 - 3, Math.round(v[i]), S.sel + 1, W);
+      else s += '<text class="bv" x="' + X(i).toFixed(1) + '" y="' + (y0 - 7).toFixed(1) + '" text-anchor="middle">' + Math.round(v[i]) + '</text>';
+    }
+  }
+  ch.svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+  ch.svg.setAttribute('height', H);
+  ch.svg.innerHTML = s + pills;
+  ch.geo = {X:X, Y:Y, W:W};
+}
+
+function paintLinks(){
+  var N = notes(S.w), lit = {}, hint = {}, rv = revMap(N), hs = [];
+  if (S.sel >= 0) N[S.sel].c.forEach(function(k){ lit[k] = 1; });
+  if (S.hovSent >= 0) N[S.hovSent].c.forEach(function(k){ hint[k] = 1; });
+  if (S.hov) { hint[S.hov] = 1; hs = rv[S.hov] || []; }
+  S.lit = lit; S.hint = hint;
+  ORDER.forEach(function(k){
+    var t = TILE[k], kk = 't' + k;
+    t.classList.toggle('lit', !!lit[kk]);
+    t.classList.toggle('hint', !!hint[kk] && !lit[kk]);
+    t.querySelector('.cite').textContent = lit[kk] ? String(S.sel + 1) : '';
+  });
+  sents.forEach(function(el, i){
+    el.setAttribute('aria-pressed', String(i === S.sel));
+    el.classList.toggle('hint', hs.indexOf(i) >= 0 && i !== S.sel);
+  });
+  CH.forEach(render);
+}
+
+function writeSrc(){
+  if (S.sel < 0) { srcEl.innerHTML = 'Tap a sentence to light up the numbers behind it.'; return; }
+  var parts = notes(S.w)[S.sel].c.map(function(k){ return '<b>' + where(k) + '</b>'; });
+  srcEl.innerHTML = 'Sentence ' + (S.sel + 1) + ' comes from ' + parts.join(' and ') + '.';
+}
+
+function setChg(el, d, unit, since){
+  var c = el.querySelector('.tc');
+  c.className = 'tc fx' + (d > 0 ? ' up' : '');
+  c.innerHTML = d ? '<span aria-hidden="true">' + (d > 0 ? '▲' : '▼') + '</span>' + (d > 0 ? 'Up ' : 'Down ') + Math.abs(d) + unit + ' from ' + since : 'Same as ' + since;
+}
+
+function table(cap, head, rows){
+  return '<table><caption class="sr-only">' + cap + '</caption><thead><tr><th scope="col">' + head[0] + '</th><th scope="col">' + head[1] + '</th></tr></thead><tbody>' +
+    rows.map(function(r){ return '<tr><th scope="row">' + r[0] + '</th><td>' + r[1] + '</td></tr>'; }).join('') + '</tbody></table>';
+}
+
+function paintText(){
+  var w = WEEKS[S.w], t = tot(S.w), p = prev(S.w), N = notes(S.w), rv = revMap(N);
+  wkEl.textContent = 'Covers Mon, Nov ' + w.start + ' to Sun, Nov ' + (w.start + 6) + ', 2026. Sent Monday, ' + w.sent + '.';
+  sents.forEach(function(el, i){ el.querySelector('.st').innerHTML = N[i].h; });
+  setChg(TILE.msgs, t.msgs - p.msgs, '', 'last week');
+  setChg(TILE.views, pct(t.views, p.views), '%', 'last week');
+  setChg(TILE.follow, t.follow - p.follow, '', 'last week');
+  setChg(TILE.best, pct(t.best, p.best), '%', 'last week’s best');
+  TILE.best.querySelector('.tt').textContent = '“' + w.post.t + '” reel, ' + SH[w.post.d];
+  CH.forEach(function(ch){
+    var a = w[ch.data];
+    ch.tw.innerHTML = table((ch.k === 'v' ? 'Video views' : 'Messages') + ' by day, sample week of Nov ' + w.start + ' to ' + (w.start + 6),
+      ['Day', ch.k === 'v' ? 'Views' : 'Messages'],
+      a.map(function(n, i){ return [SH[i] + ', ' + dateOf(w, i), fmt(n)]; }).concat([['Total', fmt(sum(a))]]));
+    ch.btns.forEach(function(bt, i){
+      var r = rv[ch.k + i];
+      bt.setAttribute('aria-label', DAY[i] + ', ' + dateOf(w, i) + ': ' + fmt(a[i]) + ' ' + ch.unit + '.' +
+        (r ? ' Used in sentence ' + r.map(function(n){ return n + 1; }).join(' and ') + '.' : ''));
+    });
+  });
+  writeSrc();
+}
+
+function paintNums(){
+  ORDER.forEach(function(k, i){ TILE[k].querySelector('.num').textContent = fmt(shown[i]); });
+}
+
+var anim = 0;
+function tween(ms, f){
+  var id = ++anim, t0 = performance.now();
+  if (still()) { f(1); return; }
+  requestAnimationFrame(function step(t){
+    if (id !== anim) return;
+    var k = Math.min(1, (t - t0) / ms), e = k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+    f(e);
+    if (k < 1) requestAnimationFrame(step);
+  });
+}
+
+function goTo(i, ms){
+  var w = WEEKS[i], t = tot(i), toT = [t.msgs, t.views, t.follow, t.best];
+  var fv = vals.v.slice(), fm = vals.m.slice(), ft = shown.slice();
+  tween(ms, function(e){
+    for (var j = 0; j < 7; j++) { vals.v[j] = fv[j] + (w.views[j] - fv[j]) * e; vals.m[j] = fm[j] + (w.msgs[j] - fm[j]) * e; }
+    for (var q = 0; q < 4; q++) shown[q] = ft[q] + (toT[q] - ft[q]) * e;
+    paintNums(); paintLinks();
+  });
+}
+
+var swapT;
+function swapText(fn){
+  if (still()) { fn(); return; }
+  root.classList.add('swap');
+  clearTimeout(swapT);
+  swapT = setTimeout(function(){ fn(); root.classList.remove('swap'); }, 170);
+}
+
+function setWeek(i){
+  if (i === S.w) return;
+  S.w = i;
+  segs.forEach(function(x){ x.setAttribute('aria-pressed', String(+x.getAttribute('data-w') === i)); });
+  CH.forEach(function(ch){ ch.tip.hidden = true; });
+  swapText(paintText);
+  goTo(i, 560);
+  var w = WEEKS[i], t = tot(i);
+  live.textContent = 'Showing the sample week of Nov ' + w.start + ' to ' + (w.start + 6) + ': ' + t.msgs + ' messages, ' + fmt(t.views) + ' video views, ' + t.follow + ' new followers, best post ' + fmt(t.best) + ' views.';
+}
+
+function select(i, toggle, reveal){
+  S.sel = toggle && S.sel === i ? -1 : i;
+  writeSrc();
+  paintLinks();
+  if (reveal && S.sel >= 0) bringIntoView();
+}
+
+// On one-column screens, if everything a sentence points to is off screen, scroll just enough to show one of it.
+function bringIntoView(){
+  if (window.innerWidth >= 900) return;
+  var vh = window.innerHeight, els = notes(S.w)[S.sel].c.map(function(k){
+    return k.charAt(0) === 't' ? TILE[k.slice(1)] : (k.charAt(0) === 'v' ? CH[0] : CH[1]).plot;
+  });
+  var seen = els.some(function(el){ var r = el.getBoundingClientRect(); return r.bottom > 30 && r.top < vh - 30; });
+  if (!seen) els[els.length - 1].scrollIntoView({block:'nearest', behavior: still() ? 'auto' : 'smooth'});
+}
+
+segs.forEach(function(x){ x.addEventListener('click', function(){ setWeek(+x.getAttribute('data-w')); }); });
+sents.forEach(function(el, i){
+  el.addEventListener('click', function(){ select(i, true, true); });
+  el.addEventListener('mouseenter', function(){ S.hovSent = i; paintLinks(); });
+  el.addEventListener('mouseleave', function(){ if (S.hovSent === i && document.activeElement !== el) { S.hovSent = -1; paintLinks(); } });
+  el.addEventListener('focus', function(){ S.hovSent = i; paintLinks(); });
+  el.addEventListener('blur', function(){ if (S.hovSent === i) { S.hovSent = -1; paintLinks(); } });
+});
+ORDER.forEach(function(k){
+  var t = TILE[k], key = 't' + k;
+  t.addEventListener('click', function(){ var r = revMap(notes(S.w))[key]; if (r) select(r[0], false); });
+  t.addEventListener('mouseenter', function(){ S.hov = key; paintLinks(); });
+  t.addEventListener('mouseleave', function(){ if (S.hov === key && document.activeElement !== t) { S.hov = null; paintLinks(); } });
+  t.addEventListener('focus', function(){ S.hov = key; paintLinks(); });
+  t.addEventListener('blur', function(){ if (S.hov === key) { S.hov = null; paintLinks(); } });
+});
+document.addEventListener('keydown', function(e){
+  if (e.key === 'Escape' && S.sel >= 0) { select(-1, false); live.textContent = 'Highlight cleared.'; }
+});
+
+var rz;
+window.addEventListener('resize', function(){
+  cancelAnimationFrame(rz);
+  rz = requestAnimationFrame(function(){ CH.forEach(render); CH.forEach(function(ch){ ch.tip.hidden = true; }); });
+});
+
+// First paint: text right away, numbers and charts grow in once the report is on screen.
+paintText();
+paintNums();
+paintLinks();
+function intro(){ goTo(S.w, 900); }
+if (still() || !('IntersectionObserver' in window)) intro();
+else {
+  var io = new IntersectionObserver(function(es){
+    if (es.some(function(en){ return en.isIntersecting; })) { io.disconnect(); intro(); }
+  }, {threshold:0.15});
+  io.observe(root);
+}
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ CH.forEach(render); });
+})();
+</script>
+</body>
+</html>

@@ -69,6 +69,15 @@ footer{border-top:1px solid var(--line);padding:30px 0 50px;font-size:14px;color
 .rise{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
 .rise.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.rise{opacity:1;transform:none;transition:none}}
+.tries{display:grid;gap:14px;margin-top:22px;grid-template-columns:repeat(2,1fr)}
+@media(min-width:760px){.tries{grid-template-columns:repeat(3,1fr)}}
+.try{position:relative;display:block;border-radius:18px;overflow:hidden;border:1px solid var(--line);text-decoration:none;color:var(--cream);aspect-ratio:4/5;background:var(--night2)}
+.try img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .4s ease}
+.try:hover img{transform:scale(1.04)}
+.try span{position:absolute;left:0;right:0;bottom:0;padding:48px 14px 14px;background:linear-gradient(180deg,transparent,rgba(18,14,11,.92) 55%);font:800 17px/1.15 Archivo,sans-serif}
+.try small{display:block;font:700 11px/1 Archivo,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--amber);margin-bottom:6px}
+.try:focus-visible{outline:3px solid var(--cream);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.try img{transition:none}.try:hover img{transform:none}}
 </style>
 </head>
 <body>
@@ -78,7 +87,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 50px;font-size:14px;color
     <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="14.5" y="1" width="3" height="5" fill="#fff4e1"/><rect x="9" y="6" width="14" height="3" rx="1.5" fill="#fff4e1"/><rect x="8" y="9.5" width="16" height="17" rx="4" fill="none" stroke="#fff4e1" stroke-width="2.2"/><ellipse cx="16" cy="18" rx="4" ry="4.8" fill="#ffb547"/><rect x="9" y="27" width="14" height="3" rx="1.5" fill="#fff4e1"/></svg>
     Porchlight <span>NWA</span>
   </a>
-  <a class="hbtn" href="sms:+15018176397">Text us</a>
+  <span style="display:flex;gap:8px"><a class="hbtn" href="https://www.facebook.com/profile.php?id=61597113237614" target="_blank" rel="noopener">Facebook</a><a class="hbtn" href="sms:+15018176397">Text us</a></span>
 </header>
 
 <main id="top">
@@ -88,7 +97,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 50px;font-size:14px;color
     <p class="lede">Short videos and posts for Northwest Arkansas businesses, made from your own photos and posted for you every week. You approve every one. You never have to open an editing app.</p>
     <div class="btns">
       <a class="cta" href="sms:+15018176397&amp;body=Hi%2C%20I%27d%20like%203%20free%20sample%20posts%20for%20my%20business.">Get 3 free sample posts</a>
-      <a class="ghost" href="#how">How it works</a>
+      <a class="ghost" href="#try">Try the demos</a>
     </div>
     <p class="small">Local, in person, and run by a University of Arkansas student in Fayetteville.</p>
   </div>
@@ -106,6 +115,21 @@ footer{border-top:1px solid var(--line);padding:30px 0 50px;font-size:14px;color
     <div class="card"><div class="num">2</div><h3>You pick what fits</h3><p>A one-time Reel Pack or a month-to-month plan. Either way, a full refund in the first 14 days.</p></div>
     <div class="card"><div class="num">3</div><h3>You tap approve</h3><p>Each week your posts arrive by text. Say yes and they go up at the right times. Say no and we fix them.</p></div>
   </div>
+</section>
+
+<section id="try" class="rise">
+  <p class="kick">Try it</p>
+  <h2>Don't take our word for it. Try the work.</h2>
+  <p>Six working demos of what we set up for local businesses. They run in your browser, and nothing you type or upload leaves your phone.</p>
+  <div class="tries">
+    <a class="try" href="try/photo-to-post/"><img src="try/img/coffee-shop.webp" alt="" loading="lazy" width="1080" height="1350"><span><small>Social media</small>Turn a photo into a post</span></a>
+    <a class="try" href="try/clip-cutter/"><img src="try/img/podcast-studio.webp" alt="" loading="lazy" width="1080" height="1350"><span><small>Clipping</small>One long video, a week of clips</span></a>
+    <a class="try" href="try/front-desk/"><img src="try/img/shop-counter-chat.webp" alt="" loading="lazy" width="1080" height="1350"><span><small>Front desk</small>Answers after hours</span></a>
+    <a class="try" href="try/missed-call/"><img src="try/img/contractor-truck.webp" alt="" loading="lazy" width="1080" height="1350"><span><small>Calls</small>A missed call becomes a booked visit</span></a>
+    <a class="try" href="try/monday-report/"><img src="try/img/monday-report.webp" alt="" loading="lazy" width="1080" height="1350"><span><small>Reports</small>A Monday report that shows its work</span></a>
+    <a class="try" href="try/review-replies/"><img src="try/img/office-desk.webp" alt="" loading="lazy" width="1080" height="1350"><span><small>Reviews</small>Review replies in your voice</span></a>
+  </div>
+  <p class="small"><a href="try/">See all demos</a> · Photos are illustrations made with AI. Sample businesses only.</p>
 </section>
 
 <section id="plans" class="rise">
