@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=720, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Review replies reel | Porchlight NWA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* 20-second vertical reel in Porchlight formatting. 720x1280, plays itself, no audio.
+   Safe zone: 64 px sides, nothing important above 140 px or below 1020 px.
+   Timeline: every delay below is seconds from the start (the root gets .go). No randomness. */
+:root{--night:#17130f;--night2:#211b15;--line:#3a3027;--cream:#fff4e1;--muted:#d9cbb4;--amber:#ffb547;--ink:#1b140c;--dusk:#7d705f;--e:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:720px;height:1280px;overflow:hidden;background:#17130f}
+body{font:400 24px/1.4 Figtree,system-ui,sans-serif;color:var(--cream);-webkit-font-smoothing:antialiased}
+#r{position:relative;width:720px;height:1280px;overflow:hidden;background:#17130f}
+#bg{position:absolute;inset:0;width:720px;height:1280px;object-fit:cover;display:block}
+.shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(16,11,7,.94) 0%,rgba(16,11,7,.78) 26%,rgba(16,11,7,.2) 46%,rgba(16,11,7,.05) 64%,rgba(16,11,7,.86) 100%)}
+.warm{position:absolute;inset:0;background:radial-gradient(70% 40% at 70% 72%,rgba(255,170,60,.16),transparent 70%);mix-blend-mode:screen}
+.dim{position:absolute;inset:0;opacity:0;background:radial-gradient(90% 55% at 50% 46%,rgba(52,36,20,.88),rgba(13,9,6,.97))}
+.dim2{position:absolute;inset:0;opacity:0;background:radial-gradient(70% 45% at 50% 40%,rgba(70,46,18,.6),rgba(10,7,5,.98) 75%)}
+.dots{position:absolute;inset:0;opacity:0;background-image:radial-gradient(rgba(255,244,225,.07) 1.5px,transparent 2px);background-size:34px 34px;-webkit-mask-image:radial-gradient(70% 50% at 50% 50%,#000,transparent);mask-image:radial-gradient(70% 50% at 50% 50%,#000,transparent)}
+.grain{position:absolute;inset:0;opacity:.06;pointer-events:none;z-index:30;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.sweep{position:absolute;inset:0;z-index:25;pointer-events:none;background:linear-gradient(105deg,transparent 38%,rgba(255,233,190,.13) 50%,transparent 62%);transform:translateX(-110%)}
+
+/* brand bug, the whole time */
+.bug{position:absolute;z-index:20;left:64px;top:58px;display:flex;align-items:center;gap:14px;font:800 22px/1 Archivo,sans-serif;letter-spacing:.16em;color:var(--cream);text-shadow:0 2px 14px rgba(0,0,0,.6)}
+.bug svg{width:44px;height:44px;filter:drop-shadow(0 0 10px rgba(255,181,71,.65))}
+.bug b{color:var(--amber);font-weight:800}
+/* progress across the top, same as every Porchlight reel: fills over the full 20 s and stays full on the end card */
+#prog{position:absolute;z-index:20;left:0;right:0;top:0;height:5px;background:rgba(255,244,225,.08)}
+#prog i{display:block;height:100%;background:var(--amber);transform-origin:left;transform:scaleX(0);box-shadow:0 0 14px rgba(255,181,71,.9)}
+.go #prog i{animation:progFill 20s linear both}
+@keyframes progFill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.samp{position:absolute;right:64px;top:62px;z-index:20;font:800 16px/1 Archivo,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--amber);padding:11px 15px;border-radius:999px;border:1.5px solid rgba(255,181,71,.75);background:rgba(14,10,7,.62)}
+
+/* scenes */
+.sc{position:absolute;inset:0;opacity:0;z-index:5}
+.go .sc{animation:scIn .45s var(--e) var(--a) both,scOut .4s var(--e) var(--b) forwards}
+.go .sc.last{animation:scIn .5s var(--e) var(--a) both}
+@keyframes scIn{from{opacity:0}to{opacity:1}}
+@keyframes scOut{from{opacity:1}to{opacity:0}}
+
+/* captions: big Archivo 900, one amber word that lights up */
+.cap{position:absolute;left:64px;right:64px;top:214px;font:900 82px/.98 Archivo,sans-serif;letter-spacing:-.03em;color:var(--cream);text-shadow:0 6px 34px rgba(0,0,0,.6)}
+.cap .w{display:inline-block;opacity:0}
+.go .cap .w{animation:wup .6s var(--e) var(--d) both}
+.cap .hl{color:var(--dusk)}
+.go .cap .hl{animation:wup .6s var(--e) var(--d) both,hlit .55s var(--e) var(--h) both}
+@keyframes wup{from{opacity:0;transform:translateY(36px)}to{opacity:1;transform:none}}
+@keyframes hlit{from{color:var(--dusk);text-shadow:0 6px 34px rgba(0,0,0,.6)}to{color:var(--amber);text-shadow:0 0 44px rgba(255,181,71,.55),0 6px 34px rgba(0,0,0,.5)}}
+.kick{position:absolute;left:64px;top:166px;display:flex;align-items:center;gap:12px;font:800 23px/1 Archivo,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--amber);opacity:0}
+.kick::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--amber);box-shadow:0 0 16px rgba(255,181,71,.9)}
+
+/* reveal primitives */
+.up,.pop,.drop{opacity:0}
+.go .up{animation:up .65s var(--e) var(--d) both}
+.go .pop{animation:pop .6s var(--e) var(--d) both}
+.go .drop{animation:drop .75s var(--e) var(--d) both}
+@keyframes up{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:0;transform:translateY(12px) scale(.9)}60%{opacity:1;transform:scale(1.025)}to{opacity:1;transform:none}}
+@keyframes drop{from{opacity:0;transform:translateY(-60px) scale(.95)}to{opacity:1;transform:none}}
+.vis{position:absolute;left:64px;right:64px}
+.card{background:rgba(33,27,21,.95);border:1.5px solid var(--line);border-radius:30px;box-shadow:0 40px 90px -40px rgba(0,0,0,.95)}
+.snum{display:inline-flex;align-items:center;font:800 15px/1 Archivo,sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:10px 14px;border-radius:999px;border:1.5px dashed rgba(217,203,180,.6);color:var(--muted);white-space:nowrap;background:rgba(14,10,7,.5)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.lbl{font:800 21px/1.2 Archivo,sans-serif;color:var(--muted)}
+.ck{width:40px;height:40px;border-radius:50%;flex:none;display:grid;place-items:center;background:var(--amber);box-shadow:0 0 20px rgba(255,181,71,.6)}
+
+/* paper review card */
+.rv{padding:24px 26px 26px;border-radius:30px;color:var(--ink);background:linear-gradient(180deg,#fffaf0,#f3e2c4);box-shadow:0 50px 100px -40px rgba(0,0,0,.95),inset 0 2px 0 rgba(255,255,255,.7)}
+.rv-h{display:flex;align-items:center;gap:16px}
+.av{width:64px;height:64px;border-radius:50%;flex:none;display:grid;place-items:center;background:#2b2118;color:var(--amber);font:800 28px/1 Archivo,sans-serif}
+.rv-n{font:800 28px/1.15 Archivo,sans-serif}
+.rv-m{display:flex;align-items:center;gap:12px;font-size:20px;line-height:1.2;color:#5b4a38;margin-top:4px}
+.rv-t{font-size:28px;line-height:1.38;margin-top:14px}
+.new{margin-left:auto;align-self:flex-start;font:800 15px/1 Archivo,sans-serif;letter-spacing:.12em;text-transform:uppercase;background:var(--ink);color:var(--amber);padding:9px 12px;border-radius:999px}
+.stars{display:inline-flex;gap:3px}
+.stars i{display:block;color:#d6c4a4}
+.stars svg{display:block;width:24px;height:24px;fill:currentColor}
+.go .stars i.on{animation:star .35s var(--e) var(--d) both}
+@keyframes star{from{color:#d6c4a4;transform:scale(.6)}60%{color:#e89400;transform:scale(1.25)}to{color:#d88a00;transform:none}}
+.ring{position:absolute;inset:-4px;border-radius:34px;border:3px solid var(--amber);opacity:0;pointer-events:none}
+.go .ring{animation:ring 1.1s var(--e) var(--d) both}
+@keyframes ring{0%{opacity:.95;transform:none}100%{opacity:0;transform:scale(1.06)}}
+
+/* scene 1 */
+.n1{top:470px}
+.n2{top:700px}
+
+/* scene 2: reading */
+.s2r{top:420px;overflow:hidden}
+.s2r mark{color:inherit;border-radius:6px;padding:0 3px;margin:0 -3px;background:linear-gradient(90deg,rgba(255,181,71,.92),rgba(255,198,110,.78)) no-repeat 0 0/0% 100%;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.s2r mark.bad{background-image:linear-gradient(90deg,rgba(255,154,107,.8),rgba(255,184,150,.65))}
+.go .s2r mark{animation:mk .5s var(--e) var(--d) both}
+@keyframes mk{from{background-size:0% 100%}to{background-size:100% 100%}}
+.scan{position:absolute;left:0;right:0;top:-60px;height:60px;opacity:0;background:linear-gradient(180deg,transparent,rgba(255,170,50,.34));border-bottom:3px solid rgba(214,120,20,.9);box-shadow:0 8px 18px -6px rgba(214,120,20,.55)}
+.go .scan{animation:scan 1.5s var(--e) 3.85s both}
+@keyframes scan{0%{top:-60px;opacity:0}12%{opacity:1}85%{opacity:1}100%{top:100%;opacity:0}}
+.tags{top:696px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.tags div{padding:16px 20px;border-radius:22px;background:rgba(33,27,21,.95);border:1.5px solid var(--line);box-shadow:0 30px 60px -30px rgba(0,0,0,.9)}
+.tags small{display:block;font:800 15px/1.2 Archivo,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--amber)}
+.tags b{display:block;font:800 25px/1.2 Archivo,sans-serif;margin-top:6px}
+
+/* scene 3: draft and checks */
+.dr{top:410px;padding:24px 28px 22px;border-color:rgba(255,181,71,.5);box-shadow:0 40px 90px -40px rgba(0,0,0,.95),0 0 80px -30px rgba(255,181,71,.6)}
+.dr-h{display:flex;align-items:center;gap:12px;font:700 20px/1.2 Archivo,sans-serif;color:var(--muted)}
+.badge{font:800 16px/1 Archivo,sans-serif;letter-spacing:.12em;text-transform:uppercase;background:var(--amber);color:var(--ink);padding:9px 12px;border-radius:999px}
+.dr-t{display:grid;font-size:28px;line-height:1.42;margin-top:14px}
+.dr-t>span{grid-area:1/1}
+.gh{visibility:hidden}
+.typing::after{content:"";display:inline-block;width:3px;height:1.05em;margin-left:3px;vertical-align:-.17em;border-radius:2px;background:var(--amber);box-shadow:0 0 10px rgba(255,181,71,.9)}
+.cut{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:16px;padding-top:16px;border-top:2px dashed rgba(255,244,225,.15);font-size:25px}
+.cut s{position:relative;text-decoration:none;color:var(--muted)}
+.cut s::after{content:"";position:absolute;left:-3px;right:-3px;top:54%;height:3px;border-radius:2px;background:#ff9a6b;transform-origin:left;transform:scaleX(0)}
+.go .cut s::after{animation:strike .45s var(--e) 8.35s both}
+@keyframes strike{from{transform:scaleX(0)}to{transform:none}}
+.flag{font:800 15px/1 Archivo,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#ffc9b0;border:1.5px solid rgba(255,154,107,.7);padding:9px 11px;border-radius:999px}
+.checks{top:812px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.checks div{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:22px;background:rgba(33,27,21,.95);border:1.5px solid rgba(255,181,71,.4);font:800 22px/1.2 Archivo,sans-serif}
+.checks .ck{width:36px;height:36px}
+.checks .ck svg{opacity:1}
+.go .checks div{animation:up .65s var(--e) var(--d) both,cbd .35s var(--e) var(--t) both}
+.go .checks .ck{animation:ckon .35s var(--e) var(--t) both}
+.go .checks .ck svg{animation:pop .4s var(--e) var(--t) both}
+@keyframes ckon{from{background:transparent;box-shadow:inset 0 0 0 2.5px #5a4a3a}to{background:#ffb547;box-shadow:0 0 20px rgba(255,181,71,.6)}}
+@keyframes cbd{from{border-color:rgba(255,244,225,.1);color:#b7a78f}to{border-color:rgba(255,181,71,.55);color:#fff4e1}}
+.checks-h{top:770px;font:800 17px/1 Archivo,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+
+/* scene 4: approve */
+.tl{top:410px;display:flex;gap:12px}
+.tl span{display:inline-flex;align-items:center;gap:10px;padding:12px 16px 12px 12px;border-radius:999px;background:rgba(33,27,21,.95);border:1.5px solid rgba(255,181,71,.45);font:800 19px/1 Archivo,sans-serif;white-space:nowrap}
+.tl small{font:600 17px/1 Figtree,sans-serif;color:var(--muted)}
+.tl .ck{width:30px;height:30px}
+.ph{top:500px;padding:16px 16px 20px;border-radius:44px;background:linear-gradient(180deg,#120e0a,#0b0907);border:1.5px solid rgba(255,244,225,.12);box-shadow:0 0 0 1.5px rgba(255,181,71,.28),0 50px 110px -40px rgba(255,181,71,.55)}
+.go .ph{animation:up .65s var(--e) 9.95s both,punch .55s var(--e) 11.05s}
+@keyframes punch{35%{transform:scale(1.035)}100%{transform:none}}
+.ph-t{display:flex;justify-content:space-between;align-items:center;padding:10px 14px 16px;font:800 17px/1 Archivo,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.ph-t span:first-child{display:inline-flex;align-items:center;gap:10px;color:var(--amber)}
+.ph-t span:first-child::before{content:"";width:11px;height:11px;border-radius:50%;background:var(--amber);box-shadow:0 0 12px var(--amber)}
+.ph-c{background:var(--night2);border:1.5px solid var(--line);border-radius:30px;padding:24px}
+.ph-to{display:flex;align-items:center;gap:14px;font-size:26px}
+.ph-to .stars i.on{color:var(--amber)}
+.ph-to .stars i{color:#4f4134}
+.ph-ex{font-size:26px;line-height:1.42;color:var(--muted);margin:14px 0 22px}
+.btns{display:grid;grid-template-columns:1.5fr 1fr;gap:14px}
+.ok{position:relative;overflow:hidden;display:grid;place-items:center;height:88px;border-radius:24px;background:linear-gradient(100deg,#ffb547,#ffcb7a);color:var(--ink);font:900 32px/1 Archivo,sans-serif;box-shadow:0 20px 50px -18px rgba(255,181,71,.9),inset 0 2px 0 rgba(255,255,255,.5)}
+.ok>span{grid-area:1/1;display:inline-flex;align-items:center;gap:12px}
+.ok .a{opacity:1}
+.ok .b{opacity:0}
+.go .ok .a{animation:hide .2s var(--e) 11.15s both}
+.go .ok .b{animation:show .4s var(--e) 11.2s both}
+@keyframes hide{to{opacity:0;transform:scale(.9)}}
+@keyframes show{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.ok::after{content:"";position:absolute;left:50%;top:50%;width:320px;height:320px;margin:-160px 0 0 -160px;border-radius:50%;background:rgba(255,255,255,.8);opacity:0}
+.go .ok::after{animation:rip .75s var(--e) 11.05s both}
+@keyframes rip{from{opacity:.85;transform:scale(.08)}to{opacity:0;transform:scale(1)}}
+.go .ok{animation:press .4s var(--e) 11s}
+@keyframes press{40%{transform:scale(.95)}100%{transform:none}}
+.tap{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:rgba(255,244,225,.3);border:3px solid rgba(255,244,225,.9);opacity:0;z-index:2}
+.go .tap{animation:tap 1.1s var(--e) 10.35s both}
+@keyframes tap{0%{opacity:0;transform:translate(90px,80px) scale(1.15)}55%{opacity:1;transform:none}75%{opacity:1;transform:scale(.8)}100%{opacity:0;transform:scale(1.15)}}
+.ed{display:grid;place-items:center;height:88px;border-radius:24px;border:1.5px solid var(--line);font:800 26px/1 Archivo,sans-serif;color:var(--muted)}
+.ph-n{text-align:center;font-size:21px;color:var(--muted);margin-top:16px}
+
+/* scene 5: hours, not days */
+.s5row{top:410px}
+.tm{top:470px;padding:28px 30px 30px}
+.big{display:flex;align-items:baseline;gap:14px}
+.big b{font:900 190px/.84 Archivo,sans-serif;color:var(--amber);letter-spacing:-.05em;font-variant-numeric:tabular-nums;text-shadow:0 0 60px rgba(255,181,71,.5)}
+.big span{font:900 54px/1 Archivo,sans-serif}
+.was{font-size:24px;color:var(--muted);margin-top:10px}
+.was s{color:var(--cream)}
+.bars{display:grid;gap:14px;margin-top:22px}
+.bars div{display:grid;grid-template-columns:96px 1fr 96px;align-items:center;gap:14px;font:800 20px/1 Archivo,sans-serif;color:var(--muted)}
+.bars em{font-style:normal;color:var(--cream);text-align:right}
+.bars i{position:relative;height:18px;border-radius:99px;background:rgba(255,244,225,.08);overflow:hidden}
+.bars i::after{content:"";position:absolute;inset:0;border-radius:inherit;transform-origin:left;transform:scaleX(var(--v))}
+.bars .b0::after{background:#6b5a47}
+.bars .b1::after{background:linear-gradient(90deg,#c4741c,#ffb547);box-shadow:0 0 18px rgba(255,181,71,.8)}
+.go .bars i::after{animation:fill .9s var(--e) var(--d) both}
+@keyframes fill{from{transform:scaleX(0)}to{transform:scaleX(var(--v))}}
+.post{top:842px;padding:20px 24px}
+.post .rl{display:flex;justify-content:space-between;align-items:center;font:800 16px/1 Archivo,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#7a4a00}
+.post .pd{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:var(--amber);padding:9px 12px;border-radius:999px}
+.post p:last-child{font-size:24px;line-height:1.38;margin-top:10px;border-left:4px solid #d88a00;padding-left:14px}
+
+/* scene 6: every review answered */
+.s6row{top:410px}
+.tr{top:470px;padding:26px 28px 22px}
+.tr-h{display:flex;align-items:flex-end;justify-content:space-between}
+.tr-h b{display:block;font:900 108px/.84 Archivo,sans-serif;color:var(--amber);letter-spacing:-.04em;text-shadow:0 0 50px rgba(255,181,71,.5);font-variant-numeric:tabular-nums}
+.tr-h small{display:block;font:800 21px/1.2 Archivo,sans-serif;color:var(--muted);margin-top:10px}
+.tr-h .stars svg{width:34px;height:34px}
+.tr-h .stars i{color:var(--amber)}
+.tr svg.ch{display:block;width:100%;height:auto;margin-top:10px;overflow:visible}
+.line{fill:none;stroke:var(--amber);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;filter:drop-shadow(0 0 8px rgba(255,181,71,.7))}
+.go .line{animation:draw 1.3s var(--e) 15.75s both}
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.area,.dot{opacity:0}
+.go .area{animation:scIn .8s var(--e) 16.4s both}
+.go .dot{animation:pop .5s var(--e) 16.9s both}
+.tr-x{display:flex;justify-content:space-between;font:800 17px/1 Archivo,sans-serif;color:var(--muted);margin-top:10px}
+.pills{top:872px;display:flex;gap:12px}
+.pills span{flex:1;padding:15px 18px;border-radius:22px;background:rgba(33,27,21,.95);border:1.5px solid rgba(255,181,71,.45);font:800 22px/1.25 Archivo,sans-serif}
+.pills b{display:block;font:900 38px/1 Archivo,sans-serif;color:var(--amber);margin-bottom:4px}
+.s6n{top:990px;font-size:20px;color:var(--muted);text-align:center}
+
+/* end card */
+.eglow{position:absolute;left:50%;top:400px;width:900px;height:900px;margin:-450px 0 0 -450px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,181,71,.34),rgba(255,140,40,.1) 55%,transparent);opacity:0}
+.go .eglow{animation:bloom 1.1s var(--e) 17.65s both}
+@keyframes bloom{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:none}}
+.elamp{position:absolute;left:50%;top:226px;width:170px;height:170px;margin-left:-85px;filter:drop-shadow(0 0 40px rgba(255,181,71,.7))}
+.elamp::before{content:"";position:absolute;left:50%;bottom:100%;width:2px;height:110px;margin-left:-1px;background:linear-gradient(rgba(255,244,225,0),rgba(255,244,225,.45))}
+.elamp svg{width:100%;height:100%}
+.flame{opacity:.25}
+.go .elamp .flame{animation:flick .45s linear 17.9s both}
+.go .bug .flame{animation:flick .45s linear .12s both}
+@keyframes flick{0%{opacity:.25}18%{opacity:.9}30%{opacity:.35}52%{opacity:1}70%{opacity:.6}100%{opacity:1}}
+.ename{position:absolute;left:64px;right:64px;top:432px;text-align:center;font:900 108px/.95 Archivo,sans-serif;letter-spacing:-.04em;white-space:nowrap}
+.etag{position:absolute;left:64px;right:64px;top:548px;text-align:center;font:800 30px/1 Archivo,sans-serif;letter-spacing:.5em;text-indent:.5em;color:var(--amber);text-shadow:0 0 30px rgba(255,181,71,.6)}
+.eline{position:absolute;left:64px;right:64px;top:622px;text-align:center;font-size:32px;line-height:1.3;color:var(--muted)}
+.epill{position:absolute;left:50%;top:754px;transform:translateX(-50%);white-space:nowrap}
+.epill>span{position:relative;display:inline-flex;overflow:hidden;padding:30px 40px;border-radius:26px;background:linear-gradient(100deg,#ffb547,#ffcb7a);color:var(--ink);font:900 44px/1 Archivo,sans-serif;letter-spacing:-.01em;box-shadow:0 26px 70px -20px rgba(255,181,71,.85),inset 0 2px 0 rgba(255,255,255,.5)}
+.epill>span::after{content:"";position:absolute;top:0;bottom:0;left:0;width:34%;background:linear-gradient(90deg,transparent,rgba(255,250,235,.75),transparent);transform:translateX(-140%) skewX(-18deg)}
+.go .epill>span::after{animation:shine .8s cubic-bezier(.65,0,.35,1) 19s both}
+@keyframes shine{from{transform:translateX(-140%) skewX(-18deg)}to{transform:translateX(420%) skewX(-18deg)}}
+.epr{position:absolute;left:64px;right:64px;top:902px;display:flex;justify-content:center;gap:12px}
+.epr span{font:800 18px/1 Archivo,sans-serif;padding:13px 16px;border-radius:999px;border:1.5px solid var(--line);background:rgba(14,10,7,.6);color:var(--muted)}
+
+/* background changes */
+.go .dim{animation:scIn .5s var(--e) 3.3s both}
+.go .dots{animation:scIn .8s var(--e) 3.5s both}
+.go #bg{animation:soft .6s var(--e) 3.3s both}
+@keyframes soft{to{filter:blur(6px) saturate(1.1)}}
+.go .dim2{animation:scIn .6s var(--e) 17.5s both}
+.go .sweep{animation:sw .9s var(--e) 3.35s,sw2 .9s var(--e) 9.55s,sw3 .9s var(--e) 17.55s}
+@keyframes sw{from{transform:translateX(-110%)}to{transform:translateX(110%)}}
+@keyframes sw2{from{transform:translateX(-110%)}to{transform:translateX(110%)}}
+@keyframes sw3{from{transform:translateX(-110%)}to{transform:translateX(110%)}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="star" viewBox="0 0 20 20"><path d="M10 1.6l2.5 5.3 5.8.7-4.3 4 1.1 5.7L10 14.5l-5.1 2.8 1.1-5.7-4.3-4 5.8-.7z"/></symbol><symbol id="tick" viewBox="0 0 16 16"><path d="M3.8 8.4l2.8 2.8L12.4 5.4" fill="none" stroke="#1b140c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol></svg>
+<div id="r">
+  <video id="bg" src="../img/v-review.mp4" poster="../img/proto-review.webp" autoplay muted loop playsinline preload="auto"></video>
+  <div class="shade"></div>
+  <div class="warm"></div>
+  <div class="dim"></div>
+  <div class="dots"></div>
+  <div class="dim2"></div>
+
+  <div class="bug"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="14.5" y="1" width="3" height="5" fill="#fff4e1"/><rect x="9" y="6" width="14" height="3" rx="1.5" fill="#fff4e1"/><rect x="8" y="9.5" width="16" height="17" rx="4" fill="none" stroke="#fff4e1" stroke-width="2.2"/><ellipse class="flame" cx="16" cy="18" rx="4" ry="4.8" fill="#ffb547"/><rect x="9" y="27" width="14" height="3" rx="1.5" fill="#fff4e1"/></svg><span>PORCHLIGHT <b>NWA</b></span></div>
+  <div id="prog"><i></i></div>
+  <div class="samp">Sample cafe</div>
+
+  <!-- 1: new reviews, 0 to 3.4 s -->
+  <section class="sc" style="--a:0s;--b:3.4s">
+    <p class="kick up" style="--d:.15s">Saturday &middot; 9:41 am</p>
+    <h1 class="cap" data-t=".35">New review, <b>just in.</b></h1>
+    <div class="vis rv n1 drop" style="--d:1.0s">
+      <span class="ring" style="--d:1.55s"></span>
+      <div class="rv-h"><span class="av">B</span><div><p class="rv-n">Ben T.</p><p class="rv-m"><span class="stars"><i class="on" style="--d:1.35s"><svg><use href="#star"/></svg></i><i class="on" style="--d:1.43s"><svg><use href="#star"/></svg></i><i class="on" style="--d:1.51s"><svg><use href="#star"/></svg></i><i class="on" style="--d:1.59s"><svg><use href="#star"/></svg></i><i class="on" style="--d:1.67s"><svg><use href="#star"/></svg></i></span><span>Google</span></p></div><span class="new">New</span></div>
+      <p class="rv-t">Dana remembered my order. The cold brew was perfect.</p>
+    </div>
+    <div class="vis rv n2 drop" style="--d:2.0s">
+      <span class="ring" style="--d:2.55s"></span>
+      <div class="rv-h"><span class="av">C</span><div><p class="rv-n">Chris D.</p><p class="rv-m"><span class="stars"><i class="on" style="--d:2.35s"><svg><use href="#star"/></svg></i><i class="on" style="--d:2.43s"><svg><use href="#star"/></svg></i><i><svg><use href="#star"/></svg></i><i><svg><use href="#star"/></svg></i><i><svg><use href="#star"/></svg></i></span><span>Facebook</span></p></div><span class="new">New</span></div>
+      <p class="rv-t">Waited 25 minutes. Nobody said why.</p>
+    </div>
+  </section>
+
+  <!-- 2: it reads the details, 3.4 to 6.4 s -->
+  <section class="sc" style="--a:3.4s;--b:6.4s">
+    <p class="kick up" style="--d:3.5s">Step 2 &middot; AI reads it</p>
+    <h2 class="cap" data-t="3.6">Reads every <b>detail.</b></h2>
+    <div class="vis rv s2r up" style="--d:3.7s">
+      <div class="rv-h"><span class="av">C</span><div><p class="rv-n">Chris D.</p><p class="rv-m"><span class="stars"><i style="color:#d88a00"><svg><use href="#star"/></svg></i><i style="color:#d88a00"><svg><use href="#star"/></svg></i><i><svg><use href="#star"/></svg></i><i><svg><use href="#star"/></svg></i><i><svg><use href="#star"/></svg></i></span><span>Facebook</span></p></div></div>
+      <p class="rv-t">Waited <mark class="bad" style="--d:4.2s">25 minutes</mark> for a <mark style="--d:4.5s">latte</mark> and a <mark style="--d:4.7s">breakfast burrito</mark>. The food was fine, but <mark class="bad" style="--d:5.0s">nobody said why</mark> it took so long.</p>
+      <span class="scan"></span>
+    </div>
+    <div class="vis tags">
+      <div class="pop" style="--d:5.25s"><small>Problem</small><b>A 25-minute wait</b></div>
+      <div class="pop" style="--d:5.4s"><small>Ordered</small><b>Latte, burrito</b></div>
+      <div class="pop" style="--d:5.55s"><small>Tone</small><b>Frustrated, fair</b></div>
+      <div class="pop" style="--d:5.7s"><small>Wants</small><b>To know why</b></div>
+    </div>
+  </section>
+
+  <!-- 3: draft and safety checks, 6.4 to 9.6 s -->
+  <section class="sc" style="--a:6.4s;--b:9.6s">
+    <p class="kick up" style="--d:6.5s">Step 3 &middot; Draft and checks</p>
+    <h2 class="cap" data-t="6.6">Drafted in <b>your</b> voice.</h2>
+    <div class="vis card dr up" style="--d:6.75s">
+      <p class="dr-h"><span class="badge">Draft</span><span>Reply to Chris D.</span></p>
+      <p class="dr-t"><span class="gh">Chris, thank you for the honest review, and I'm sorry about the 25-minute wait. I'd like to make it right, so please text me at the shop.</span><span data-type data-t0="7.0" data-t1="8.25">Chris, thank you for the honest review, and I'm sorry about the 25-minute wait. I'd like to make it right, so please text me at the shop.</span></p>
+      <p class="cut up" style="--d:8.2s"><s>Saturdays are always busy, so</s><span class="flag">Excuse: cut</span></p>
+    </div>
+    <p class="vis checks-h up" style="--d:7.1s">Safety checks</p>
+    <div class="vis checks">
+      <div style="--d:7.15s;--t:8.55s"><span class="ck"><svg width="20" height="20"><use href="#tick"/></svg></span>Thanks by name</div>
+      <div style="--d:7.25s;--t:8.7s"><span class="ck"><svg width="20" height="20"><use href="#tick"/></svg></span>Never argues</div>
+      <div style="--d:7.35s;--t:8.85s"><span class="ck"><svg width="20" height="20"><use href="#tick"/></svg></span>Moves it offline</div>
+      <div style="--d:7.45s;--t:9.0s"><span class="ck"><svg width="20" height="20"><use href="#tick"/></svg></span>No private details</div>
+    </div>
+  </section>
+
+  <!-- 4: a person checks, one tap, 9.6 to 12.4 s -->
+  <section class="sc" style="--a:9.6s;--b:12.4s">
+    <p class="kick up" style="--d:9.7s">Step 4 &middot; You decide</p>
+    <h2 class="cap" data-t="9.8">Approved in <b>one tap.</b></h2>
+    <div class="vis tl">
+      <span class="pop" style="--d:9.95s"><i class="ck"><svg width="16" height="16"><use href="#tick"/></svg></i>Drafted <small>9:43</small></span>
+      <span class="pop" style="--d:10.1s"><i class="ck"><svg width="16" height="16"><use href="#tick"/></svg></i>A person checked <small>10:05</small></span>
+    </div>
+    <div class="vis ph">
+      <p class="ph-t"><span>Needs your OK</span><span>10:12 am</span></p>
+      <div class="ph-c">
+        <p class="ph-to"><span>Reply to <b>Chris D.</b></span><span class="stars"><i class="on"><svg><use href="#star"/></svg></i><i class="on"><svg><use href="#star"/></svg></i><i><svg><use href="#star"/></svg></i><i><svg><use href="#star"/></svg></i><i><svg><use href="#star"/></svg></i></span></p>
+        <p class="ph-ex">"Chris, thank you for the honest review, and I'm sorry about the 25-minute wait..."</p>
+        <div class="btns">
+          <span class="ok"><span class="a">Approve</span><span class="b"><svg width="30" height="30"><use href="#tick"/></svg>Approved</span><i class="tap"></i></span>
+          <span class="ed">Edit</span>
+        </div>
+      </div>
+      <p class="ph-n">Nothing posts until you tap.</p>
+    </div>
+  </section>
+
+  <!-- 5: posted, hours not days, 12.4 to 15.2 s -->
+  <section class="sc" style="--a:12.4s;--b:15.2s">
+    <p class="kick up" style="--d:12.5s">Step 5 &middot; Posted</p>
+    <h2 class="cap" data-t="12.6">Hours, not <b>days.</b></h2>
+    <div class="vis row s5row up" style="--d:12.75s"><span class="lbl">Average time to reply</span><span class="snum">Sample numbers</span></div>
+    <div class="vis card tm up" style="--d:12.8s">
+      <div class="big"><b data-to="4" data-from="72" data-t0="13.0" data-t1="14.2">72</b><span>hours</span></div>
+      <p class="was">Down from <s>3 days</s> before</p>
+      <div class="bars">
+        <div><span>Before</span><i class="b0" style="--v:1;--d:13.1s"></i><em>3 days</em></div>
+        <div><span>Now</span><i class="b1" style="--v:.07;--d:13.5s"></i><em>4 hrs</em></div>
+      </div>
+    </div>
+    <div class="vis rv post up" style="--d:13.7s">
+      <p class="rl"><span>Response from the owner</span><span class="pd"><svg width="14" height="14" viewBox="0 0 16 16"><path d="M3.8 8.4l2.8 2.8L12.4 5.4" fill="none" stroke="#ffb547" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Posted</span></p>
+      <p>Chris, thank you for the honest review, and I'm sorry about the 25-minute wait...</p>
+    </div>
+  </section>
+
+  <!-- 6: every review answered, 15.2 to 17.6 s -->
+  <section class="sc" style="--a:15.2s;--b:17.6s">
+    <p class="kick up" style="--d:15.3s">Month by month</p>
+    <h2 class="cap" data-t="15.4">Every review <b>answered.</b></h2>
+    <div class="vis row s6row up" style="--d:15.5s"><span class="lbl">Rating trend</span><span class="snum">Sample numbers</span></div>
+    <div class="vis card tr up" style="--d:15.55s">
+      <div class="tr-h"><div><b data-to="4.6" data-from="4.2" data-dec="1" data-t0="15.75" data-t1="17.0">4.2</b><small>average rating, month 6</small></div><span class="stars"><i><svg><use href="#star"/></svg></i><i><svg><use href="#star"/></svg></i><i><svg><use href="#star"/></svg></i><i><svg><use href="#star"/></svg></i><i style="opacity:.55"><svg><use href="#star"/></svg></i></span></div>
+      <svg class="ch" viewBox="0 0 560 170" aria-hidden="true">
+        <defs><linearGradient id="ar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb547" stop-opacity=".4"/><stop offset="1" stop-color="#ffb547" stop-opacity="0"/></linearGradient></defs>
+        <path d="M0 30H560M0 85H560M0 140H560" stroke="rgba(255,244,225,.08)" stroke-width="1.5"/>
+        <path class="area" d="M12 128 L119 108 L226 108 L333 86 L440 66 L548 44 L548 170 L12 170Z" fill="url(#ar)"/>
+        <path class="line" pathLength="1" d="M12 128 L119 108 L226 108 L333 86 L440 66 L548 44"/>
+        <g class="dot"><circle cx="548" cy="44" r="18" fill="rgba(255,181,71,.25)"/><circle cx="548" cy="44" r="9" fill="#ffb547"/></g>
+      </svg>
+      <div class="tr-x"><span>Month 1</span><span>Month 6</span></div>
+    </div>
+    <div class="vis pills">
+      <span class="pop" style="--d:16.5s"><b>12 of 12</b>reviews answered</span>
+      <span class="pop" style="--d:16.65s"><b>12 of 12</b>approved first</span>
+    </div>
+    <p class="vis s6n up" style="--d:16.9s">An illustration, not a promise.</p>
+  </section>
+
+  <!-- end card, 17.6 s and holds -->
+  <section class="sc last" style="--a:17.6s">
+    <div class="eglow"></div>
+    <div class="elamp pop" style="--d:17.7s"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="14.5" y="1" width="3" height="5" fill="#fff4e1"/><rect x="9" y="6" width="14" height="3" rx="1.5" fill="#fff4e1"/><rect x="8" y="9.5" width="16" height="17" rx="4" fill="none" stroke="#fff4e1" stroke-width="2.2"/><ellipse class="flame" cx="16" cy="18" rx="4" ry="4.8" fill="#ffb547"/><rect x="9" y="27" width="14" height="3" rx="1.5" fill="#fff4e1"/></svg></div>
+    <p class="ename up" style="--d:18s">Porchlight</p>
+    <p class="etag up" style="--d:18.12s">NWA</p>
+    <p class="eline up" style="--d:18.25s">Review replies in your voice. You approve every one before it posts.</p>
+    <p class="epill"><span class="pop" style="--d:18.5s">Text (501) 817-6397</span></p>
+    <p class="epr up" style="--d:18.8s"><span>AI drafts</span><span>A real person checks</span><span>You approve</span></p>
+  </section>
+  <div class="sweep"></div>
+  <div class="grain"></div>
+</div>
+
+<script>
+(function(){
+'use strict';
+var r = document.getElementById('r'), v = document.getElementById('bg');
+var DUR = 20, started = false, start = 0;
+window.__reelDone = false;
+
+/* split captions into words with timeline delays */
+[].slice.call(document.querySelectorAll('.cap')).forEach(function(c){
+  var t = +c.getAttribute('data-t'), words = [];
+  [].slice.call(c.childNodes).forEach(function(n){
+    if (n.nodeType === 3) n.textContent.split(/\s+/).forEach(function(w){ if (w) words.push({w:w, hl:false}); });
+    else n.textContent.split(/\s+/).forEach(function(w){ if (w) words.push({w:w, hl:true}); });
+  });
+  c.textContent = '';
+  words.forEach(function(o, k){
+    var s = document.createElement('span'), d = t + k * .07;
+    s.className = 'w' + (o.hl ? ' hl' : '');
+    s.textContent = o.w;
+    s.style.setProperty('--d', d.toFixed(2) + 's');
+    if (o.hl) s.style.setProperty('--h', (d + .3).toFixed(2) + 's');
+    c.appendChild(s);
+    if (k < words.length - 1) c.appendChild(document.createTextNode(' '));
+  });
+});
+
+/* counters and typed text run off the same clock */
+var C = [].slice.call(document.querySelectorAll('[data-to]')).map(function(el){
+  return {el:el, to:+el.getAttribute('data-to'), from:+(el.getAttribute('data-from') || 0), t0:+el.getAttribute('data-t0'), t1:+el.getAttribute('data-t1'), dec:+(el.getAttribute('data-dec') || 0)};
+});
+var T = [].slice.call(document.querySelectorAll('[data-type]')).map(function(el){
+  var o = {el:el, full:el.textContent, t0:+el.getAttribute('data-t0'), t1:+el.getAttribute('data-t1'), n:-1};
+  el.textContent = '';
+  return o;
+});
+function ease(x){ return 1 - Math.pow(1 - x, 3); }
+function paint(t){
+  C.forEach(function(c){
+    var p = Math.min(1, Math.max(0, (t - c.t0) / (c.t1 - c.t0)));
+    var val = c.from + (c.to - c.from) * ease(p);
+    c.el.textContent = c.dec ? val.toFixed(c.dec) : String(Math.round(val));
+  });
+  T.forEach(function(o){
+    var p = Math.min(1, Math.max(0, (t - o.t0) / (o.t1 - o.t0)));
+    var n = Math.round(o.full.length * p);
+    if (n !== o.n){ o.n = n; o.el.textContent = o.full.slice(0, n); }
+    o.el.classList.toggle('typing', t >= o.t0 - .3 && p < 1);
+  });
+}
+function tick(){
+  var t = (performance.now() - start) / 1000;
+  paint(t);
+  if (t >= DUR){ paint(DUR); window.__reelDone = true; return; }
+  requestAnimationFrame(tick);
+}
+function go(){
+  if (started) return;
+  started = true;
+  try { v.currentTime = 0; var p = v.play(); if (p && p.catch) p.catch(function(){}); } catch (e) {}
+  start = performance.now();
+  window.__reelStart = start;
+  r.classList.add('go');
+  requestAnimationFrame(tick);
+}
+var fontsReady = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
+var vidReady = new Promise(function(res){
+  if (v.readyState >= 3) return res();
+  v.addEventListener('canplay', res, {once:true});
+  v.addEventListener('error', res, {once:true});
+});
+Promise.all([fontsReady, vidReady]).then(go);
+setTimeout(go, 2500);
+})();
+</script>
+</body>
+</html>

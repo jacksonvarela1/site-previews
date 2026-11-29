@@ -5,67 +5,439 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>Try it | Porchlight NWA</title>
-<meta name="description" content="Working demos of what Porchlight NWA makes for Northwest Arkansas businesses: posts from your photos, after-hours replies, missed-call text-backs, clips, reports and review replies.">
+<meta name="description" content="Six working demos of what Porchlight NWA makes for Northwest Arkansas businesses, each one showing the whole process: posts from your photos, clips, after-hours replies, missed-call text-backs, Monday reports and review replies.">
+<meta name="theme-color" content="#17130f">
 <link rel="icon" href="../favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{--night:#17130f;--night2:#211b15;--line:#3a3027;--cream:#fff4e1;--muted:#d9cbb4;--amber:#ffb547}
+:root{--night:#17130f;--night2:#211b15;--night3:#2a221a;--line:#3a3027;--cream:#fff4e1;--muted:#d9cbb4;--amber:#ffb547;--dusk:#6b5a47;--e:cubic-bezier(.2,.8,.2,1);--land:cubic-bezier(.34,1.4,.5,1);--g:clamp(16px,4vw,48px)}
 *{box-sizing:border-box;margin:0}
-html{background:var(--night);color:var(--cream);-webkit-text-size-adjust:100%}
-body{font:400 17px/1.6 Figtree,system-ui,sans-serif;background:radial-gradient(1100px 620px at 50% -160px,rgba(255,181,71,.2),transparent 70%),var(--night);min-height:100vh}
+html{background:var(--night);color:var(--cream);-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{font:400 17px/1.6 Figtree,system-ui,sans-serif;background:var(--night);min-height:100vh;overflow-x:hidden}
 a{color:var(--amber)}
-.wrap{max-width:1080px;margin:0 auto;padding:0 16px 64px}
-header{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
-.brand{display:flex;align-items:center;gap:10px;font:800 15px/1 Archivo,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--cream);text-decoration:none}
-.brand span{color:var(--amber)}.brand svg{width:28px;height:28px}
-.hbtn{font:700 14px/1 Archivo,sans-serif;color:var(--cream);border:1px solid var(--line);padding:11px 14px;border-radius:12px;text-decoration:none}
-.kick{font:700 13px/1 Archivo,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--amber);margin:34px 0 12px}
-h1{font:900 clamp(40px,8vw,68px)/1 Archivo,sans-serif;letter-spacing:-.015em}
-h1 em{font-style:normal;color:var(--amber)}
-.lede{color:var(--muted);font-size:19px;margin:16px 0 30px;max-width:36em}
+.wrap{width:100%;max-width:1320px;margin:0 auto;padding:0 var(--g)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:3px solid var(--cream);outline-offset:3px;border-radius:8px}
+
+/* ---------- Ambient light ---------- */
+.amb{position:absolute;left:0;right:0;top:0;height:1100px;pointer-events:none;overflow:hidden;z-index:0}
+.amb::before{content:"";position:absolute;left:50%;top:-380px;width:1500px;height:1000px;margin-left:-750px;background:radial-gradient(closest-side,rgba(255,181,71,.2),rgba(255,181,71,.05) 55%,transparent);}
+.amb::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,244,225,.05) 1px,transparent 1.2px);background-size:22px 22px;-webkit-mask-image:linear-gradient(180deg,#000,transparent 80%);mask-image:linear-gradient(180deg,#000,transparent 80%)}
+header,main,footer{position:relative;z-index:1}
+
+/* ---------- Header ---------- */
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:18px;padding-bottom:18px}
+.brand{display:flex;align-items:center;gap:10px;font:800 15px/1 Archivo,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--cream);text-decoration:none;white-space:nowrap}
+.brand span{color:var(--amber)}
+.brand svg{width:28px;height:28px;flex:none;filter:drop-shadow(0 0 8px rgba(255,181,71,.35))}
+.hbtn{display:inline-flex;align-items:center;gap:8px;font:700 14px/1 Archivo,sans-serif;color:var(--cream);border:1px solid var(--line);background:rgba(33,27,21,.7);padding:11px 14px;border-radius:12px;text-decoration:none;white-space:nowrap;transition:border-color .25s var(--e)}
+.hbtn:hover{border-color:rgba(255,181,71,.6)}
+.hbtn svg{width:15px;height:15px}
+@media(max-width:560px){.hbtn .long{display:none}}
+@media(min-width:561px){.hbtn .short{display:none}}
+
+/* ---------- Hero ---------- */
+.hero{display:grid;gap:34px;padding-top:clamp(18px,4vw,56px);padding-bottom:clamp(32px,5vw,64px)}
+@media(min-width:980px){.hero{grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);align-items:center;gap:56px}}
+.kick{display:flex;align-items:center;gap:10px;font:700 13px/1.2 Archivo,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--amber);margin-bottom:16px}
+.kick::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--amber);box-shadow:0 0 12px var(--amber);flex:none}
+h1{font:900 clamp(46px,11.6vw,104px)/.92 Archivo,sans-serif;letter-spacing:-.035em;text-wrap:balance}
+h1 em{display:block;font-style:normal;color:var(--amber);text-shadow:0 0 44px rgba(255,181,71,.38)}
+@media(min-width:980px){h1{font-size:clamp(56px,5.8vw,84px)}}
+.lede{color:var(--muted);font-size:clamp(17px,1.5vw,20px);line-height:1.55;margin:22px 0 28px;max-width:34em}
+.lede b{color:var(--cream);font-weight:600}
+.hbtns{display:flex;flex-wrap:wrap;gap:12px}
+.cta{position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;gap:10px;background:var(--amber);color:#1b140c;text-decoration:none;font:800 17px/1 Archivo,sans-serif;padding:18px 22px;border-radius:16px;box-shadow:0 14px 40px -14px rgba(255,181,71,.75),inset 0 1px 0 rgba(255,255,255,.45);transition:transform .25s var(--e),box-shadow .25s var(--e)}
+.cta:hover{transform:translateY(-2px);box-shadow:0 20px 50px -14px rgba(255,181,71,.9),inset 0 1px 0 rgba(255,255,255,.45)}
+.cta::after{content:"";position:absolute;top:0;bottom:0;left:0;width:34%;z-index:-1;background:linear-gradient(90deg,transparent,rgba(255,250,235,.6),transparent);transform:translateX(-140%) skewX(-18deg)}
+.cta svg{width:17px;height:17px}
+.ghost{display:inline-flex;align-items:center;gap:10px;color:var(--cream);text-decoration:none;font:800 17px/1 Archivo,sans-serif;padding:17px 21px;border-radius:16px;border:1px solid var(--line);background:rgba(33,27,21,.6);transition:border-color .25s var(--e)}
+.ghost:hover{border-color:rgba(255,181,71,.6)}
+.trust{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:24px;font:700 14px/1.3 Archivo,sans-serif;color:var(--cream)}
+.trust li{display:flex;align-items:center;gap:8px}
+.trust svg{width:18px;height:18px;flex:none}
+
+/* Fan of sample clips */
+.fan{position:relative;width:100%;max-width:640px;margin:0 auto;aspect-ratio:1/.98;container-type:inline-size}
+.fan::before{content:"";position:absolute;left:8%;right:8%;top:14%;bottom:4%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,181,71,.42),rgba(255,181,71,.1) 60%,transparent);filter:blur(10px)}
+.ph{position:absolute;aspect-ratio:9/16;border-radius:clamp(16px,4.2cqw,28px);padding:clamp(4px,1cqw,7px);background:linear-gradient(160deg,#3d3126,#16110d 60%);box-shadow:0 0 0 1px rgba(255,181,71,.22),0 40px 80px -30px rgba(0,0,0,.95),0 0 60px -20px rgba(255,181,71,.45);container-type:inline-size}
+.ph .scr{position:relative;width:100%;height:100%;border-radius:inherit;overflow:hidden;background:#0d0b09;border-radius:clamp(12px,3.4cqw,22px)}
+.ph video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.ph .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,11,8,.55),transparent 26%,transparent 55%,rgba(15,11,8,.75))}
+.ph-l{--r:-7deg;left:0;top:13%;width:40%;transform:rotate(var(--r));z-index:1}
+.ph-r{--r:7deg;right:0;top:13%;width:40%;transform:rotate(var(--r));z-index:1}
+.ph-c{left:25%;top:0;width:50%;z-index:2}
+@media(max-width:599px){
+  .fan{aspect-ratio:1/1.1}
+  .ph-c{left:19%;width:62%}
+  .ph-l{--r:-6deg;left:2%;top:15%;width:42%}
+  .ph-r{--r:6deg;right:2%;top:15%;width:42%}
+  .ph-l .tag,.ph-l .glass,.ph-r .tag,.ph-r .glass{display:none}
+}
+.bug{position:absolute;left:6cqw;top:6cqw;display:flex;align-items:center;gap:2.4cqw;font:800 4.6cqw/1 Archivo,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--cream);padding:2.4cqw 3.4cqw 2.4cqw 2.6cqw;border-radius:99px;background:rgba(17,13,10,.62);border:1px solid rgba(255,244,225,.14);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.bug span{color:var(--amber)}
+.bug svg{width:5.6cqw;height:5.6cqw}
+.chip{position:absolute;right:6cqw;top:6cqw;font:800 4.2cqw/1 Archivo,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--amber);padding:2.6cqw 3.4cqw;border-radius:99px;border:1px solid rgba(255,181,71,.55);background:rgba(17,13,10,.62);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.capb{position:absolute;left:5cqw;right:5cqw;bottom:5cqw;padding:4cqw 4.6cqw;border-radius:4.4cqw;background:var(--amber);color:#1b140c;box-shadow:0 10px 30px -8px rgba(255,181,71,.7)}
+.capb small{display:block;font:800 3.6cqw/1.2 Archivo,sans-serif;letter-spacing:.12em;text-transform:uppercase;opacity:.72;margin-bottom:1.4cqw}
+.capb b{display:block;font:900 6.4cqw/1.12 Archivo,sans-serif;letter-spacing:-.01em;text-wrap:balance}
+.glass{position:absolute;left:6cqw;right:6cqw;padding:4.4cqw 5cqw;border-radius:5cqw;background:rgba(23,19,15,.74);border:1px solid rgba(255,244,225,.14);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:var(--cream);box-shadow:0 18px 40px -20px rgba(0,0,0,.9)}
+.glass .t{display:flex;justify-content:space-between;align-items:baseline;gap:3cqw;font:800 6.4cqw/1.1 Archivo,sans-serif}
+.glass .t i{font-style:normal;color:var(--amber);font-size:11cqw;font-weight:900;text-shadow:0 0 18px rgba(255,181,71,.5)}
+.glass .s{display:block;font:600 5cqw/1.3 Figtree,sans-serif;color:var(--muted);margin-top:1.6cqw}
+.meter{position:relative;height:3cqw;border-radius:9px;background:rgba(255,244,225,.12);margin-top:3.4cqw}
+.meter b{position:absolute;left:0;top:0;bottom:0;width:94%;border-radius:inherit;background:linear-gradient(90deg,#c98526,var(--amber));box-shadow:0 0 12px rgba(255,181,71,.6);transform-origin:left}
+.meter u{position:absolute;left:80%;top:-1.6cqw;bottom:-1.6cqw;width:2px;background:var(--cream);text-decoration:none}
+.ph-l .glass{bottom:6cqw;right:40cqw}
+.ph-r .glass{left:40cqw}
+.ph-r .tag{left:auto!important;right:6cqw}
+.ph-l .glass .t i{font-size:12cqw}
+.ph-l .tag,.ph-r .tag{position:absolute;left:6cqw;top:6cqw;font:800 4.6cqw/1 Archivo,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--cream);padding:2.6cqw 3.4cqw;border-radius:99px;background:rgba(17,13,10,.62);border:1px solid rgba(255,244,225,.14)}
+.ph-l .tag i,.ph-r .tag i{font-style:normal;color:var(--amber)}
+.ph-r .glass{bottom:6cqw}
+.ok{display:flex;align-items:center;justify-content:center;gap:2.4cqw;margin-top:3.6cqw;padding:3.4cqw;border-radius:3.6cqw;background:var(--amber);color:#1b140c;font:900 5.6cqw/1 Archivo,sans-serif}
+.ok svg{width:5.6cqw;height:5.6cqw}
+.spark{position:absolute;left:6cqw;right:6cqw;top:19cqw}
+.spark .glass{padding:3.4cqw 4.2cqw}
+.spark .glass .t{font-size:5.4cqw}
+.spark .glass .t i{font-size:9cqw}
+.spark .glass{position:relative;left:auto;right:auto}
+.spark svg{display:block;width:100%;height:auto;margin-top:2.6cqw;overflow:visible}
+.spark .ln{fill:none;stroke:var(--amber);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 6px rgba(255,181,71,.7))}
+.spark .ar{fill:url(#sg)}
+.spark .sn{display:inline-block;margin-top:2.6cqw;font:800 3.8cqw/1 Archivo,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--amber);padding:1.6cqw 2.6cqw;border:1px dashed rgba(255,181,71,.6);border-radius:99px}
+
+/* ---------- Pipeline ---------- */
+.flow{padding-top:clamp(30px,5vw,60px);padding-bottom:clamp(40px,6vw,80px)}
+.flow-in{position:relative;border:1px solid var(--line);border-radius:28px;padding:clamp(22px,4vw,48px);background:linear-gradient(180deg,rgba(255,181,71,.06),transparent 45%),var(--night2);overflow:hidden}
+.flow-in::before{content:"";position:absolute;right:-180px;top:-200px;width:520px;height:520px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,181,71,.14),transparent);pointer-events:none}
+.fh{display:grid;gap:12px;margin-bottom:clamp(24px,4vw,40px)}
+@media(min-width:980px){.fh{grid-template-columns:1.1fr .9fr;align-items:end;gap:48px}}
+h2{font:900 clamp(32px,5vw,58px)/.98 Archivo,sans-serif;letter-spacing:-.03em;text-wrap:balance}
+h2 em{font-style:normal;color:var(--amber)}
+.fh p{color:var(--muted);font-size:17px;max-width:32em}
+.pipe{list-style:none;padding:0;position:relative;display:grid;gap:0;counter-reset:p}
+.pipe::before{content:"";position:absolute;left:21px;top:22px;bottom:22px;width:2px;background:rgba(255,244,225,.1)}
+.pipe::after{content:"";position:absolute;left:21px;top:22px;width:2px;height:70px;margin-top:-35px;background:linear-gradient(180deg,transparent,var(--amber),transparent);box-shadow:0 0 14px var(--amber);opacity:0}
+.pipe li{position:relative;display:grid;grid-template-columns:44px 1fr;gap:14px;padding:10px 0}
+.pipe .n{position:relative;z-index:1;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:900 15px/1 Archivo,sans-serif;color:var(--amber);background:var(--night);border:1.5px solid rgba(255,181,71,.6);box-shadow:0 0 0 6px var(--night2),0 0 22px -4px rgba(255,181,71,.6)}
+.pipe b{display:block;font:800 19px/1.2 Archivo,sans-serif;margin-top:2px}
+.pipe span{display:block;color:var(--muted);font-size:15.5px;line-height:1.5;margin-top:4px}
+.pipe .viz{display:flex;align-items:center;gap:6px;margin-top:10px;font:700 12px/1 Archivo,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.viz .bar{flex:1;max-width:140px;height:6px;border-radius:9px;background:rgba(255,244,225,.1);position:relative;overflow:visible}
+.viz .bar b{position:absolute;inset:0;width:var(--v,60%);margin:0;border-radius:inherit;background:var(--amber);box-shadow:0 0 10px rgba(255,181,71,.6)}
+.viz .bar u{position:absolute;left:80%;top:-4px;bottom:-4px;width:2px;background:var(--cream)}
+.viz .k{color:var(--amber)}
+@media(min-width:900px){
+  .pipe{grid-template-columns:repeat(5,minmax(0,1fr));gap:22px}
+  .pipe::before{left:22px;right:22px;top:21px;bottom:auto;width:auto;height:2px}
+  .pipe::after{left:0;top:21px;width:140px;height:2px;margin:0;background:linear-gradient(90deg,transparent,var(--amber),transparent)}
+  .pipe li{display:block;padding:0}
+  .pipe .n{margin-bottom:18px}
+}
+
+/* ---------- Demo tiles ---------- */
+.demos{padding-bottom:clamp(30px,5vw,60px)}
+.dh{display:grid;gap:10px;margin-bottom:clamp(22px,3vw,34px)}
+@media(min-width:980px){.dh{grid-template-columns:1.1fr .9fr;align-items:end;gap:48px}}
+.dh p{color:var(--muted);max-width:32em}
 .grid{display:grid;gap:18px}
-@media(min-width:720px){.grid{grid-template-columns:repeat(2,1fr)}}
-@media(min-width:1000px){.grid{grid-template-columns:repeat(3,1fr)}}
-.demo{display:block;text-decoration:none;color:var(--cream);background:var(--night2);border:1px solid var(--line);border-radius:22px;overflow:hidden;transition:transform .25s ease,border-color .25s ease}
-.demo:hover{transform:translateY(-3px);border-color:rgba(255,181,71,.6)}
-.demo:focus-visible{outline:3px solid var(--cream);outline-offset:3px}
-.demo img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
-.demo div{padding:16px 18px 20px}
-.demo small{font:700 12px/1 Archivo,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--amber)}
-.demo h2{font:800 22px/1.15 Archivo,sans-serif;margin:8px 0 6px}
-.demo p{color:var(--muted);font-size:15.5px}
-.demo .go{display:inline-block;margin-top:12px;font:800 15px/1 Archivo,sans-serif;color:var(--amber)}
-.note{margin-top:28px;color:var(--muted);font-size:14.5px}
-.cta{display:inline-block;margin-top:30px;background:var(--amber);color:#1b140c;text-decoration:none;font:800 18px/1 Archivo,sans-serif;padding:18px 22px;border-radius:16px}
-.cta:focus-visible,.hbtn:focus-visible{outline:3px solid var(--cream);outline-offset:3px}
-@media (prefers-reduced-motion:reduce){.demo{transition:none}.demo:hover{transform:none}}
+@media(min-width:720px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}}
+.demo{position:relative;isolation:isolate;display:grid;text-decoration:none;color:var(--cream);background:var(--night2);border:1px solid var(--line);border-radius:26px;overflow:hidden;transition:transform .35s var(--e),border-color .3s var(--e),box-shadow .35s var(--e)}
+.demo:hover{transform:translateY(-4px);border-color:rgba(255,181,71,.55);box-shadow:0 30px 60px -34px rgba(0,0,0,.9),0 0 50px -24px rgba(255,181,71,.55)}
+.demo:focus-visible{outline:3px solid var(--cream);outline-offset:4px;border-radius:26px}
+.demo::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;opacity:0;background:radial-gradient(300px circle at var(--mx,50%) var(--my,50%),rgba(255,214,150,.13),transparent 62%);transition:opacity .3s var(--e)}
+.demo:hover::after{opacity:1}
+.media{position:relative;aspect-ratio:4/5;overflow:hidden;background:#0d0b09;container-type:inline-size}
+.media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s var(--e)}
+.demo:hover .media video{transform:scale(1.035)}
+.media .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,11,8,.5),transparent 24%,transparent 58%,rgba(15,11,8,.8))}
+.media .bug{left:4.4cqw;top:4.4cqw;font-size:3.2cqw;padding:1.8cqw 2.6cqw 1.8cqw 2cqw;gap:1.8cqw}
+.media .bug svg{width:4cqw;height:4cqw}
+.media .chip{right:4.4cqw;top:4.4cqw;font-size:3cqw;padding:2cqw 2.6cqw}
+.media .capb{left:4.4cqw;right:4.4cqw;bottom:4.4cqw;padding:3cqw 3.6cqw;border-radius:3.4cqw}
+.media .capb b{font-size:4.8cqw}
+.media .capb small{font-size:2.7cqw;margin-bottom:1cqw}
+.sweep{position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(115deg,transparent 35%,rgba(255,233,190,.2) 50%,transparent 65%);transform:translateX(-110%)}
+.body{display:flex;flex-direction:column;padding:20px 20px 22px}
+.body small{font:700 12px/1 Archivo,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--amber)}
+.body h3{font:900 clamp(23px,2.2vw,30px)/1.06 Archivo,sans-serif;letter-spacing:-.02em;margin:10px 0 8px;text-wrap:balance}
+.body p{color:var(--muted);font-size:15.5px;line-height:1.55}
+.proc{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.proc .pl{display:block;font:700 11.5px/1 Archivo,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.proc .pt{display:block;font:800 15.5px/1.35 Archivo,sans-serif;color:var(--cream);text-wrap:balance}
+.dots{display:flex;gap:5px;margin-top:10px}
+.dots i{height:4px;flex:1;max-width:44px;border-radius:9px;background:var(--amber);box-shadow:0 0 8px rgba(255,181,71,.55)}
+.go{display:inline-flex;align-items:center;gap:8px;margin-top:18px;font:800 16px/1 Archivo,sans-serif;color:var(--amber)}
+.go svg{width:16px;height:16px;transition:transform .3s var(--e)}
+.demo:hover .go svg{transform:translateX(4px)}
+@media(min-width:1100px){
+  .demo{grid-template-columns:minmax(0,.82fr) minmax(0,1fr)}
+  .media{aspect-ratio:9/16}
+  .body{padding:28px 28px 28px 30px;justify-content:center}
+  .media .bug{font-size:4.2cqw;padding:2.2cqw 3cqw 2.2cqw 2.4cqw}
+  .media .bug svg{width:5cqw;height:5cqw}
+  .media .chip{font-size:3.8cqw;padding:2.4cqw 3cqw}
+  .media .capb b{font-size:6cqw}
+  .media .capb small{font-size:3.3cqw}
+}
+.note{margin-top:24px;color:var(--muted);font-size:14.5px;line-height:1.55}
+
+/* ---------- Close ---------- */
+.close{padding-bottom:56px}
+.close-in{position:relative;overflow:hidden;text-align:center;border:1px solid var(--line);border-radius:30px;padding:clamp(40px,6vw,80px) clamp(20px,4vw,60px);background:radial-gradient(600px 340px at 50% 0,rgba(255,181,71,.2),transparent 70%),var(--night2)}
+.close-in .lamp{width:54px;height:54px;margin:0 auto 18px;filter:drop-shadow(0 0 18px rgba(255,181,71,.7))}
+.close-in h2{max-width:14em;margin:0 auto}
+.close-in p{color:var(--muted);max-width:34em;margin:16px auto 0}
+.close-in .cta{margin-top:26px}
+.close-in .fb{font-size:15.5px}
+.close-in .tiny{font-size:14px;margin-top:22px}
+footer{padding:0 0 40px}
+footer p{color:var(--muted);font-size:13.5px;text-align:center}
+
+/* ---------- Motion (only when html.mo is set: motion allowed) ---------- */
+@keyframes flick{0%{opacity:.25}18%{opacity:.9}30%{opacity:.35}52%{opacity:1}70%{opacity:.6}100%{opacity:1}}
+@keyframes wlit{from{color:var(--dusk)}to{color:var(--cream)}}
+@keyframes hlit{from{color:var(--dusk);text-shadow:none}to{color:var(--amber);text-shadow:0 0 44px rgba(255,181,71,.38)}}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes fanl{from{opacity:0;transform:translate(40%,4%) rotate(0)}to{opacity:1;transform:rotate(var(--r))}}
+@keyframes fanr{from{opacity:0;transform:translate(-40%,4%) rotate(0)}to{opacity:1;transform:rotate(var(--r))}}
+@keyframes fanc{from{opacity:0;transform:translateY(24px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes shine{from{transform:translateX(-140%) skewX(-18deg)}to{transform:translateX(420%) skewX(-18deg)}}
+@keyframes sweep{from{transform:translateX(-110%)}to{transform:translateX(110%)}}
+@keyframes grow{from{transform:scaleX(0)}to{transform:none}}
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes railx{0%{transform:translateX(-140px);opacity:0}8%{opacity:1}92%{opacity:1}100%{transform:translateX(var(--rw,1200px));opacity:0}}
+@keyframes raily{0%{transform:translateY(0);opacity:0}8%{opacity:1}92%{opacity:1}100%{transform:translateY(var(--rh,600px));opacity:0}}
+@keyframes nlit{0%,100%{background:var(--night);color:var(--amber)}6%,14%{background:var(--amber);color:#1b140c}}
+@keyframes dot{from{opacity:.18;box-shadow:none}to{opacity:1}}
+.mo .hero .w{animation:wlit .5s var(--e) both;animation-delay:calc(380ms + var(--i) * 60ms)}
+.mo .hero em .w{animation-name:hlit}
+.mo .brand .flame{animation:flick .45s linear .1s both}
+.mo .hero .lede,.mo .hero .hbtns,.mo .hero .trust{animation:rise .6s var(--e) both}
+.mo .hero .lede{animation-delay:.75s}.mo .hero .hbtns{animation-delay:.85s}.mo .hero .trust{animation-delay:.95s}
+.mo .hero .cta::after{animation:shine .8s var(--e) 1.6s both}
+.mo .ph-l{animation:fanl 1s var(--e) .55s both}
+.mo .ph-r{animation:fanr 1s var(--e) .7s both}
+.mo .ph-c{animation:fanc .9s var(--e) .35s both}
+.mo .meter b{animation:grow 1.2s var(--e) 1.4s both}
+.mo .spark .ln{stroke-dasharray:1;animation:draw 1.6s var(--e) 1.3s both}
+.mo .rv:not(.in){opacity:0}
+.mo .rv.in{animation:rise .7s var(--e) backwards;animation-delay:calc(var(--i,0) * 90ms)}
+.mo .pipe.in::after{animation:raily 5.5s linear .4s infinite}
+.mo .pipe.in .n{animation:nlit 5.5s linear infinite;animation-delay:calc(.42s + var(--i) * 1.07s)}
+@media(min-width:900px){.mo .pipe.in::after{animation-name:railx}}
+.mo .demo:not(.in) .dots i{opacity:.18;box-shadow:none}
+.mo .demo.in .dots i{animation:dot .35s var(--e) both;animation-delay:calc(.35s + var(--j) * 120ms)}
+.mo .demo:hover .sweep{animation:sweep .9s var(--e) both}
+.mo .demo .capb{transition:transform .4s var(--e)}
+.mo .demo:hover .capb{transform:translateY(-3px)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.demo,.demo:hover,.cta,.cta:hover{transition:none;transform:none}.demo:hover .media video{transform:none}}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <a class="brand" href="../" aria-label="Porchlight NWA home"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="14.5" y="1" width="3" height="5" fill="#fff4e1"/><rect x="9" y="6" width="14" height="3" rx="1.5" fill="#fff4e1"/><rect x="8" y="9.5" width="16" height="17" rx="4" fill="none" stroke="#fff4e1" stroke-width="2.2"/><ellipse cx="16" cy="18" rx="4" ry="4.8" fill="#ffb547"/><rect x="9" y="27" width="14" height="3" rx="1.5" fill="#fff4e1"/></svg>Porchlight <span>NWA</span></a>
-    <a class="hbtn" href="sms:+15018176397">Text us</a>
-  </header>
+<div class="amb" aria-hidden="true"></div>
+<header class="wrap top">
+  <a class="brand" href="../" aria-label="Porchlight NWA home"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="14.5" y="1" width="3" height="5" fill="#fff4e1"/><rect x="9" y="6" width="14" height="3" rx="1.5" fill="#fff4e1"/><rect x="8" y="9.5" width="16" height="17" rx="4" fill="none" stroke="#fff4e1" stroke-width="2.2"/><ellipse class="flame" cx="16" cy="18" rx="4" ry="4.8" fill="#ffb547"/><rect x="9" y="27" width="14" height="3" rx="1.5" fill="#fff4e1"/></svg>Porchlight <span>NWA</span></a>
+  <a class="hbtn" href="sms:+15018176397" aria-label="Text Porchlight NWA at (501) 817-6397"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v10H9l-5 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span class="long">Text (501) 817-6397</span><span class="short">Text</span></a>
+</header>
 
-  <p class="kick">Try it</p>
-  <h1>Don't take our word for it. <em>Try the work.</em></h1>
-  <p class="lede">Six working demos of what we set up for Northwest Arkansas businesses. They run right here in your browser. The businesses in them are samples, and nothing you type or upload leaves your phone.</p>
+<main>
+  <section class="wrap hero" aria-labelledby="heroT">
+    <div>
+      <p class="kick">Try it &middot; six working demos</p>
+      <h1 id="heroT"><span class="w" style="--i:0">Skip</span> <span class="w" style="--i:1">the</span> <span class="w" style="--i:2">pitch.</span> <em><span class="w" style="--i:3">Try</span> <span class="w" style="--i:4">the</span> <span class="w" style="--i:5">work.</span></em></h1>
+      <p class="lede">Six demos of what Porchlight sets up for tiny Northwest Arkansas businesses. Each one shows the <b>whole process</b>, from raw footage, photos, calls or reviews to a finished post at the right time. They run right here in your browser. The businesses in them are samples, and nothing you type or upload leaves your phone.</p>
+      <div class="hbtns">
+        <a class="cta" href="#demos">See the six demos <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="ghost" href="sms:+15018176397">Get 3 free sample posts</a>
+      </div>
+      <ul class="trust">
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#ffb547"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="#1b140c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>AI drafts</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#ffb547"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="#1b140c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>A real person checks</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#ffb547"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="#1b140c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>You approve everything</li>
+      </ul>
+    </div>
 
-  <div class="grid">
-    <a class="demo" href="photo-to-post/"><img src="img/coffee-shop.webp" alt="" loading="lazy" width="1080" height="1350"><div><small>Social media</small><h2>Turn a photo into a post</h2><p>Pick a photo from your phone and see it as a reel, a post and a story. Download the post.</p><span class="go">Try it &rarr;</span></div></a>
-    <a class="demo" href="clip-cutter/"><img src="img/podcast-studio.webp" alt="" loading="lazy" width="1080" height="1350"><div><small>Clipping</small><h2>One long video, a week of clips</h2><p>Watch a long episode turn into short, captioned vertical clips.</p><span class="go">Try it &rarr;</span></div></a>
-    <a class="demo" href="front-desk/"><img src="img/shop-counter-chat.webp" alt="" loading="lazy" width="1080" height="1350"><div><small>Front desk</small><h2>Your after-hours front desk</h2><p>Ask a sample shop a question at 9 pm. Anything it does not know goes to the owner.</p><span class="go">Try it &rarr;</span></div></a>
-    <a class="demo" href="missed-call/"><img src="img/contractor-truck.webp" alt="" loading="lazy" width="1080" height="1350"><div><small>Calls and follow-ups</small><h2>A missed call becomes a booked visit</h2><p>Play the text-back flow, from missed call to confirmed time.</p><span class="go">Try it &rarr;</span></div></a>
-    <a class="demo" href="monday-report/"><img src="img/monday-report.webp" alt="" loading="lazy" width="1080" height="1350"><div><small>Reports</small><h2>A Monday report that shows its work</h2><p>Tap any sentence to see the numbers it came from.</p><span class="go">Try it &rarr;</span></div></a>
-    <a class="demo" href="review-replies/"><img src="img/office-desk.webp" alt="" loading="lazy" width="1080" height="1350"><div><small>Reviews</small><h2>Review replies in your voice</h2><p>Pick a review and get a reply draft you approve before anything posts.</p><span class="go">Try it &rarr;</span></div></a>
-  </div>
+    <div class="fan" role="img" aria-label="Three sample vertical videos in Porchlight formatting: a clip scored 94 against a pass line of 80, a post going live at 6:40 PM with views climbing, and two drafts waiting for the owner's approval. Sample numbers.">
+      <div class="ph ph-l" aria-hidden="true"><div class="scr">
+        <video class="tv" muted loop playsinline preload="none" poster="img/proto-clip.webp" src="img/v-clip.mp4"></video>
+        <div class="shade"></div>
+        <span class="tag"><i>02</i> Score</span>
+        <div class="glass"><div class="t">Score <i>94</i></div><div class="meter"><b></b><u></u></div><span class="s">Pass line 80. Sample.</span></div>
+      </div></div>
+      <div class="ph ph-r" aria-hidden="true"><div class="scr">
+        <video class="tv" muted loop playsinline preload="none" poster="img/proto-desk.webp" src="img/v-desk.mp4"></video>
+        <div class="shade"></div>
+        <span class="tag"><i>04</i> Approve</span>
+        <div class="glass"><div class="t">2 drafts</div><span class="s">Needs your OK.</span><div class="ok"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Approve</div></div>
+      </div></div>
+      <div class="ph ph-c" aria-hidden="true"><div class="scr">
+        <video class="tv" muted loop playsinline preload="none" poster="img/proto-burst.webp" src="img/v-burst.mp4"></video>
+        <div class="shade"></div>
+        <span class="bug"><svg viewBox="0 0 32 32"><rect x="14.5" y="1" width="3" height="5" fill="#fff4e1"/><rect x="9" y="6" width="14" height="3" rx="1.5" fill="#fff4e1"/><rect x="8" y="9.5" width="16" height="17" rx="4" fill="none" stroke="#fff4e1" stroke-width="2.2"/><ellipse cx="16" cy="18" rx="4" ry="4.8" fill="#ffb547"/><rect x="9" y="27" width="14" height="3" rx="1.5" fill="#fff4e1"/></svg>Porchlight <span>NWA</span></span>
+        <div class="spark"><div class="glass"><div class="t">Views, first hour <i>3.1k</i></div>
+          <svg viewBox="0 0 200 60"><defs><linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb547" stop-opacity=".45"/><stop offset="1" stop-color="#ffb547" stop-opacity="0"/></linearGradient></defs><path class="ar" d="M2 56 L40 54 L70 50 L100 44 L128 34 L156 20 L198 4 L198 60 L2 60Z"/><path class="ln" pathLength="1" d="M2 56 L40 54 L70 50 L100 44 L128 34 L156 20 L198 4"/></svg>
+          <span class="sn">Sample numbers</span></div></div>
+        <div class="capb"><small>Sample &middot; posted 6:40 PM</small><b>The best hour, the right caption.</b></div>
+      </div></div>
+    </div>
+  </section>
 
-  <p class="note">AI drafts. A real person checks. You approve everything. Photos on this page are illustrations made with AI.</p>
-  <a class="cta" href="sms:+15018176397">Get 3 free sample posts</a>
-  <p class="note">Or <a href="https://www.facebook.com/profile.php?id=61597113237614" target="_blank" rel="noopener">message Porchlight NWA on Facebook</a>. Run by a University of Arkansas student in Fayetteville.</p>
-</div>
+  <section class="wrap flow" aria-labelledby="flowT">
+    <div class="flow-in rv">
+      <div class="fh">
+        <div><p class="kick">How every demo works</p><h2 id="flowT">Not just the result. <em>The whole pipeline.</em></h2></div>
+        <p>Every demo below plays its own version of these five steps, with meters, checklists and timelines you can watch or tap through. Every number in them is a sample.</p>
+      </div>
+      <ol class="pipe" id="pipe">
+        <li><span class="n" style="--i:0" aria-hidden="true">01</span><div><b>Gather</b><span>Footage gets downloaded, photos, calls, reviews and numbers come in.</span><span class="viz" aria-hidden="true"><span class="bar" style="--v:100%"><b></b></span><span class="k">Done</span></span></div></li>
+        <li><span class="n" style="--i:1" aria-hidden="true">02</span><div><b>Score</b><span>AI ranks every moment against a pass line. Weak ones stay out.</span><span class="viz" aria-hidden="true"><span class="bar" style="--v:94%"><b></b><u></u></span><span class="k">94</span></span></div></li>
+        <li><span class="n" style="--i:2" aria-hidden="true">03</span><div><b>Fix and render</b><span>What could be better gets improved: captions, framing, zooms on the real beat.</span><span class="viz" aria-hidden="true"><span class="bar" style="--v:72%"><b></b></span><span class="k">4 fixes</span></span></div></li>
+        <li><span class="n" style="--i:3" aria-hidden="true">04</span><div><b>Check and approve</b><span>A real person checks every piece. Nothing goes out until you say yes.</span><span class="viz" aria-hidden="true"><span class="bar" style="--v:100%"><b></b></span><span class="k">Your OK</span></span></div></li>
+        <li><span class="n" style="--i:4" aria-hidden="true">05</span><div><b>Post on time</b><span>The right caption and hashtags, posted at the hour your crowd is actually scrolling.</span><span class="viz" aria-hidden="true"><span class="bar" style="--v:100%"><b></b></span><span class="k">6:40 PM</span></span></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="wrap demos" id="demos" aria-labelledby="demosT">
+    <div class="dh rv">
+      <div><p class="kick">The demos</p><h2 id="demosT">Pick one. <em>Watch it work.</em></h2></div>
+      <p>Each demo opens with a short sample video, then a step by step process you can watch or tap, then a version you can play with yourself.</p>
+    </div>
+    <div class="grid">
+      <a class="demo rv" href="photo-to-post/">
+        <div class="media"><video class="tv" muted loop playsinline preload="none" poster="img/proto-photo.webp" src="img/v-photo.mp4" aria-hidden="true"></video><div class="shade"></div><span class="sweep"></span>
+          <span class="bug" aria-hidden="true"><svg viewBox="0 0 32 32"><rect x="14.5" y="1" width="3" height="5" fill="#fff4e1"/><rect x="9" y="6" width="14" height="3" rx="1.5" fill="#fff4e1"/><rect x="8" y="9.5" width="16" height="17" rx="4" fill="none" stroke="#fff4e1" stroke-width="2.2"/><ellipse cx="16" cy="18" rx="4" ry="4.8" fill="#ffb547"/><rect x="9" y="27" width="14" height="3" rx="1.5" fill="#fff4e1"/></svg>Porchlight <span>NWA</span></span><span class="chip" aria-hidden="true">Sample</span>
+          <span class="capb" aria-hidden="true"><small>Sample coffee shop</small><b>One photo. A reel, a post and a story.</b></span></div>
+        <div class="body"><small>Social media</small><h3>Turn a photo into a post</h3><p>Pick a photo from your phone and watch it become a reel, a post and a story. Download the post.</p>
+          <div class="proc"><span class="pl">The process</span><span class="pt">Pick, fix, caption, schedule, post</span><span class="dots" aria-hidden="true"><i style="--j:0"></i><i style="--j:1"></i><i style="--j:2"></i><i style="--j:3"></i><i style="--j:4"></i></span></div>
+          <span class="go">Try it <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      </a>
+      <a class="demo rv" style="--i:1" href="clip-cutter/">
+        <div class="media"><video class="tv" muted loop playsinline preload="none" poster="img/proto-clip.webp" src="img/v-clip.mp4" aria-hidden="true"></video><div class="shade"></div><span class="sweep"></span>
+          <span class="bug" aria-hidden="true"><svg viewBox="0 0 32 32"><rect x="14.5" y="1" width="3" height="5" fill="#fff4e1"/><rect x="9" y="6" width="14" height="3" rx="1.5" fill="#fff4e1"/><rect x="8" y="9.5" width="16" height="17" rx="4" fill="none" stroke="#fff4e1" stroke-width="2.2"/><ellipse cx="16" cy="18" rx="4" ry="4.8" fill="#ffb547"/><rect x="9" y="27" width="14" height="3" rx="1.5" fill="#fff4e1"/></svg>Porchlight <span>NWA</span></span><span class="chip" aria-hidden="true">Sample</span>
+          <span class="capb" aria-hidden="true"><small>Sample podcast</small><b>One episode. A week of clips.</b></span></div>
+        <div class="body"><small>Clipping</small><h3>One long video, a week of clips</h3><p>Watch a long episode get scored, fixed with AI, rendered vertical and posted at the best time with the right caption.</p>
+          <div class="proc"><span class="pl">The process</span><span class="pt">Download, score, fix, render, post</span><span class="dots" aria-hidden="true"><i style="--j:0"></i><i style="--j:1"></i><i style="--j:2"></i><i style="--j:3"></i><i style="--j:4"></i></span></div>
+          <span class="go">Try it <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      </a>
+      <a class="demo rv" href="front-desk/">
+        <div class="media"><video class="tv" muted loop playsinline preload="none" poster="img/proto-desk.webp" src="img/v-desk.mp4" aria-hidden="true"></video><div class="shade"></div><span class="sweep"></span>
+          <span class="bug" aria-hidden="true"><svg viewBox="0 0 32 32"><rect x="14.5" y="1" width="3" height="5" fill="#fff4e1"/><rect x="9" y="6" width="14" height="3" rx="1.5" fill="#fff4e1"/><rect x="8" y="9.5" width="16" height="17" rx="4" fill="none" stroke="#fff4e1" stroke-width="2.2"/><ellipse cx="16" cy="18" rx="4" ry="4.8" fill="#ffb547"/><rect x="9" y="27" width="14" height="3" rx="1.5" fill="#fff4e1"/></svg>Porchlight <span>NWA</span></span><span class="chip" aria-hidden="true">Sample</span>
+          <span class="capb" aria-hidden="true"><small>Sample shop</small><b>Asked at 9:14 pm. Answered in seconds.</b></span></div>
+        <div class="body"><small>Front desk</small><h3>Your <span style="white-space:nowrap">after-hours</span> front desk</h3><p>Ask a sample shop a question at 9 pm. Anything it does not know goes to the owner.</p>
+          <div class="proc"><span class="pl">The process</span><span class="pt">Read, look up, check, reply, hand off</span><span class="dots" aria-hidden="true"><i style="--j:0"></i><i style="--j:1"></i><i style="--j:2"></i><i style="--j:3"></i><i style="--j:4"></i></span></div>
+          <span class="go">Try it <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      </a>
+      <a class="demo rv" style="--i:1" href="missed-call/">
+        <div class="media"><video class="tv" muted loop playsinline preload="none" poster="img/proto-call.webp" src="img/v-call.mp4" aria-hidden="true"></video><div class="shade"></div><span class="sweep"></span>
+          <span class="bug" aria-hidden="true"><svg viewBox="0 0 32 32"><rect x="14.5" y="1" width="3" height="5" fill="#fff4e1"/><rect x="9" y="6" width="14" height="3" rx="1.5" fill="#fff4e1"/><rect x="8" y="9.5" width="16" height="17" rx="4" fill="none" stroke="#fff4e1" stroke-width="2.2"/><ellipse cx="16" cy="18" rx="4" ry="4.8" fill="#ffb547"/><rect x="9" y="27" width="14" height="3" rx="1.5" fill="#fff4e1"/></svg>Porchlight <span>NWA</span></span><span class="chip" aria-hidden="true">Sample</span>
+          <span class="capb" aria-hidden="true"><small>Sample HVAC company</small><b>Missed at 6:52. Booked by 6:58.</b></span></div>
+        <div class="body"><small>Calls and follow-ups</small><h3>A missed call becomes a booked visit</h3><p>Play the text-back flow, from missed call to confirmed time. Nothing books until you tap confirm.</p>
+          <div class="proc"><span class="pl">The process</span><span class="pt">Text back, sort, offer times, you confirm</span><span class="dots" aria-hidden="true"><i style="--j:0"></i><i style="--j:1"></i><i style="--j:2"></i><i style="--j:3"></i></span></div>
+          <span class="go">Try it <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      </a>
+      <a class="demo rv" href="monday-report/">
+        <div class="media"><video class="tv" muted loop playsinline preload="none" poster="img/proto-report.webp" src="img/v-report.mp4" aria-hidden="true"></video><div class="shade"></div><span class="sweep"></span>
+          <span class="bug" aria-hidden="true"><svg viewBox="0 0 32 32"><rect x="14.5" y="1" width="3" height="5" fill="#fff4e1"/><rect x="9" y="6" width="14" height="3" rx="1.5" fill="#fff4e1"/><rect x="8" y="9.5" width="16" height="17" rx="4" fill="none" stroke="#fff4e1" stroke-width="2.2"/><ellipse cx="16" cy="18" rx="4" ry="4.8" fill="#ffb547"/><rect x="9" y="27" width="14" height="3" rx="1.5" fill="#fff4e1"/></svg>Porchlight <span>NWA</span></span><span class="chip" aria-hidden="true">Sample</span>
+          <span class="capb" aria-hidden="true"><small>Sample salon &middot; Monday 7 am</small><b>4 sentences. 3 next steps.</b></span></div>
+        <div class="body"><small>Reports</small><h3>A Monday report that shows its work</h3><p>Tap any sentence to see the numbers it came from. A real person checks every number first.</p>
+          <div class="proc"><span class="pl">The process</span><span class="pt">Pull, spot, link, check, deliver</span><span class="dots" aria-hidden="true"><i style="--j:0"></i><i style="--j:1"></i><i style="--j:2"></i><i style="--j:3"></i><i style="--j:4"></i></span></div>
+          <span class="go">Try it <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      </a>
+      <a class="demo rv" style="--i:1" href="review-replies/">
+        <div class="media"><video class="tv" muted loop playsinline preload="none" poster="img/proto-review.webp" src="img/v-review.mp4" aria-hidden="true"></video><div class="shade"></div><span class="sweep"></span>
+          <span class="bug" aria-hidden="true"><svg viewBox="0 0 32 32"><rect x="14.5" y="1" width="3" height="5" fill="#fff4e1"/><rect x="9" y="6" width="14" height="3" rx="1.5" fill="#fff4e1"/><rect x="8" y="9.5" width="16" height="17" rx="4" fill="none" stroke="#fff4e1" stroke-width="2.2"/><ellipse cx="16" cy="18" rx="4" ry="4.8" fill="#ffb547"/><rect x="9" y="27" width="14" height="3" rx="1.5" fill="#fff4e1"/></svg>Porchlight <span>NWA</span></span><span class="chip" aria-hidden="true">Sample</span>
+          <span class="capb" aria-hidden="true"><small>Sample cafe</small><b>Five stars. Your reply is ready.</b></span></div>
+        <div class="body"><small>Reviews</small><h3>Review replies in your voice</h3><p>Pick a review and get a reply draft you approve before anything posts.</p>
+          <div class="proc"><span class="pl">The process</span><span class="pt">Read, draft, check, you approve, post</span><span class="dots" aria-hidden="true"><i style="--j:0"></i><i style="--j:1"></i><i style="--j:2"></i><i style="--j:3"></i><i style="--j:4"></i></span></div>
+          <span class="go">Try it <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      </a>
+    </div>
+    <p class="note">AI drafts. A real person checks. You approve everything. The businesses in these demos are samples, every number is a sample, and the photos and video are illustrations made with AI.</p>
+  </section>
+
+  <section class="wrap close" aria-labelledby="closeT">
+    <div class="close-in rv">
+      <svg class="lamp" viewBox="0 0 32 32" aria-hidden="true"><rect x="14.5" y="1" width="3" height="5" fill="#fff4e1"/><rect x="9" y="6" width="14" height="3" rx="1.5" fill="#fff4e1"/><rect x="8" y="9.5" width="16" height="17" rx="4" fill="none" stroke="#fff4e1" stroke-width="2.2"/><ellipse cx="16" cy="18" rx="4" ry="4.8" fill="#ffb547"/><rect x="9" y="27" width="14" height="3" rx="1.5" fill="#fff4e1"/></svg>
+      <h2 id="closeT">Curious what this looks like <em>for your business?</em></h2>
+      <p>Start with 3 free sample posts made from your own photos. Text <span style="white-space:nowrap">(501) 817-6397</span> and send a few pictures.</p>
+      <a class="cta" href="sms:+15018176397">Get 3 free sample posts</a>
+      <p class="fb">Or <a href="https://www.facebook.com/profile.php?id=61597113237614" target="_blank" rel="noopener">message Porchlight NWA on Facebook</a>.</p>
+      <p class="tiny">Run by a University of Arkansas student in Fayetteville.</p>
+    </div>
+  </section>
+</main>
+<footer class="wrap"><p>Porchlight NWA &middot; Fayetteville, Arkansas &middot; <a href="../">Home page</a></p></footer>
+
+<script>
+(function () {
+  "use strict";
+  var d = document.documentElement;
+  var rm = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : { matches: false };
+  function moving() { return !rm.matches; }
+  if (moving()) d.classList.add("mo");
+
+  /* Videos: nothing loads until a clip is on screen; it plays only while visible, never under reduced motion */
+  var vids = [].slice.call(document.querySelectorAll("video.tv"));
+  var seen = [];
+  function sync(v) {
+    var i = vids.indexOf(v);
+    if (moving() && seen[i] && !document.hidden) {
+      if (v.preload !== "auto") v.preload = "auto";
+      var p = v.play(); if (p && p.catch) p.catch(function () {});
+    } else if (!v.paused) { v.pause(); }
+  }
+  var hasIO = "IntersectionObserver" in window;
+  if (hasIO) {
+    var vio = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { seen[vids.indexOf(e.target)] = e.isIntersecting; sync(e.target); });
+    }, { threshold: 0.2 });
+    vids.forEach(function (v) { vio.observe(v); });
+
+    var rio = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); rio.unobserve(e.target); } });
+    }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+    [].forEach.call(document.querySelectorAll(".rv, .pipe"), function (el) { rio.observe(el); });
+  } else {
+    [].forEach.call(document.querySelectorAll(".rv, .pipe"), function (el) { el.classList.add("in"); });
+  }
+  document.addEventListener("visibilitychange", function () { vids.forEach(sync); });
+
+  function onMotionChange() {
+    d.classList.toggle("mo", moving());
+    vids.forEach(function (v) {
+      if (moving()) { sync(v); return; }
+      v.pause(); v.preload = "none"; v.load(); /* back to the poster */
+    });
+  }
+  if (rm.addEventListener) rm.addEventListener("change", onMotionChange);
+  else if (rm.addListener) rm.addListener(onMotionChange);
+
+  /* The light on each tile follows the pointer */
+  if (window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    [].forEach.call(document.querySelectorAll(".demo"), function (t) {
+      t.addEventListener("pointermove", function (e) {
+        var r = t.getBoundingClientRect();
+        t.style.setProperty("--mx", (e.clientX - r.left) + "px");
+        t.style.setProperty("--my", (e.clientY - r.top) + "px");
+      });
+    });
+  }
+
+  /* The light on the pipeline rail travels the real length of the line */
+  var pipe = document.getElementById("pipe");
+  function sizeRail() {
+    if (!pipe) return;
+    pipe.style.setProperty("--rw", (pipe.offsetWidth + 140) + "px");
+    pipe.style.setProperty("--rh", (pipe.offsetHeight - 10) + "px");
+  }
+  sizeRail();
+  window.addEventListener("resize", sizeRail);
+})();
+</script>
 </body>
 </html>
