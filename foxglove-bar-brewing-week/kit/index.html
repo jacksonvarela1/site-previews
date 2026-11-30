@@ -14,7 +14,7 @@
 <meta property="og:url" content="https://jacksonvarela1.github.io/site-previews/foxglove-bar-brewing-week/kit/">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#F5EEDF">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,400..800,0..100;1,9..144,400..800,0..100&family=Libre+Franklin:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,400..800,0..100;1,9..144,400..800,0..100&family=Libre+Franklin:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel=&quot;stylesheet&quot;"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,400..800,0..100;1,9..144,400..800,0..100&family=Libre+Franklin:wght@400;500;600;700&display=swap"></noscript>
 <style>
 /* Porchlight "One Week" kit (test 2026-11-29). Porchlight chrome = paper, ink, porch green, one yellow.
    The shop's colors (--brand, --brandbg) only frame THEIR work. */
@@ -164,7 +164,7 @@ a{color:var(--green);text-underline-offset:4px}
     <p class="lede">A reel, three posts and a story, ready for this week. Sample, made by Porchlight.</p>
     <p class="src">Made from your public info. No photos of yours were used. Send 4 and it becomes yours.</p>
   </div>
-  <figure class="print hero-print is-video"><video src="reel.mp4" poster="poster.jpg" muted playsinline loop preload="metadata" width="1080" height="1920" aria-label="Sample reel for Foxglove Bar &amp; Brewing"></video><span class="slip">Sample</span></figure>
+  <figure class="print hero-print is-video"><video src="reel.mp4" poster="poster.jpg" muted playsinline loop preload="none" width="1080" height="1920" aria-label="Sample reel for Foxglove Bar &amp; Brewing"></video><span class="slip">Sample</span></figure>
 </div></section>
 
 <section class="sec" id="week" aria-labelledby="week-h"><div class="wrap">
@@ -214,13 +214,15 @@ a{color:var(--green);text-underline-offset:4px}
 <script>
 (function(){
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  document.querySelectorAll('video').forEach(function(v){
+  // Videos start loading only after the page has painted and loaded, so the reel never competes with first paint.
+  function arm(){ document.querySelectorAll('video').forEach(function(v){
     if (reduce || !('IntersectionObserver' in window)) { v.controls = true; return; }
     new IntersectionObserver(function(es){ es.forEach(function(en){
       if (en.isIntersecting) { v.preload = 'auto'; var p = v.play(); if (p && p.catch) p.catch(function(){ v.controls = true; }); }
       else v.pause();
     }); }, { threshold: .35 }).observe(v);
-  });
+  }); }
+  if (document.readyState === 'complete') arm(); else window.addEventListener('load', arm);
 })();
 </script>
 </body>
