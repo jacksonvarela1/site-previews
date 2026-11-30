@@ -65,6 +65,7 @@ a{color:var(--green);text-underline-offset:4px}
 .hl{font-style:italic;font-weight:500;color:var(--green);background:linear-gradient(transparent 60%,var(--yellow) 60%,var(--yellow) 90%,transparent 90%) no-repeat;-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 .05em}
 .lede{margin-top:10px;max-width:32em;color:var(--body);font-size:16px;line-height:1.5}
 .src{margin-top:10px;font:italic 400 14px/1.45 var(--serif);color:var(--muted);max-width:34em}
+.fwd{margin-top:10px;font:600 14px/1.4 var(--sans);color:var(--green)}
 @media(min-width:1000px){
   .hero{padding:56px 0 80px}
   .hero-grid{grid-template-columns:1.1fr .9fr;align-items:center;justify-items:start;text-align:left;gap:56px}
@@ -113,7 +114,8 @@ a{color:var(--green);text-underline-offset:4px}
 .big{font:500 clamp(20px,5vw,26px)/1.4 var(--serif);font-variation-settings:"SOFT" 100;margin:14px auto 0;max-width:28em}
 .btn{display:inline-flex;align-items:center;gap:12px;margin-top:22px;min-height:52px;padding:14px 22px;background:var(--green);color:var(--card);border-radius:4px;font:600 17px/1 var(--sans);text-decoration:none;box-shadow:0 2px 0 var(--ink)}
 .btn:hover{background:#1A372B}
-.price{margin-top:16px;color:var(--body);font-size:16px}
+.ask-note{margin:12px auto 0;max-width:30em;color:var(--body);font-size:15px;line-height:1.5}
+.price{margin:18px auto 0;max-width:32em;color:var(--body);font-size:16px;line-height:1.5}
 .price b{color:var(--ink)}
 
 /* link card to their real pages (no Meta or Google code loads) */
@@ -144,6 +146,10 @@ a{color:var(--green);text-underline-offset:4px}
 /* footer and trust */
 .foot{border-top:1px solid var(--ink);padding:36px 0 48px;background:var(--paper)}
 .takedown{font:600 17px/1.4 var(--serif);font-variation-settings:"SOFT" 100}
+.who{margin-top:8px;font-size:15px;line-height:1.5;color:var(--body);max-width:36em}
+.playbtn{position:absolute;z-index:4;left:50%;top:50%;width:76px;height:76px;margin:-38px 0 0 -38px;border:0;border-radius:50%;background:var(--yellow);color:var(--ink);display:grid;place-items:center;cursor:pointer;box-shadow:0 2px 0 var(--ink),0 6px 18px rgba(29,42,34,.35)}
+.playbtn svg{width:30px;height:30px;margin-left:4px;fill:currentColor}
+.playbtn:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .foot-bar{display:flex;align-items:center;gap:16px;margin-top:22px;flex-wrap:wrap}
 .foot-bar .brand{font-size:18px}
 
@@ -164,6 +170,7 @@ a{color:var(--green);text-underline-offset:4px}
     <h1>A week of posts for <span class="hl">Foxglove Bar &amp; Brewing</span></h1>
     <p class="lede">A reel, three posts and a story, ready for this week. Sample, made by Porchlight.</p>
     <p class="src">Made from your public info. No photos of yours were used. Send 4 and it becomes yours.</p>
+    <p class="fwd">Not the owner? Send them this page.</p>
   </div>
   <figure class="print hero-print is-video"><video src="reel.mp4" poster="poster.jpg" muted playsinline loop preload="none" width="1080" height="1920" aria-label="Sample reel for Foxglove Bar &amp; Brewing"></video><span class="slip">Sample</span></figure>
 </div></section>
@@ -184,19 +191,20 @@ a{color:var(--green);text-underline-offset:4px}
 <section class="sec ask" id="ask" aria-labelledby="ask-h"><div class="wrap narrow">
   <p class="kicker">Make it yours</p>
   <h2 id="ask-h">Your photos make it better</h2>
-  <p class="big">Send me 4 photos in our Messenger chat and I'll redo this kit with them within 2 days, free. You don't owe me anything.</p>
+  <p class="big">Send me 4 photos in our Messenger chat and I'll redo this kit with them within 2 days of getting them, free. You keep it either way, and nothing gets posted unless you say so.</p>
+  <p class="ask-note">The 2 days start when I have 4 photos I can use. If I need one or two more, I'll tell you the same day.</p>
   <a class="btn" href="sms:+15018176397"><span class="dot" aria-hidden="true"></span>Questions? Text me: 501-817-6397</a>
-  <p class="price">Want a finished set to post? <b>The Reel Pack is $199, one time.</b></p>
+  <p class="price">Want a finished set to post? <b>The Reel Pack is $199, one time:</b> 8 short vertical videos made from your photos, 4 photo posts and 12 captions with hashtags, ready to paste. Pay only if you say yes.</p>
 </div></section>
 
-<section class="sec" id="desk"><div class="wrap narrow"><p class="kicker">Extra</p><h2>Answers when you are closed</h2><p class="sec-lede">When someone messages after hours, they get a real answer from your own info. Sample:</p><div class="chat"><p class="chat-top"><span class="mono-s">F</span>Foxglove Bar &amp; Brewing<small>after hours</small></p><div class="msg them"><p>When do you open?</p></div><div class="msg you"><p>Thursday, December 3. We&#x27;ll be behind the bar from 3 to 10 pm.</p></div><div class="msg them"><p>Where are you?</p></div><div class="msg you"><p>37 E Center St in downtown Fayetteville.</p></div><div class="msg them"><p>What are your regular hours?</p></div><div class="msg you"><p>Wednesday and Thursday 3 to 10 pm, Friday and Saturday noon to midnight, and Sunday noon to 10 pm.</p></div></div></div></section>
+<section class="sec" id="desk"><div class="wrap narrow"><p class="kicker">Extra</p><h2>Answers when you are closed</h2><p class="sec-lede">When someone messages after hours, they get a real answer from your own info. Sample:</p><div class="chat"><p class="chat-top"><span class="mono-s">F</span>Foxglove Bar &amp; Brewing<small>after hours</small></p><div class="msg them"><p>Where are you?</p></div><div class="msg you"><p>37 E Center St in downtown Fayetteville.</p></div><div class="msg them"><p>What are your regular hours?</p></div><div class="msg you"><p>Our posted hours are Wednesday and Thursday 3 to 10 pm, Friday and Saturday noon to midnight, and Sunday noon to 10 pm.</p></div></div></div></section>
 
 <section class="sec alt" id="pages" aria-labelledby="pages-h"><div class="wrap narrow">
   <p class="kicker">Your real pages</p>
   <h2 id="pages-h">Where people find you now</h2>
   <div class="linkcard">
     <div class="lc-top"><span class="mono-s" aria-hidden="true">F</span><div><b>Foxglove Bar &amp; Brewing</b><span>Bar and brewery, Fayetteville, AR</span></div></div>
-    <blockquote class="own">&ldquo;Good beer grows here.&rdquo;<cite>From your Instagram, read Nov 27</cite></blockquote>
+    <blockquote class="own">&ldquo;Good beer grows here.&rdquo;<cite>In your words, from your Instagram. I quoted it so the samples sound like you.</cite></blockquote>
     
     <div class="lc-btns"><a class="lbtn" href="https://www.facebook.com/profile.php?id=61595985818836" target="_blank" rel="noopener">Facebook</a><a class="lbtn" href="https://www.instagram.com/foxglove_brewing/" target="_blank" rel="noopener">Instagram</a><a class="lbtn" href="https://www.google.com/maps/search/?api=1&amp;query=37+E+Center+St+Fayetteville+AR" target="_blank" rel="noopener">Maps</a></div>
   </div>
@@ -206,6 +214,7 @@ a{color:var(--green);text-underline-offset:4px}
 
 <footer class="foot"><div class="wrap">
   <p class="takedown">Not for you? Reply STOP and this page comes down within 24 hours.</p>
+  <p class="who">Porchlight is run by a University of Arkansas student in Fayetteville. Nothing is posted anywhere unless you say so.</p>
   <p class="small">Made from your public info. No photos of yours were used. Send 4 and it becomes yours. Drawings by Porchlight. This page is hidden from search engines.</p>
   <div class="foot-bar">
     <a class="brand" href="#top" aria-label="Porchlight NWA, back to top"><svg class="lantern" aria-hidden="true"><use href="#lantern"/></svg><span>Porchlight <em>NWA</em></span></a>
@@ -216,10 +225,15 @@ a{color:var(--green);text-underline-offset:4px}
 (function(){
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   // Videos start loading only after the page has painted and loaded, so the reel never competes with first paint.
+  function playBtn(v){ var f = v.parentNode; if (!f || f.querySelector('.playbtn')) return;
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'playbtn'; b.setAttribute('aria-label', 'Play the sample reel');
+    b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg>';
+    b.addEventListener('click', function(){ v.preload = 'auto'; v.controls = true; v.play(); b.remove(); });
+    f.appendChild(b); }
   function arm(){ document.querySelectorAll('video').forEach(function(v){
-    if (reduce || !('IntersectionObserver' in window)) { v.controls = true; return; }
+    if (reduce || !('IntersectionObserver' in window)) { playBtn(v); return; }
     new IntersectionObserver(function(es){ es.forEach(function(en){
-      if (en.isIntersecting) { v.preload = 'auto'; var p = v.play(); if (p && p.catch) p.catch(function(){ v.controls = true; }); }
+      if (en.isIntersecting) { v.preload = 'auto'; var p = v.play(); if (p && p.catch) p.catch(function(){ playBtn(v); }); }
       else v.pause();
     }); }, { threshold: .35 }).observe(v);
   }); }
