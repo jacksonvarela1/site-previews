@@ -158,17 +158,11 @@
 .side-note{margin-top:14px}
 .item .more{display:inline-block;margin-top:8px;padding:6px 0;font-weight:600}
 
-/* Proof: two clippings */
+/* Proof */
 .proof .lede{margin-top:18px}
 .prgrid{display:grid;gap:24px;margin-top:52px}
-@media(min-width:900px){.prgrid{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px}}
+.prgrid{max-width:560px}
 .big{font:600 clamp(56px,8vw,96px)/1 var(--serif);font-variation-settings:"SOFT" 100;color:var(--green);font-variant-numeric:lining-nums;letter-spacing:-.02em;white-space:nowrap}
-.big .n0{font-size:.56em;color:var(--muted)}
-.big .to{margin:0 .18em;font-style:italic;font-weight:400;font-size:.4em;color:var(--muted);vertical-align:.4em}
-.grow{display:grid;gap:8px;margin:26px 0 22px}
-.grow span{display:flex;align-items:center;gap:10px;font:italic 400 15px/1 var(--serif);color:var(--muted)}
-.grow i{flex:0 1 var(--w);min-width:6px;height:7px;background:var(--green)}
-.grow span:first-child i{background:var(--leader)}
 .tally{display:flex;flex-wrap:wrap;gap:10px 14px;margin:26px 0 22px;color:var(--green)}
 .tally svg{height:30px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
 .tally .t5{width:30px}.tally .t3{width:20px}
@@ -396,15 +390,9 @@
 <section id="proof" class="sec proof" aria-labelledby="proof-h">
   <div class="wrap">
     <p class="dept">Proof, not promises</p>
-    <h2 id="proof-h">I already do this every day.</h2>
+    <h2 id="proof-h">I already make these.</h2>
     <p class="lede">Local, in person, and run by a University of Arkansas student in Fayetteville.</p>
     <div class="prgrid">
-      <div class="card" id="c1">
-        <p class="big"><span class="n0">34</span><span class="to">to</span><span class="n1">2,029</span></p>
-        <div class="grow" aria-hidden="true"><span><i style="--w:1.68%"></i>34</span><span><i style="--w:100%"></i>2,029</span></div>
-        <p>TikTok followers in 30 days for the NWA Founders podcast, an account I started and run.</p>
-        <p class="src">Source: NWA Founders audience numbers page, read Nov 17, 2026.</p>
-      </div>
       <div class="card" id="c2">
         <p class="big"><span class="n1">33</span></p>
         <div class="tally" aria-hidden="true"><svg class="t5"><use href="#tally5"/></svg><svg class="t5"><use href="#tally5"/></svg><svg class="t5"><use href="#tally5"/></svg><svg class="t5"><use href="#tally5"/></svg><svg class="t5"><use href="#tally5"/></svg><svg class="t5"><use href="#tally5"/></svg><svg class="t3" viewBox="0 0 20 30"><path d="M4 4v22M10 4.5v21.5M16 4v22"/></svg></div>
