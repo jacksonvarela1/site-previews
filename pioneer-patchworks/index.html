@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Pioneer Patchworks | Gentry, AR</title>
+<meta name="description" content="Pioneer Patchworks in Gentry, AR: custom embroidery, screen printing, custom vinyl, banners and decals. About 25 years in business, women owned.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jacksonvarela1.github.io/site-previews/pioneer-patchworks/">
+<meta property="og:title" content="Pioneer Patchworks | Gentry, AR">
+<meta property="og:description" content="Custom embroidery, screen printing, custom vinyl, banners and decals in Gentry, AR. About 25 years in business, women owned.">
+<meta property="og:image" content="https://jacksonvarela1.github.io/site-previews/pioneer-patchworks/img/photo01.jpg">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="1200">
+<meta property="og:image:alt" content="A wall of embroidered caps at the Pioneer Patchworks festival booth in Gentry, Arkansas">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1d2a52">
+<link rel="preload" href="fonts/fraunces-roman-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/librefranklin-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Fraunces";font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/fraunces-roman-latin.woff2) format("woff2")}
+@font-face{font-family:"Fraunces";font-style:italic;font-weight:100 900;font-display:swap;src:url(fonts/fraunces-italic-latin.woff2) format("woff2")}
+@font-face{font-family:"Libre Franklin";font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/librefranklin-latin.woff2) format("woff2")}
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --navy:#1d2a52;--navy2:#141d3b;--maroon:#7b1f2e;--maroon2:#5e1722;--red:#c93a2e;--teal:#2f9d92;
+  --cream:#fbf6ec;--paper:#f3ead8;--ink:#1c2036;--mute:#5d6076;--line:rgba(29,42,82,.16);
+  --display:"Fraunces",Georgia,"Times New Roman",serif;
+  --body:"Libre Franklin","Helvetica Neue",Arial,sans-serif;
+}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{font-family:var(--body);background:var(--cream);color:var(--ink);font-size:17px;line-height:1.62;overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+[id]{scroll-margin-top:64px}
+#preview-bar{position:sticky;top:0;z-index:100;padding:8px 16px;text-align:center;font:600 13px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:#141211;color:#fff}
+#preview-bar a{font-weight:800;text-underline-offset:2px;white-space:nowrap}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+.eyebrow{font:700 13px/1.3 var(--body);letter-spacing:.2em;text-transform:uppercase;color:var(--maroon)}
+.gingham{height:22px;background-color:var(--cream);background-image:linear-gradient(rgba(201,58,46,.34) 50%,transparent 0),linear-gradient(90deg,rgba(201,58,46,.34) 50%,transparent 0);background-size:22px 22px}
+.stitch{position:relative}
+.stitch::after{content:"";position:absolute;inset:9px;border:2px dashed currentColor;border-radius:inherit;opacity:.55;pointer-events:none}
+
+.top{background:var(--cream);border-bottom:2px dashed rgba(29,42,82,.35)}
+.top .wrap{display:flex;align-items:center;gap:28px;padding-top:12px;padding-bottom:12px}
+.brand{margin-right:auto;text-decoration:none;font:700 22px/1.1 var(--display);color:var(--navy);letter-spacing:-.01em}
+.brand i{color:var(--maroon);font-weight:500}
+.nav{display:flex;gap:26px;font:700 13px/1 var(--body);letter-spacing:.12em;text-transform:uppercase}
+.nav a{text-decoration:none;padding:8px 0;border-bottom:2px solid transparent;transition:border-color .2s ease,color .2s ease}
+.nav a:hover{color:var(--maroon);border-color:var(--maroon)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font:700 15px/1 var(--body);letter-spacing:.04em;text-decoration:none;padding:16px 24px;border-radius:999px;border:2px solid var(--navy);transition:background .2s ease,color .2s ease,transform .2s ease}
+.btn svg{width:17px;height:17px;flex:none}
+.btn:hover{transform:translateY(-2px)}
+.btn-solid{background:var(--maroon);border-color:var(--maroon);color:#fff}
+.btn-solid:hover{background:var(--maroon2);border-color:var(--maroon2)}
+.btn-line{color:var(--navy)}
+.btn-line:hover{background:var(--navy);color:#fff}
+.btn-light{background:var(--cream);border-color:var(--cream);color:var(--navy2)}
+.btn-light:hover{background:#fff;border-color:#fff}
+.btn-ghost{border-color:rgba(251,246,236,.7);color:var(--cream)}
+.btn-ghost:hover{background:var(--cream);color:var(--navy2)}
+.btn-sm{padding:11px 18px;font-size:14px}
+
+/* hero */
+.hero{background:var(--cream);padding:64px 0 0;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1fr 1.08fr;gap:64px;align-items:center;padding-bottom:70px}
+.hero h1{font:600 clamp(48px,6.4vw,92px)/.96 var(--display);letter-spacing:-.025em;color:var(--navy);margin:16px 0 22px}
+.hero h1 span{display:block}
+.hero h1 em{font-style:italic;font-weight:500;color:var(--maroon)}
+.lede{font-size:20px;line-height:1.5;max-width:27em;color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 30px;list-style:none}
+.chips li{font:700 13px/1 var(--body);letter-spacing:.08em;text-transform:uppercase;padding:10px 14px;border:2px dashed var(--navy);border-radius:999px;color:var(--navy)}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+.patch{position:relative;margin:0;border-radius:30px;overflow:hidden;background:var(--navy2);box-shadow:12px 12px 0 var(--maroon);color:#fff;transform:rotate(1.2deg)}
+.patch img{width:100%;aspect-ratio:4/3.25;object-fit:cover}
+.patch::after{content:"";position:absolute;inset:11px;border:2.5px dashed rgba(255,255,255,.9);border-radius:20px;pointer-events:none}
+.patch figcaption{position:absolute;left:26px;bottom:26px;z-index:2;background:var(--cream);color:var(--navy);font:700 12px/1.3 var(--body);letter-spacing:.1em;text-transform:uppercase;padding:9px 13px;border-radius:6px}
+
+.strip{background:var(--navy);color:var(--cream)}
+.strip ul{list-style:none;display:grid;grid-template-columns:repeat(4,1fr)}
+.strip li{padding:24px 22px;border-left:2px dashed rgba(251,246,236,.35);font:600 clamp(18px,1.8vw,23px)/1.2 var(--display)}
+.strip li:first-child{border-left:0;padding-left:0}
+.strip li small{display:block;font:700 11px/1.3 var(--body);letter-spacing:.2em;text-transform:uppercase;color:#9fb0e6;margin-bottom:6px}
+
+/* what they make */
+.make{padding:104px 0;background:var(--paper)}
+.head{max-width:34em;margin-bottom:46px}
+h2{font:600 clamp(34px,4.6vw,60px)/1.04 var(--display);letter-spacing:-.02em;color:var(--navy)}
+h2 em{font-style:italic;font-weight:500;color:var(--maroon)}
+.head p{margin-top:18px;color:var(--mute);font-size:18px}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;list-style:none}
+.card{position:relative;background:var(--cream);border-radius:18px;padding:30px 24px 32px;border:2px solid var(--navy);transition:transform .25s ease,box-shadow .25s ease}
+.card:hover{transform:translateY(-4px);box-shadow:6px 8px 0 var(--navy)}
+.card::after{content:"";position:absolute;inset:7px;border:2px dashed var(--line);border-radius:12px;pointer-events:none}
+.card b{display:block;font:500 italic 15px/1 var(--display);color:var(--maroon);margin-bottom:34px}
+.card h3{font:600 clamp(25px,2.4vw,31px)/1.08 var(--display);color:var(--navy);letter-spacing:-.01em}
+.card p{margin-top:12px;color:var(--mute);font-size:16px;line-height:1.5}
+.card:nth-child(2) b{color:var(--red)}
+.card:nth-child(3) b{color:var(--teal)}
+.card:nth-child(4) b{color:var(--navy)}
+
+/* booth gallery */
+.booth{padding:104px 0;background:var(--cream)}
+.booth-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+.fig{position:relative;margin:0;overflow:hidden;border-radius:18px;background:var(--navy2)}
+.fig img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.fig:hover img{transform:scale(1.04)}
+.fig figcaption{position:absolute;left:12px;bottom:12px;max-width:calc(100% - 24px);background:var(--cream);color:var(--navy);font:700 12px/1.3 var(--body);letter-spacing:.08em;text-transform:uppercase;padding:8px 11px;border-radius:6px}
+.fig.a{grid-column:span 7;aspect-ratio:4/3}
+.fig.b{grid-column:span 5;grid-row:span 2}
+.fig.c{grid-column:span 7;aspect-ratio:4/3}
+
+/* gentry */
+.gentry{background:var(--maroon);color:var(--cream);padding:104px 0 110px;background-image:radial-gradient(circle at 12% 0,rgba(255,255,255,.07),transparent 40%)}
+.gentry .eyebrow{color:#f2b9bf}
+.gentry h2{color:#fff}
+.gentry h2 em{color:#f6c9cd}
+.story{display:grid;grid-template-columns:.82fr 1.18fr;gap:56px;align-items:center;margin-top:76px}
+.story.rev{grid-template-columns:1.18fr .82fr}
+.story.rev .story-text{order:2}
+.story-text h3{font:600 clamp(28px,3vw,40px)/1.08 var(--display);letter-spacing:-.015em;color:#fff}
+.story-text p{margin-top:16px;max-width:27em;color:rgba(251,246,236,.86);font-size:18px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.pair .fig{aspect-ratio:3/4}
+.pair.land .fig{aspect-ratio:4/3.4}
+.pair.single{grid-template-columns:minmax(0,1fr)}
+.pair.single .fig{aspect-ratio:4/4.6;max-width:430px}
+.pair .fig{border:3px solid rgba(251,246,236,.9)}
+
+/* about */
+.about{padding:104px 0;background:var(--paper)}
+.about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:70px;align-items:center}
+.logo-photo{margin:0;position:relative;border-radius:22px;overflow:hidden;box-shadow:12px 12px 0 var(--navy)}
+.logo-photo img{width:100%;aspect-ratio:1/1;object-fit:cover}
+.about p{margin-top:20px;max-width:29em;font-size:18px}
+.about .chips{margin-bottom:0}
+
+/* find */
+.find{background:var(--navy);color:var(--cream);padding:100px 0}
+.find-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+.find .eyebrow{color:#9fb0e6;margin-bottom:12px}
+.find h2{color:#fff}
+.find h2 em{color:#f6c9cd}
+.facts{margin-top:30px;border-top:2px dashed rgba(251,246,236,.35)}
+.facts div{display:grid;grid-template-columns:96px 1fr;gap:14px;padding:16px 0;border-bottom:2px dashed rgba(251,246,236,.35)}
+.facts dt{font:700 12px/2 var(--body);letter-spacing:.18em;text-transform:uppercase;color:#9fb0e6}
+.facts dd{font-size:19px;overflow-wrap:anywhere}
+.facts a{text-underline-offset:3px}
+.find .row{margin-top:30px}
+.sign{position:relative;border-radius:24px;padding:44px 36px;background:var(--cream);color:var(--navy);text-align:center;transform:rotate(-1.4deg);box-shadow:10px 10px 0 var(--teal)}
+.sign::after{content:"";position:absolute;inset:10px;border:2.5px dashed rgba(29,42,82,.5);border-radius:16px;pointer-events:none}
+.sign small{display:block;font:700 12px/1.3 var(--body);letter-spacing:.22em;text-transform:uppercase;color:var(--maroon)}
+.sign strong{display:block;font:600 clamp(32px,4vw,48px)/1.05 var(--display);margin:14px 0 8px;letter-spacing:-.02em}
+.sign span{display:block;font:500 italic 19px/1.4 var(--display);color:var(--mute)}
+.sign a.num{display:inline-block;margin-top:18px;font:700 clamp(26px,3.4vw,36px)/1 var(--display);text-decoration:none;color:var(--maroon);border-bottom:3px solid currentColor;padding-bottom:4px}
+
+.foot{background:var(--navy2);color:rgba(251,246,236,.78);padding:30px 0;font-size:15px}
+.foot .wrap{display:flex;flex-wrap:wrap;gap:10px 30px;justify-content:space-between;align-items:center}
+.foot a{color:#fff;text-underline-offset:3px}
+
+/* motion: everything stays visible with JS off or reduced motion */
+.js .reveal{opacity:0;transform:translateY(24px);transition:opacity .75s ease,transform .75s cubic-bezier(.2,.7,.2,1)}
+.js .reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:no-preference){
+  .hero h1 span{animation:rise .9s cubic-bezier(.2,.8,.25,1) both}
+  .hero h1 span+span{animation-delay:.12s}
+  .hero .eyebrow,.hero .lede,.hero .chips,.hero .row{animation:rise .9s cubic-bezier(.2,.8,.25,1) both;animation-delay:.28s}
+  .hero .chips{animation-delay:.38s}
+  .hero .row{animation-delay:.48s}
+  .patch{animation:stitchin 1.1s cubic-bezier(.2,.8,.25,1) both .1s}
+  .patch img{animation:settle 2s cubic-bezier(.2,.7,.2,1) both}
+}
+@media (prefers-reduced-motion:reduce){.js .reveal{opacity:1;transform:none;transition:none}}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes stitchin{from{opacity:0;transform:translateY(26px) rotate(-2deg)}to{opacity:1;transform:rotate(1.2deg)}}
+@keyframes settle{from{transform:scale(1.07)}to{transform:none}}
+
+@media (max-width:980px){
+  .nav{display:none}
+  .hero-grid,.about-grid,.find-grid,.story,.story.rev{grid-template-columns:minmax(0,1fr);gap:44px}
+  .story.rev .story-text{order:0}
+  .hero{padding-top:36px}
+  .hero-visual{order:-1}
+  .cards{grid-template-columns:repeat(2,1fr)}
+  .strip ul{grid-template-columns:repeat(2,1fr)}
+  .strip li:nth-child(3){border-left:0;padding-left:0}
+  .logo-photo{max-width:440px}
+  .make,.booth,.gentry,.about,.find{padding:76px 0}
+  .story{margin-top:56px}
+}
+@media (max-width:640px){
+  body{font-size:16.5px}
+  .wrap{padding:0 18px}
+  .brand{font-size:19px}
+  .btn-sm{padding:10px 15px}
+  .hero{padding-top:28px}
+  .hero-grid{padding-bottom:44px;gap:34px}
+  .hero h1{font-size:clamp(44px,13.4vw,58px)}
+  .lede{font-size:18px}
+  .patch{box-shadow:7px 7px 0 var(--maroon)}
+  .patch figcaption{left:18px;bottom:18px;font-size:11px}
+  .row .btn{flex:1 1 100%}
+  .cards{grid-template-columns:minmax(0,1fr)}
+  .card b{margin-bottom:20px}
+  .strip li{padding:18px 14px}
+  .booth-grid{grid-template-columns:repeat(2,1fr);gap:10px}
+  .fig.a{grid-column:span 2}
+  .fig.c{grid-column:span 2}
+  .fig.b{grid-column:span 2;grid-row:auto;aspect-ratio:4/4.6}
+  .pair{gap:10px}
+  .pair.single .fig{max-width:none}
+  .story-text p,.about p{font-size:17px}
+  .facts div{grid-template-columns:78px 1fr}
+  .sign{padding:38px 22px}
+  .make,.booth,.gentry,.about,.find{padding:64px 0}
+}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+<div id="preview-bar">Preview built by Jackson Varela, a student in Fayetteville, AR. Not affiliated with or endorsed by Pioneer Patchworks. Want it finished? <span class="bar-price" data-bar-price="standard">$500 build + $50 a month, nothing due until it is live.</span> Call or text <a href="tel:+15018176397">501-817-6397</a>.</div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Pioneer Patchworks, home">Pioneer <i>Patchworks</i></a>
+    <nav class="nav" aria-label="Main">
+      <a href="#make">What they make</a>
+      <a href="#booth">The booth</a>
+      <a href="#gentry">Gentry</a>
+      <a href="#about">About</a>
+      <a href="#find">Find them</a>
+    </nav>
+    <a class="btn btn-solid btn-sm" href="tel:+14797368177">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.5 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
+      Call
+    </a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <div class="eyebrow">Gentry, Arkansas</div>
+      <h1><span>Pioneer</span><span><em>Patchworks</em></span></h1>
+      <p class="lede">Custom embroidery, screen printing, custom vinyl, banners and decals, from Gentry.</p>
+      <ul class="chips">
+        <li>About 25 years in business</li>
+        <li>Women owned</li>
+      </ul>
+      <div class="row">
+        <a class="btn btn-solid" href="tel:+14797368177">Call 479-736-8177</a>
+        <a class="btn btn-line" href="#booth">See the booth photos</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <figure class="patch">
+        <img src="img/photo01.jpg" width="1600" height="1200" fetchpriority="high" alt="A wall of embroidered caps in many colors on display under a tent at the Pioneer Patchworks festival booth">
+        <figcaption>The cap wall at their festival booth</figcaption>
+      </figure>
+    </div>
+  </div>
+  <div class="gingham" aria-hidden="true"></div>
+</section>
+
+<section class="strip" aria-label="At a glance">
+  <div class="wrap">
+    <ul>
+      <li><small>Where</small>Gentry, AR</li>
+      <li><small>In business</small>About 25 years</li>
+      <li><small>Owned</small>By women</li>
+      <li><small>Phone</small>479-736-8177</li>
+    </ul>
+  </div>
+</section>
+
+<section class="make" id="make">
+  <div class="wrap">
+    <div class="head reveal">
+      <div class="eyebrow">What they make</div>
+      <h2>Thread, ink and <em>vinyl</em></h2>
+      <p>Four kinds of custom work, named on the sign two people hold up in the Pioneer Patchworks photo.</p>
+    </div>
+    <ul class="cards">
+      <li class="card reveal"><b>No. 01</b><h3>Embroidery</h3><p>Custom embroidery. Their festival booth shows a wall of embroidered caps.</p></li>
+      <li class="card reveal"><b>No. 02</b><h3>Screen printing</h3><p>Screen printing, as on the Gentry Freedom Fest 250 shirts in their photos.</p></li>
+      <li class="card reveal"><b>No. 03</b><h3>Custom vinyl</h3><p>Custom vinyl work, named on their sign next to embroidery and screen printing.</p></li>
+      <li class="card reveal"><b>No. 04</b><h3>Banners and decals</h3><p>Banners and decals, part of the same shop in Gentry.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="booth" id="booth">
+  <div class="wrap">
+    <div class="head reveal">
+      <div class="eyebrow">The booth</div>
+      <h2>Caps and tees, <em>out in the park</em></h2>
+      <p>Photos from their festival booth: caps by the wall, t-shirts on round racks.</p>
+    </div>
+    <div class="booth-grid">
+      <figure class="fig a reveal"><img src="img/photo03.jpg" width="1600" height="1200" loading="lazy" alt="Rows of embroidered caps in teal, pink, gray and navy hanging on a booth display outdoors"><figcaption>More caps from the wall</figcaption></figure>
+      <figure class="fig b reveal"><img src="img/photo04.jpg" width="1200" height="1600" loading="lazy" alt="A round rack of navy and blue t-shirts, one printed with the word Gentry, under a tree"><figcaption>Gentry tees on the rack</figcaption></figure>
+      <figure class="fig c reveal"><img src="img/photo02.jpg" width="1600" height="1200" loading="lazy" alt="A tall round rack of t-shirts in red, blue, gray and white at the booth, with a sale sign on top"><figcaption>The t-shirt rack</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="gentry" id="gentry">
+  <div class="wrap">
+    <div class="head reveal">
+      <div class="eyebrow">Made for Gentry</div>
+      <h2>Town pride, <em>in print and thread</em></h2>
+    </div>
+
+    <div class="story">
+      <div class="story-text reveal">
+        <h3>Gentry Freedom Fest 250</h3>
+        <p>Shirts made for Gentry Freedom Fest 250, shown here laid out on a red and white checked tablecloth. One carries the Pioneer Patchworks phone number.</p>
+      </div>
+      <div class="pair reveal">
+        <figure class="fig"><img src="img/photo05.jpg" width="1200" height="1600" loading="lazy" alt="A stack of Gentry Freedom Fest 250 shirts with flag graphics on a red checked tablecloth, one printed with Pioneer Patchworks and 479-736-8177"><figcaption>Freedom Fest 250 shirts</figcaption></figure>
+        <figure class="fig"><img src="img/photo06.jpg" width="1200" height="1600" loading="lazy" alt="A red Freedom Fest shirt printed with the number 250, on a red and white checked tablecloth"><figcaption>Red Freedom Fest tee</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="story rev">
+      <div class="story-text reveal">
+        <h3>Gentry Pioneers caps and beanies</h3>
+        <p>Maroon and white caps and knit beanies for the Gentry Pioneers, along with a Gentry Pioneers sweatshirt on the table.</p>
+      </div>
+      <div class="pair land reveal">
+        <figure class="fig"><img src="img/photo07.jpg" width="1600" height="1200" loading="lazy" alt="A maroon and white trucker cap with a mascot patch on a display table"><figcaption>Pioneers cap</figcaption></figure>
+        <figure class="fig"><img src="img/photo08.jpg" width="1600" height="1200" loading="lazy" alt="Maroon Gentry Pioneers sweatshirts and knit beanies on a table beside a gray shirt"><figcaption>Beanies and sweatshirts</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="story">
+      <div class="story-text reveal">
+        <h3>The spirit wear rack</h3>
+        <p>A rack of Gentry spirit wear, with maroon Gentry hoodies and caps hanging side by side.</p>
+      </div>
+      <div class="pair single reveal">
+        <figure class="fig"><img src="img/photo09.jpg" width="1200" height="1600" loading="lazy" alt="A round rack of maroon and white Gentry spirit wear, hoodies and caps, outside a metal fence"><figcaption>Gentry spirit wear</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="wrap about-grid">
+    <figure class="logo-photo reveal"><img src="img/logo.jpg" width="810" height="810" loading="lazy" alt="Two people holding a Pioneer Patchworks sign that reads Embroidery, Screenprint, Custom Vinyl and 479-736-8177"></figure>
+    <div class="reveal">
+      <div class="eyebrow">About</div>
+      <h2>A Gentry shop, <em>about 25 years</em> running</h2>
+      <p>Pioneer Patchworks is a women owned shop in Gentry, Arkansas, with about 25 years in business. The sign in the photo lists what they do: embroidery, screenprint and custom vinyl, with the phone number to call.</p>
+      <p>Banners and decals are on the list too.</p>
+      <ul class="chips" style="margin-top:26px">
+        <li>Women owned</li>
+        <li>About 25 years in business</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="find" id="find">
+  <div class="wrap find-grid">
+    <div class="reveal">
+      <div class="eyebrow">Find them</div>
+      <h2>Where to find <em>Pioneer Patchworks</em></h2>
+      <dl class="facts">
+        <div><dt>Phone</dt><dd><a href="tel:+14797368177">479-736-8177</a></dd></div>
+        <div><dt>Town</dt><dd>Gentry, AR</dd></div>
+        <div><dt>Facebook</dt><dd><a href="https://www.facebook.com/profile.php?id=100054434203029" target="_blank" rel="noopener">Pioneer Patchworks on Facebook</a></dd></div>
+      </dl>
+      <div class="row">
+        <a class="btn btn-light" href="tel:+14797368177">Call 479-736-8177</a>
+        <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Pioneer+Patchworks+Gentry+AR" target="_blank" rel="noopener">Find them on Google Maps</a>
+        <a class="btn btn-ghost" href="https://www.facebook.com/profile.php?id=100054434203029" target="_blank" rel="noopener">Facebook page</a>
+      </div>
+    </div>
+    <div class="sign reveal">
+      <small>Embroidery &middot; Screenprint &middot; Custom vinyl</small>
+      <strong>Pioneer Patchworks</strong>
+      <span>Banners and decals, too. Gentry, Arkansas.</span>
+      <a class="num" href="tel:+14797368177">479-736-8177</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Pioneer Patchworks, Gentry, AR</span>
+    <span>Photos: <a href="https://www.facebook.com/profile.php?id=100054434203029" target="_blank" rel="noopener">Pioneer Patchworks on Facebook</a></span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var els=document.querySelectorAll('.reveal');
+  if(!('IntersectionObserver' in window)||(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)){els.forEach(function(e){e.classList.add('in')});return}
+  var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -6% 0px'});
+  els.forEach(function(e){io.observe(e)});
+})();
+</script>
+</body>
+</html>
