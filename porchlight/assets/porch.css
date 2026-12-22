@@ -3,7 +3,10 @@
    one porch-light yellow used sparingly (tape, the highlighter, the lamp dot).
    Link it once per page: assets/porch.css from the home page, ../../assets/porch.css from a demo.
    Screens inside a demo (phones, chats, apps) may stay dark; the page around them stays paper. */
-@import url("https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,400..800,0..100;1,9..144,400..800,0..100&family=Libre+Franklin:wght@400;500;600;700&display=swap");
+/* Our own copies of the two typefaces: the page asks no other company for anything. */
+@font-face{font-family:"Fraunces";font-style:normal;font-weight:100 900;font-display:swap;src:url(../../_fonts/fraunces-roman-latin.woff2) format("woff2")}
+@font-face{font-family:"Fraunces";font-style:italic;font-weight:100 900;font-display:swap;src:url(../../_fonts/fraunces-italic-latin.woff2) format("woff2")}
+@font-face{font-family:"Libre Franklin";font-style:normal;font-weight:100 900;font-display:swap;src:url(../../_fonts/librefranklin-latin.woff2) format("woff2")}
 
 /* 1. Tokens. Use these names, never raw hex, so every page stays on palette. */
 :root{
@@ -165,6 +168,8 @@ a:hover{text-decoration-color:var(--yellow);text-decoration-thickness:3px}
 .item-price{font-weight:600;font-size:clamp(27px,3vw,38px);line-height:1;font-variant-numeric:lining-nums tabular-nums;white-space:nowrap}
 .item-price small{margin-left:5px;font:italic 400 16px/1 var(--serif);color:var(--muted)}
 .item p{margin-top:12px;max-width:36em;color:var(--body)}
+.items,.side{min-width:0}
+@media(max-width:620px){.item-row{display:block}.item-row .leader{display:none}.item-row .item-price{display:block;margin-top:12px;white-space:normal}.item-price small{display:block;margin:8px 0 0}}
 .side{padding-top:36px;border-top:1px solid var(--rule)}
 @media(min-width:960px){.side{margin-left:52px;padding:0 0 0 52px;border-top:0;border-left:1px solid var(--rule)}}
 .side h3{font:italic 500 26px/1.1 var(--serif);font-variation-settings:"SOFT" 100;color:var(--green)}
