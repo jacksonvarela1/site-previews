@@ -1,0 +1,506 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=720, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Missed call reel | Porchlight NWA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,400..800,0..100;1,9..144,400..800,0..100&family=Libre+Franklin:wght@400;500;600;700&display=block" rel="stylesheet">
+<style>
+/* 720 x 1280, 20 seconds, Porchlight porch editorial look. Every motion is a CSS animation with an
+   absolute delay from the moment html gets the class "go", so each run of the timeline is identical.
+   Safe zone: 64 px sides, nothing important above 140 px or below 1020 px.
+   Footage under a porch green and ink shade, paper captions, card stock notes with tape,
+   one yellow for tape, the highlighter and the lamp dot. The end card is paper. */
+:root{
+  --paper:#F5EEDF;--paper-2:#EDE3CF;--card:#FBF7EE;--print:#FFFDF8;
+  --ink:#1D2A22;--body:#2F3A33;--green:#24493A;--green-d:#1A372B;
+  --muted:#5C5546;--rule:#C9BB9E;--leader:#8C7F66;--yellow:#F4B93E;--tape:rgba(244,185,62,.62);
+  --pdim:rgba(245,238,223,.86);
+  --serif:"Fraunces",Georgia,"Times New Roman",serif;
+  --sans:"Libre Franklin","Segoe UI",Arial,sans-serif;
+  --e:cubic-bezier(.2,.7,.2,1);
+  --tsh:0 2px 3px rgba(17,30,23,.5),0 6px 28px rgba(17,30,23,.62);
+  --shadow:0 1px 1px rgba(20,28,22,.16),0 30px 44px -26px rgba(8,18,12,.8);
+}
+/* the tilt of a card or tag; not inherited, so nothing inside a tilted card tilts twice */
+@property --r{syntax:'<angle>';inherits:false;initial-value:0deg}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:720px;height:1280px;overflow:hidden;background:var(--ink)}
+body{position:relative;color:var(--paper);font:400 24px/1.4 var(--sans);-webkit-font-smoothing:antialiased}
+#bg{position:absolute;left:0;top:0;width:720px;height:1280px;object-fit:cover}
+.shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(29,42,34,.93) 0%,rgba(26,55,43,.76) 24%,rgba(26,55,43,.14) 44%,rgba(26,55,43,.08) 58%,rgba(29,42,34,.72) 80%,rgba(29,42,34,.95) 100%)}
+.dim{position:absolute;inset:0;opacity:0;background:radial-gradient(640px 520px at 50% 46%,rgba(36,73,58,.5),transparent 72%),linear-gradient(180deg,var(--green-d),var(--ink) 40%,var(--green-d))}
+.endbg{position:absolute;inset:0;opacity:0;background:var(--paper)}
+
+/* always on: brand bug, sample tag, progress */
+.bug{position:absolute;z-index:30;left:64px;top:54px;display:flex;align-items:center;gap:12px;font:600 30px/1 var(--serif);font-variation-settings:"SOFT" 100;letter-spacing:-.01em;color:var(--paper);text-shadow:var(--tsh)}
+.bug svg{width:42px;height:42px;flex:none}
+.bug em{font-style:italic;font-weight:400}
+/* progress across the top, same as every Porchlight reel: fills over the full 20 s and stays full on the end card */
+#prog{position:absolute;z-index:30;left:0;right:0;top:0;height:5px;background:rgba(245,238,223,.26)}
+#prog i{display:block;height:100%;background:var(--yellow);transform-origin:left;transform:scaleX(0)}
+.go #prog i{animation:progFill 20s linear both}
+@keyframes progFill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.samp{position:absolute;z-index:30;right:64px;top:58px;rotate:-2deg;font:italic 600 19px/1 var(--serif);font-variation-settings:"SOFT" 100;color:var(--ink);background:var(--card);border:1px solid var(--rule);padding:10px 14px;box-shadow:0 10px 18px -10px rgba(8,18,12,.75)}
+
+/* shared pieces: card stock, tape, small paper tags */
+.cd,.bub,.s4b,.res,.ping,.chip1,.stamp1,.stamp5,.tag,.sn,.jh .u{rotate:var(--r)}
+.tape::before{content:"";position:absolute;z-index:2;left:50%;top:-15px;width:132px;height:30px;margin-left:-66px;background:var(--tape);rotate:-3deg;clip-path:polygon(2% 0,98% 5%,100% 50%,97% 100%,3% 95%,0 50%)}
+
+/* scenes */
+.sc{position:absolute;inset:0;z-index:10;opacity:0}
+.stp{position:absolute;left:64px;top:162px;display:flex;align-items:center;gap:14px;font:italic 500 28px/1.1 var(--serif);font-variation-settings:"SOFT" 100;color:var(--paper);text-shadow:var(--tsh)}
+.stp::before{content:"";flex:none;width:36px;height:3px;background:var(--yellow)}
+.stp span{font-style:normal;font-weight:600;color:var(--pdim)}
+.cap{position:absolute;left:64px;right:64px;top:210px;font:600 74px/1 var(--serif);font-variation-settings:"SOFT" 100;letter-spacing:-.02em;color:var(--paper);text-shadow:var(--tsh)}
+.cap .w{display:inline-block}
+.cap em{font-style:normal;padding:0 .08em .13em;margin:0 -.02em -.13em;border-radius:.06em .2em .08em .24em;color:var(--ink);text-shadow:none;background:linear-gradient(var(--yellow),var(--yellow)) no-repeat 0 100%/100% 84%}
+.cd{position:absolute;left:64px;right:64px;color:var(--ink);background:var(--card);border:1px solid var(--rule);border-radius:8px;padding:28px 30px;box-shadow:var(--shadow)}
+.sn{display:inline-flex;align-items:center;--r:-2deg;font:italic 600 16px/1 var(--sans);color:var(--ink);background:var(--card);border:1px solid var(--rule);padding:8px 11px;white-space:nowrap;box-shadow:0 8px 14px -10px rgba(8,18,12,.6)}
+.cd .sn{background:var(--paper-2);box-shadow:none}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}
+.hd b{font:600 27px/1.1 var(--serif);font-variation-settings:"SOFT" 100;color:var(--ink)}
+.hd small{font:italic 400 20px/1 var(--serif);font-variation-settings:"SOFT" 100;color:var(--muted)}
+
+/* 1. missed call */
+.s1c{top:736px;--r:-1deg;display:flex;align-items:center;gap:26px}
+.s1c.tape::before{left:30px;margin-left:0;width:110px;rotate:-5deg}
+.ring{position:relative;width:104px;height:104px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--green)}
+.ring svg{width:46px;height:46px;fill:none;stroke:var(--card);stroke-width:1.7;stroke-linejoin:round}
+.ring i{position:absolute;inset:0;border-radius:50%;border:2px solid var(--green);opacity:0}
+.s1t{position:relative;min-width:0}
+.st{position:relative;display:block;height:28px;font:italic 500 24px/28px var(--serif);font-variation-settings:"SOFT" 100}
+.st span{position:absolute;left:0;top:0;white-space:nowrap}
+.st .a{color:var(--muted)}
+.st .b{color:var(--green);font-weight:600;opacity:0}
+.s1t b{display:block;font:600 44px/1.1 var(--serif);font-variation-settings:"SOFT" 100;margin:6px 0 4px;color:var(--ink)}
+.s1t small{font-size:19px;color:var(--muted)}
+.stamp1{position:absolute;right:22px;top:-26px;--r:7deg;font:italic 600 28px/1 var(--serif);font-variation-settings:"SOFT" 100;color:var(--green);background:var(--card);border:4px double var(--green);padding:9px 16px 11px;border-radius:4px;box-shadow:0 10px 18px -12px rgba(8,18,12,.6);opacity:0}
+.chip1{position:absolute;left:64px;top:950px;--r:1.5deg;display:flex;align-items:center;gap:12px;padding:12px 18px 13px;border-radius:6px;background:var(--card);color:var(--ink);border:1px solid var(--rule);box-shadow:var(--shadow);font:italic 500 24px/1 var(--serif);font-variation-settings:"SOFT" 100;opacity:0}
+.chip1 svg{width:24px;height:24px;fill:none;stroke:var(--green);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* 2. text back */
+.dial{position:absolute;left:210px;top:404px;width:300px;height:300px}
+.dial svg{width:100%;height:100%;transform:rotate(-90deg);overflow:visible}
+.dial .trk{fill:none;stroke:rgba(245,238,223,.2);stroke-width:9}
+.dial .arc{fill:none;stroke:var(--yellow);stroke-width:9;stroke-linecap:round;stroke-dasharray:326.7;stroke-dashoffset:326.7}
+.dial .lim{stroke:var(--paper);stroke-width:3.5}
+.dnum{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.dnum b{font:600 112px/1 var(--serif);font-variation-settings:"SOFT" 100;font-variant-numeric:tabular-nums;letter-spacing:-.03em;color:var(--paper);text-shadow:var(--tsh)}
+.dnum span{font:italic 400 28px/1 var(--serif);font-variation-settings:"SOFT" 100;color:var(--pdim);margin-top:8px}
+.dlab{position:absolute;left:64px;right:64px;top:722px;display:flex;justify-content:center;align-items:center;gap:16px;font:600 22px/1 var(--sans);color:var(--pdim);text-shadow:var(--tsh)}
+.dlab .sn{text-shadow:none}
+.bub{position:absolute;left:64px;right:110px;top:792px;--r:-1deg;padding:26px 26px 22px;border-radius:10px 10px 10px 3px;background:var(--card);color:var(--ink);border:1px solid var(--rule);font:400 25px/1.36 var(--sans);box-shadow:var(--shadow)}
+.bub .fr{display:block;font:italic 500 20px/1 var(--serif);font-variation-settings:"SOFT" 100;color:var(--green);margin-bottom:12px}
+.bub small{display:block;margin-top:10px;font-size:18px;color:var(--muted)}
+
+/* 3. details and urgency */
+.s3a{top:404px;--r:.8deg;padding:24px 26px}
+.chk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.chk span{display:flex;align-items:center;justify-content:center;gap:9px;height:54px;font:600 19px/1 var(--sans);color:var(--ink);white-space:nowrap}
+.chk span+span{border-left:1px solid var(--rule)}
+.chk i{width:11px;height:11px;flex:none;border-radius:50%;background:var(--yellow);box-shadow:0 0 0 3px rgba(244,185,62,.28)}
+.s3b{top:574px;--r:-.6deg;padding:20px 26px 18px}
+.s3b .hd{margin-bottom:16px}
+.q{position:relative;display:grid;gap:14px}
+.row{position:relative;height:90px;padding:14px 18px;border-radius:6px;background:var(--paper-2);border:1px solid var(--rule)}
+.row.leak{background:var(--print);border:2px solid var(--green)}
+.rt{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.rt span{font:600 22px/1.2 var(--sans);color:var(--ink);white-space:nowrap}
+.rt small{font:italic 400 18px/1 var(--serif);font-variation-settings:"SOFT" 100;color:var(--muted);margin-left:10px}
+.rt b{font:600 36px/1 var(--serif);font-variation-settings:"SOFT" 100;font-variant-numeric:tabular-nums;color:var(--ink)}
+.leak .rt b{color:var(--green)}
+.mt{position:relative;display:block;height:10px;margin-top:12px;border-radius:5px;background:rgba(29,42,34,.1)}
+.mt i{display:block;height:100%;border-radius:5px;background:var(--leader);transform-origin:left;transform:scaleX(var(--v))}
+.leak .mt i{background:var(--green)}
+.mt em{position:absolute;left:80%;top:-6px;bottom:-6px;width:2px;background:var(--ink);opacity:.7}
+.tag{position:absolute;left:16px;top:-16px;--r:-2deg;font:italic 600 18px/1 var(--serif);font-variation-settings:"SOFT" 100;color:var(--ink);background:var(--yellow);padding:6px 10px 7px;border-radius:2px;opacity:0}
+.ft{margin-top:12px;font:italic 400 19px/1.3 var(--serif);font-variation-settings:"SOFT" 100;color:var(--muted)}
+.ping{position:absolute;left:64px;right:64px;top:900px;--r:.8deg;display:flex;align-items:center;gap:18px;padding:20px 24px;border-radius:8px;background:var(--green);color:var(--card);font:400 20px/1.3 var(--sans);box-shadow:0 24px 34px -20px rgba(8,18,12,.85);opacity:0}
+.ping::after{content:"";position:absolute;left:52px;top:24px;width:12px;height:12px;border-radius:50%;background:var(--yellow);box-shadow:0 0 0 3px var(--green)}
+.ping b{display:block;font:600 25px/1.15 var(--serif);font-variation-settings:"SOFT" 100;color:var(--card);margin-bottom:2px}
+.ping svg{width:40px;height:40px;flex:none;fill:none;stroke:var(--card);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* 4. open times */
+.s4a{top:404px;--r:-.8deg}
+.cg{position:relative;display:grid;grid-template-columns:74px repeat(3,minmax(0,1fr));gap:12px;align-items:center;overflow:hidden}
+.cg .h{font:italic 400 19px/1 var(--serif);font-variation-settings:"SOFT" 100;color:var(--muted);text-align:center}
+.cg .d{font:600 20px/1 var(--sans);color:var(--ink)}
+.c{height:62px;border-radius:6px;display:grid;place-items:center;font:600 19px/1 var(--sans)}
+.c.busy{background:var(--paper-2);color:var(--muted)}
+.c.open{border:2px dashed var(--green);color:var(--green);background:rgba(36,73,58,.08)}
+.scan{position:absolute;top:0;bottom:0;left:0;width:30%;opacity:0;background:linear-gradient(90deg,transparent,rgba(244,185,62,.26),transparent)}
+.s4b{position:absolute;left:64px;right:64px;top:790px;--r:1deg;padding:24px 24px 26px;border-radius:10px 10px 10px 3px;background:var(--card);color:var(--ink);border:1px solid var(--rule);font:400 25px/1.3 var(--sans);box-shadow:var(--shadow)}
+.sl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
+.sl span{display:grid;place-items:center;text-align:center;height:76px;padding:0 8px;border-radius:6px;border:1px solid var(--rule);background:var(--paper-2);font:600 20px/1.15 var(--sans);color:var(--ink)}
+
+/* 5. booked */
+.s5{position:absolute;inset:0}
+.ch5{position:absolute;left:64px;right:64px;top:404px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.ch5 span{display:grid;place-items:center;text-align:center;height:76px;border-radius:6px;border:1px solid var(--rule);background:var(--card);font:600 20px/1.15 var(--sans);color:var(--ink);box-shadow:0 16px 24px -18px rgba(8,18,12,.8)}
+.ch5 .pick{background:var(--green);border-color:var(--green);color:var(--card)}
+.req{top:508px;--r:-.8deg;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:24px 26px}
+.req small{display:block;font:italic 500 20px/1 var(--serif);font-variation-settings:"SOFT" 100;color:var(--green);margin-bottom:8px}
+.req b{display:block;font:600 36px/1.05 var(--serif);font-variation-settings:"SOFT" 100;color:var(--ink)}
+.req .who{position:relative;display:block;height:24px;font-size:18px;line-height:24px;color:var(--muted);margin-top:6px}
+.who span{position:absolute;left:0;top:0;white-space:nowrap}
+.who .wb{color:var(--green);font-weight:600;opacity:0}
+.cb{position:relative;flex:none;width:190px;height:66px}
+.cb span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:10px;border-radius:4px;font:600 22px/1 var(--sans)}
+.cb .b1{background:var(--green);color:var(--card);box-shadow:0 12px 20px -14px rgba(26,55,43,.9)}
+.cb .b1::before{content:"";flex:none;width:11px;height:11px;border-radius:50%;background:var(--yellow);box-shadow:0 0 0 3px rgba(244,185,62,.22)}
+.cb .b2{color:var(--green);background:var(--paper-2);box-shadow:inset 0 0 0 1px var(--rule);opacity:0}
+.cb svg{width:22px;height:22px}
+.stamp5{position:absolute;left:360px;top:440px;translate:-50% -50%;--r:-7deg;font:italic 600 62px/1 var(--serif);font-variation-settings:"SOFT" 100;color:var(--green);padding:8px 30px 16px;border:6px double var(--green);border-radius:6px;background:var(--card);box-shadow:var(--shadow);opacity:0}
+.s5c{top:700px;--r:.6deg;padding:26px 28px}
+.tl{position:relative;list-style:none;padding:0 0 0 46px;display:grid;gap:22px}
+.tl::before,.tl::after{content:"";position:absolute;left:12px;top:12px;bottom:12px;width:3px;border-radius:2px;background:rgba(29,42,34,.12)}
+.tl::after{background:var(--green);transform-origin:top;transform:scaleY(0)}
+.tl li{position:relative;z-index:1;font:400 20px/1.3 var(--sans);color:var(--muted);opacity:0}
+.tl li::before{content:"";position:absolute;z-index:1;left:-44px;top:4px;width:22px;height:22px;border-radius:50%;background:var(--yellow);border:5px solid var(--card);box-shadow:0 0 0 2px var(--green)}
+.tl b{display:block;font:600 24px/1.2 var(--serif);font-variation-settings:"SOFT" 100;color:var(--ink)}
+
+/* 6. job card */
+.jc{top:396px;--r:-.6deg;padding:28px 30px;display:grid;gap:18px}
+.jh{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;padding-bottom:18px;border-bottom:1px solid var(--rule)}
+.jh small{display:block;font:italic 500 20px/1 var(--serif);font-variation-settings:"SOFT" 100;color:var(--green);margin-bottom:9px}
+.jh b{font:600 34px/1.08 var(--serif);font-variation-settings:"SOFT" 100;color:var(--ink)}
+.jh .u{flex:none;--r:2deg;font:italic 600 17px/1 var(--sans);color:var(--ink);background:var(--paper-2);border:1px solid var(--rule);padding:9px 11px}
+.jr{display:flex;align-items:center;gap:16px;font-size:18px;line-height:1.3;color:var(--muted)}
+.jr b{display:block;font:600 22px/1.25 var(--sans);color:var(--ink)}
+.ico{width:50px;height:50px;flex:none;border-radius:8px;display:grid;place-items:center;background:rgba(36,73,58,.1);border:1px solid rgba(36,73,58,.28)}
+.ico svg{width:26px;height:26px;fill:none;stroke:var(--green);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.phs{display:flex;align-items:center;gap:16px}
+.phs .ph{width:104px;height:104px;border-radius:2px;overflow:hidden;border:4px solid var(--print);box-shadow:0 1px 1px rgba(60,45,20,.15),0 12px 16px -10px rgba(60,45,20,.6);rotate:-2deg}
+.phs .ph+.ph{rotate:2deg}
+.phs .ph svg{display:block;width:100%;height:100%}
+.phs p{font:italic 400 19px/1.3 var(--serif);font-variation-settings:"SOFT" 100;color:var(--muted)}
+.nt{list-style:none;display:grid;gap:8px}
+.nt li{position:relative;padding-left:24px;font-size:21px;line-height:1.3;color:var(--body)}
+.nt li::before{content:"";position:absolute;left:4px;top:10px;width:9px;height:9px;border-radius:50%;background:var(--yellow)}
+.ac{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--rule)}
+.ac span{display:flex;align-items:center;justify-content:center;gap:10px;height:56px;font:600 20px/1 var(--sans);color:var(--green)}
+.ac span+span{border-left:1px solid var(--rule)}
+.ac span:first-child::before{content:"";flex:none;width:10px;height:10px;border-radius:50%;background:var(--yellow);box-shadow:0 0 0 3px rgba(244,185,62,.26)}
+
+/* 7. the month */
+.s7a{top:396px;--r:.6deg;padding:26px 28px}
+.bars{list-style:none;display:grid;gap:16px}
+.bars li{display:grid;grid-template-columns:minmax(0,1fr) 64px;gap:6px 16px;align-items:center}
+.bars .l{grid-column:1 / -1;font-size:20px;color:var(--muted);line-height:1.2}
+.bars .t{display:block;height:16px;border-radius:3px;background:rgba(29,42,34,.08);overflow:hidden}
+.bars .t i{display:block;height:100%;border-radius:3px;background:var(--leader);transform-origin:left;transform:scaleX(var(--v))}
+.bars b{font:600 34px/1 var(--serif);font-variation-settings:"SOFT" 100;text-align:right;font-variant-numeric:tabular-nums;color:var(--ink)}
+.bars .hi .l{color:var(--green);font-weight:600}
+.bars .hi b{color:var(--green)}
+.bars .hi .t i{background:var(--green)}
+.res{position:absolute;left:64px;right:64px;top:812px;--r:-1deg;display:flex;align-items:center;gap:24px;padding:22px 28px;border-radius:8px;background:var(--green);color:var(--card);box-shadow:0 26px 36px -22px rgba(8,18,12,.85)}
+.res .big{font:600 104px/1 var(--serif);font-variation-settings:"SOFT" 100;color:var(--card);letter-spacing:-.03em;font-variant-numeric:tabular-nums;min-width:120px}
+.res p{font:600 27px/1.2 var(--serif);font-variation-settings:"SOFT" 100;color:var(--card)}
+.res small{display:block;margin-top:8px;font:italic 400 18px/1.3 var(--serif);font-variation-settings:"SOFT" 100;color:rgba(251,247,238,.84)}
+
+/* end card: paper, like the bottom of a printed menu */
+.end{position:absolute;inset:0;z-index:20;text-align:center;color:var(--ink);opacity:0}
+.cord{position:absolute;left:359px;top:144px;width:2px;height:94px;background:var(--ink)}
+.lamp{position:absolute;left:285px;top:236px;width:150px;height:150px;color:var(--ink)}
+.ename{position:absolute;left:64px;right:64px;top:412px;font:600 112px/.95 var(--serif);font-variation-settings:"SOFT" 100;letter-spacing:-.025em;color:var(--ink);white-space:nowrap}
+.ename span{display:block;margin-top:4px;font:italic 400 58px/1 var(--serif);font-variation-settings:"SOFT" 100;letter-spacing:0;color:var(--green)}
+.eline{position:absolute;left:64px;right:64px;top:614px;padding-top:26px;border-top:4px double var(--ink);font:400 30px/1.32 var(--sans);color:var(--body)}
+.epill{position:absolute;left:0;right:0;width:max-content;margin:0 auto;top:776px;display:flex;align-items:center;gap:16px;white-space:nowrap;font:600 36px/1 var(--sans);color:var(--card);background:var(--green);padding:28px 34px;border-radius:4px;box-shadow:0 18px 26px -20px rgba(26,55,43,.75)}
+.epill::before{content:"";flex:none;width:14px;height:14px;border-radius:50%;background:var(--yellow)}
+.esmall{position:absolute;left:80px;right:80px;top:912px;padding-top:20px;border-top:1px solid var(--rule);font:italic 400 24px/1.3 var(--serif);font-variation-settings:"SOFT" 100;color:var(--muted)}
+
+/* ---------- keyframes: calm fade-ups, prints settle into their tilt, the highlighter swipe ---------- */
+@keyframes scIn{from{opacity:0}to{opacity:1}}
+@keyframes scOut{from{opacity:1}to{opacity:0}}
+@keyframes on{from{opacity:0}to{opacity:1}}
+@keyframes off{from{opacity:1}to{opacity:0}}
+@keyframes up{from{opacity:0;transform:translateY(26px);rotate:0deg}to{opacity:1;transform:none;rotate:var(--r)}}
+@keyframes wUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes hlit{from{background-size:0% 84%;color:var(--paper);text-shadow:var(--tsh)}40%{color:var(--paper);text-shadow:var(--tsh)}to{background-size:100% 84%;color:var(--ink);text-shadow:none}}
+@keyframes pop{from{opacity:0;transform:translateY(12px);rotate:0deg}to{opacity:1;transform:none;rotate:var(--r)}}
+@keyframes fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes fillv{from{transform:scaleX(0)}to{transform:scaleX(var(--v))}}
+@keyframes growy{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes ripple{0%{opacity:.7;transform:scale(1)}100%{opacity:0;transform:scale(1.7)}}
+@keyframes dimIn{from{opacity:0}to{opacity:.92}}
+@keyframes stamp1{from{opacity:0;transform:translateY(-12px);rotate:1deg}to{opacity:1;transform:none;rotate:7deg}}
+@keyframes stamp5{from{opacity:0;transform:translateY(-14px);rotate:-1deg}to{opacity:1;transform:none;rotate:-7deg}}
+@keyframes dial{from{stroke-dashoffset:326.7}to{stroke-dashoffset:65.3}}
+@keyframes swapUp{from{transform:translateY(104px)}to{transform:none}}
+@keyframes swapDn{from{transform:translateY(-104px)}to{transform:none}}
+@keyframes scan{0%{opacity:1;transform:translateX(-100%)}90%{opacity:1}100%{opacity:0;transform:translateX(340%)}}
+@keyframes cell{from{border-color:transparent;color:transparent;background:rgba(36,73,58,0)}}
+@keyframes pick{from{background:var(--card);border-color:var(--rule);color:var(--ink)}}
+@keyframes tap{0%{transform:scale(1)}40%{transform:scale(.96)}100%{transform:scale(1)}}
+@keyframes flick{0%{opacity:.25}40%{opacity:.85}60%{opacity:.6}100%{opacity:1}}
+@keyframes lower{from{opacity:0;transform:translateY(-24px)}to{opacity:1;transform:none}}
+@keyframes toInk{to{color:var(--ink);text-shadow:none}}
+@keyframes trackInk{to{background:rgba(29,42,34,.14)}}
+
+/* ---------- timeline ---------- */
+.go .bug .flame{animation:flick .5s linear .1s both}
+.go .sc{animation:scIn .4s var(--e) var(--a) both,scOut .35s ease-in calc(var(--b) - .35s) forwards}
+.go .sc.s0{animation:scIn .3s var(--e) 0s both,scOut .35s ease-in calc(var(--b) - .35s) forwards}
+.go .sc .stp{animation:up .45s var(--e) calc(var(--a) + .05s) both}
+.go .cap .w{animation:wUp .55s var(--e) calc(var(--a) + .1s + var(--i) * .07s) both}
+.go .cap em.w{animation:wUp .55s var(--e) calc(var(--a) + .1s + var(--i) * .07s) both,hlit .6s var(--e) calc(var(--a) + .4s + var(--i) * .07s) both}
+.go .up{animation:up .55s var(--e) var(--d) both}
+.go .pop{animation:pop .5s var(--e) var(--d) both}
+.go .samp{animation:off .4s ease 18.7s forwards}
+.go .dim{animation:dimIn .6s var(--e) 2.85s both}
+/* 1 */
+.go .ring i{animation:ripple 1s ease-out .2s 2 both}
+.go .ring i+i{animation-delay:.7s}
+.go .st .a{animation:off .2s linear 1.9s both}
+.go .st .b{animation:on .2s linear 1.9s both}
+.go .stamp1{animation:stamp1 .45s var(--e) 1.95s both}
+.go .s1c{animation:up .55s var(--e) .45s both}
+.go .chip1{animation:up .5s var(--e) 2.2s both}
+/* 2 */
+.go .dial .arc{animation:dial 1.1s cubic-bezier(.4,0,.6,1) 3.3s both}
+/* 3 */
+.go .chk span{animation:pop .4s var(--e) var(--d) both}
+.go .mt i{animation:fillv .8s var(--e) var(--d) both}
+.go .row.leak{animation:swapUp .55s var(--e) 7.45s both}
+.go .row.furn{animation:swapDn .55s var(--e) 7.45s both}
+.go .tag{animation:pop .4s var(--e) 7.75s both}
+.go .ping{animation:up .5s var(--e) 7.95s both}
+/* 4 */
+.go .scan{animation:scan 1s ease-in-out 8.9s both}
+.go .c.open{animation:cell .35s var(--e) var(--d) both}
+/* 5 */
+.go .ch5 .pick{animation:pick .3s var(--e) 11.5s both,tap .35s ease-out 11.4s}
+.go .cb{animation:tap .35s ease-out 11.9s}
+.go .cb .b1{animation:off .2s linear 12s both}
+.go .cb .b2,.go .who .wb{animation:on .2s linear 12s both}
+.go .who .wa{animation:off .2s linear 12s both}
+.go .stamp5{animation:stamp5 .45s var(--e) 12.2s both}
+.go .tl::after{animation:growy 1s var(--e) 12.5s both}
+.go .tl li{animation:up .45s var(--e) var(--d) both}
+/* 7 */
+.go .bars .t i{animation:fillv 1s var(--e) var(--d) both}
+/* end */
+.go .endbg{animation:on .5s var(--e) 18.65s both}
+.go .bug{animation:toInk .5s var(--e) 18.65s both}
+.go #prog{animation:trackInk .5s var(--e) 18.65s both}
+.go .end{animation:on .3s linear 18.8s both}
+.go .lamp .flame{animation:flick .5s linear 19s both}
+.go .lamp{animation:lower .6s var(--e) 18.85s both}
+.go .ename{animation:up .55s var(--e) 19.05s both}
+.go .eline{animation:up .5s var(--e) 19.15s both}
+.go .epill{animation:pop .45s var(--e) 19.25s both}
+.go .esmall{animation:up .45s var(--e) 19.4s both}
+</style>
+</head>
+<body>
+<video id="bg" muted autoplay loop playsinline preload="auto" poster="../img/proto-call.webp" src="../img/v-call.mp4"></video>
+<div class="shade"></div>
+<div class="dim"></div>
+<div class="endbg"></div>
+
+<div class="bug"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="14.5" y="1" width="3" height="5" fill="currentColor"/><rect x="9" y="6" width="14" height="3" rx="1.5" fill="currentColor"/><rect x="8" y="9.5" width="16" height="17" rx="4" fill="none" stroke="currentColor" stroke-width="2.2"/><ellipse class="flame" cx="16" cy="18" rx="4" ry="4.8" fill="#F4B93E"/><rect x="9" y="27" width="14" height="3" rx="1.5" fill="currentColor"/></svg><span>Porchlight <em>NWA</em></span></div>
+<div class="samp">Sample</div>
+<div id="prog"><i></i></div>
+
+<!-- 1. missed on the job -->
+<section class="sc s0" style="--a:0s;--b:3s">
+  <p class="stp"><span>01</span>Missed on the job</p>
+  <h1 class="cap">Phone rings. You're on a <em>roof.</em></h1>
+  <div class="cd s1c tape">
+    <span class="ring"><svg viewBox="0 0 24 24"><path d="M5.5 3.5h3.2l1.6 4.3-2.1 1.3a10 10 0 0 0 5.7 5.7l1.3-2.1 4.3 1.6v3.2a1.7 1.7 0 0 1-1.8 1.7C10.4 18.6 5.4 13.6 3.8 5.3a1.7 1.7 0 0 1 1.7-1.8z"/></svg><i></i><i></i></span>
+    <div class="s1t"><span class="st"><span class="a">Incoming call</span><span class="b">Missed call</span></span><b>(479) 555-0142</b><small>Cold Creek business line &middot; 6:52 PM</small></div>
+    <span class="stamp1">Missed</span>
+  </div>
+  <div class="chip1"><svg viewBox="0 0 24 24"><path d="M15 3.6a4.6 4.6 0 0 0-5.6 5.9l-6 6a1.9 1.9 0 0 0 2.7 2.7l6-6A4.6 4.6 0 0 0 18 6.6l-2.6 2.6-2.4-.5-.5-2.4z"/></svg>No voicemail. Hands full.</div>
+</section>
+
+<!-- 2. texted back -->
+<section class="sc" style="--a:3s;--b:5.6s">
+  <p class="stp"><span>02</span>Texted back</p>
+  <h2 class="cap">Texted back in <em>seconds.</em></h2>
+  <div class="dial up" style="--d:3.15s">
+    <svg viewBox="0 0 120 120"><circle class="trk" cx="60" cy="60" r="52"/><circle class="arc" cx="60" cy="60" r="52"/><path class="lim" d="M113 60h-12"/></svg>
+    <span class="dnum"><b data-to="4" data-dec="1" data-t0="3.3" data-t1="4.4">0.0</b><span>seconds</span></span>
+  </div>
+  <div class="dlab up" style="--d:3.5s">Limit: 5 seconds <span class="sn">Sample numbers</span></div>
+  <div class="bub pop tape" style="--d:4.45s"><span class="fr">From your business number</span>Sorry I missed your call! This is Cold Creek Heating and Air. What's going on?<small>Reply STOP to opt out.</small></div>
+</section>
+
+<!-- 3. details and urgency -->
+<section class="sc" style="--a:5.6s;--b:8.6s">
+  <p class="stp"><span>03</span>Details and urgency</p>
+  <h2 class="cap">Emergencies <em>jump</em> the line.</h2>
+  <div class="cd s3a up tape" style="--d:5.75s">
+    <div class="hd"><b>Details collected</b><small>Photo included</small></div>
+    <div class="chk">
+      <span style="--d:5.95s"><i></i>Problem</span>
+      <span style="--d:6.1s"><i></i>Address</span>
+      <span style="--d:6.25s"><i></i>Photo</span>
+      <span style="--d:6.4s"><i></i>Best time</span>
+    </div>
+  </div>
+  <div class="cd s3b up" style="--d:6.4s">
+    <div class="hd"><b>Urgency score</b><span class="sn">Sample numbers</span></div>
+    <div class="q">
+      <div class="row leak"><div class="rt"><span>Water heater leaking<small>New caller</small></span><b data-to="94" data-t0="6.6" data-t1="7.4">0</b></div><span class="mt"><i style="--v:.94;--d:6.6s"></i><em></em></span><span class="tag">Jumped the line</span></div>
+      <div class="row furn"><div class="rt"><span>Furnace blowing cold<small>Earlier caller</small></span><b data-to="61" data-t0="6.7" data-t1="7.4">0</b></div><span class="mt"><i style="--v:.61;--d:6.7s"></i><em></em></span></div>
+    </div>
+    <p class="ft">Above the line at 80, you get pinged right away.</p>
+  </div>
+  <div class="ping"><svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg><span><b>Pinged you right away</b>Leak at 418 Sample Ct. Tap to call back.</span></div>
+</section>
+
+<!-- 4. open times -->
+<section class="sc" style="--a:8.6s;--b:11s">
+  <p class="stp"><span>04</span>Open times offered</p>
+  <h2 class="cap">Only <em>open</em> times offered.</h2>
+  <div class="cd s4a up tape" style="--d:8.7s">
+    <div class="hd"><b>Your calendar</b><small>This week</small></div>
+    <div class="cg">
+      <span></span><span class="h">8 to 10</span><span class="h">10 to 12</span><span class="h">1 to 3</span>
+      <span class="d">Mon</span><span class="c busy">Job</span><span class="c busy">Job</span><span class="c busy">Job</span>
+      <span class="d">Tue</span><span class="c open" style="--d:9.1s">Open</span><span class="c busy">Job</span><span class="c open" style="--d:9.35s">Open</span>
+      <span class="d">Wed</span><span class="c busy">Job</span><span class="c open" style="--d:9.6s">Open</span><span class="c busy">Job</span>
+      <i class="scan"></i>
+    </div>
+  </div>
+  <div class="s4b pop" style="--d:9.85s">Here are open times. Tap one that works:
+    <span class="sl"><span class="up" style="--d:10.05s">Tue<br>8 to 10 AM</span><span class="up" style="--d:10.2s">Tue<br>1 to 3 PM</span><span class="up" style="--d:10.35s">Wed<br>10 to 12</span></span>
+  </div>
+</section>
+
+<!-- 5. booked and reminded -->
+<section class="sc" style="--a:11s;--b:13.8s">
+  <p class="stp"><span>05</span>Booked and reminded</p>
+  <h2 class="cap">Tap a time. <em>Booked.</em></h2>
+  <div class="s5">
+    <div class="ch5"><span>Tue<br>8 to 10 AM</span><span class="pick">Tue<br>1 to 3 PM</span><span>Wed<br>10 to 12</span></div>
+    <div class="cd req up" style="--d:11.6s"><span><small>Visit request</small><b>Tue 1 to 3 PM</b><span class="who"><span class="wa">Held until you confirm</span><span class="wb">Confirmed by you, 6:58 PM</span></span></span><span class="cb"><span class="b1">Confirm</span><span class="b2"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Confirmed</span></span></div>
+    <span class="stamp5">Booked</span>
+  </div>
+  <div class="cd s5c up tape" style="--d:12.4s">
+    <ol class="tl">
+      <li style="--d:12.55s"><b>Now</b>Confirmation text goes out</li>
+      <li style="--d:12.9s"><b>Mon 6 PM</b>Reminder text, the day before</li>
+      <li style="--d:13.25s"><b>Tue 1 PM</b>You pull up, ready</li>
+    </ol>
+  </div>
+</section>
+
+<!-- 6. job card -->
+<section class="sc" style="--a:13.8s;--b:16.2s">
+  <p class="stp"><span>06</span>Your job card</p>
+  <h2 class="cap">Every detail on one <em>card.</em></h2>
+  <div class="cd jc up tape" style="--d:13.95s">
+    <div class="jh"><span><small>Job card</small><b>Tue 1 to 3 PM<br>Furnace</b></span><span class="u">Urgency 61</span></div>
+    <div class="jr up" style="--d:14.3s"><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg></span><span><b>1832 Sample Ln, Fayetteville</b>(479) 555-0142 &middot; prefers texts</span></div>
+    <div class="phs up" style="--d:14.6s">
+      <span class="ph"><svg viewBox="0 0 80 80"><rect width="80" height="80" fill="#2F3A33"/><rect x="0" y="58" width="80" height="22" fill="#24493A"/><circle cx="40" cy="38" r="24" fill="#EDE3CF"/><circle cx="40" cy="38" r="18" fill="#1D2A22"/><text x="40" y="44" text-anchor="middle" font-family="Libre Franklin,sans-serif" font-weight="700" font-size="15" fill="#F5EEDF">58&#176;</text></svg></span>
+      <span class="ph"><svg viewBox="0 0 80 80"><rect width="80" height="80" fill="#3C4A41"/><rect x="13" y="14" width="54" height="52" rx="3" fill="#C9BB9E"/><path d="M17 22h46M17 30h46M17 38h46M17 46h46M17 54h46M17 62h46" stroke="#8C7F66" stroke-width="2"/></svg></span>
+      <p>2 photos<br>from the customer</p>
+    </div>
+    <ul class="nt">
+      <li class="up" style="--d:14.9s">Blowing cold air since about 3 PM</li>
+      <li class="up" style="--d:15.1s">Filter changed last month</li>
+      <li class="up" style="--d:15.3s">Dog in the yard, use the front door</li>
+    </ul>
+    <div class="ac up" style="--d:15.55s"><span>Call</span><span>Directions</span><span>Notes</span></div>
+  </div>
+</section>
+
+<!-- 7. the month -->
+<section class="sc" style="--a:16.2s;--b:18.8s">
+  <p class="stp"><span>07</span>The month adds up</p>
+  <h2 class="cap">Missed calls, <em>booked.</em></h2>
+  <div class="cd s7a up tape" style="--d:16.35s">
+    <div class="hd"><b>One sample month</b><span class="sn">Sample numbers</span></div>
+    <ul class="bars">
+      <li><span class="l">Missed calls</span><span class="t"><i style="--v:1;--d:16.6s"></i></span><b data-to="38" data-t0="16.6" data-t1="17.6">0</b></li>
+      <li><span class="l">Texted back within 5 seconds</span><span class="t"><i style="--v:1;--d:16.75s"></i></span><b data-to="38" data-t0="16.75" data-t1="17.75">0</b></li>
+      <li><span class="l">Replied with details</span><span class="t"><i style="--v:.71;--d:16.9s"></i></span><b data-to="27" data-t0="16.9" data-t1="17.9">0</b></li>
+      <li class="hi"><span class="l">Booked visits</span><span class="t"><i style="--v:.45;--d:17.05s"></i></span><b data-to="17" data-t0="17.05" data-t1="18">0</b></li>
+    </ul>
+  </div>
+  <div class="res up" style="--d:17.35s"><span class="big" data-to="17" data-t0="17.4" data-t1="18.1">0</span><p>booked visits<br>from 38 missed calls<small>Sample numbers. An illustration, not a promise.</small></p></div>
+</section>
+
+<!-- end card -->
+<section class="end">
+  <i class="cord" aria-hidden="true"></i>
+  <svg class="lamp" viewBox="0 0 32 32" aria-hidden="true"><rect x="14.5" y="1" width="3" height="5" fill="currentColor"/><rect x="9" y="6" width="14" height="3" rx="1.5" fill="currentColor"/><rect x="8" y="9.5" width="16" height="17" rx="4" fill="#FBF7EE" stroke="currentColor" stroke-width="2.2"/><ellipse class="flame" cx="16" cy="18" rx="4" ry="4.8" fill="#F4B93E"/><rect x="9" y="27" width="14" height="3" rx="1.5" fill="currentColor"/></svg>
+  <p class="ename">Porchlight <span>NWA</span></p>
+  <p class="eline">Missed calls texted back, booked and handed to you.</p>
+  <p class="epill">Text me at 501-817-6397</p>
+  <p class="esmall">AI drafts. I check. You approve.</p>
+</section>
+
+<script>
+(function () {
+  "use strict";
+  var root = document.documentElement, v = document.getElementById("bg");
+  window.__reelDone = false;
+
+  /* split captions into words so they rise one by one; the em word gets the yellow highlighter */
+  [].forEach.call(document.querySelectorAll(".cap"), function (cap) {
+    var i = 0, out = [];
+    [].slice.call(cap.childNodes).forEach(function (n) {
+      if (n.nodeType === 3) {
+        n.textContent.split(/(\s+)/).forEach(function (part) {
+          if (!part) return;
+          if (/^\s+$/.test(part)) { out.push(document.createTextNode(" ")); return; }
+          var s = document.createElement("span"); s.className = "w"; s.style.setProperty("--i", i++); s.textContent = part; out.push(s);
+        });
+      } else if (n.nodeType === 1) {
+        n.classList.add("w"); n.style.setProperty("--i", i++); out.push(n);
+      }
+    });
+    cap.textContent = "";
+    out.forEach(function (n) { cap.appendChild(n); });
+  });
+
+  var nums = [].slice.call(document.querySelectorAll("[data-to]"));
+  function setNums(t) {
+    nums.forEach(function (el) {
+      var to = +el.getAttribute("data-to"), dec = +(el.getAttribute("data-dec") || 0);
+      var t0 = +el.getAttribute("data-t0"), t1 = +el.getAttribute("data-t1");
+      var k = Math.max(0, Math.min(1, (t - t0) / (t1 - t0)));
+      k = 1 - Math.pow(1 - k, 3);
+      var s = (to * k).toFixed(dec);
+      if (el.textContent !== s) el.textContent = s;
+    });
+  }
+  setNums(0);
+
+  var started = false;
+  function start() {
+    if (started) return;
+    started = true;
+    try { v.currentTime = 0; var p = v.play(); if (p && p.catch) p.catch(function () {}); } catch (e) {}
+    root.classList.add("go");
+    var t0 = performance.now();
+    window.__reelStart = t0;
+    (function tick(now) {
+      var t = (now - t0) / 1000;
+      setNums(t);
+      if (t >= 20) { setNums(20); window.__reelDone = true; return; }
+      requestAnimationFrame(tick);
+    })(t0);
+  }
+  var fontsOk = false, vidOk = false;
+  function check() { if (fontsOk && vidOk) start(); }
+  (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(function () { fontsOk = true; check(); });
+  if (v.readyState >= 3) vidOk = true;
+  else {
+    v.addEventListener("canplay", function () { vidOk = true; check(); }, { once: true });
+    v.addEventListener("error", function () { vidOk = true; check(); }, { once: true });
+  }
+  check();
+  setTimeout(start, 2500);
+})();
+</script>
+</body>
+</html>
