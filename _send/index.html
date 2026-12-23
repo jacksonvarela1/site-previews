@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Save or send | Porchlight NWA</title>
+<style>
+@font-face{font-family:Fraunces;font-weight:500 600;font-display:swap;src:url(/site-previews/_fonts/fraunces-roman-latin.woff2) format("woff2")}
+@font-face{font-family:"Libre Franklin";font-weight:400 700;font-display:swap;src:url(/site-previews/_fonts/librefranklin-latin.woff2) format("woff2")}
+*{box-sizing:border-box}html{background:#F5EEDF}body{margin:0;color:#1D2A22;font:17px/1.5 "Libre Franklin",system-ui,Arial,sans-serif}
+main{max-width:460px;margin:0 auto;padding:18px 16px calc(24px + env(safe-area-inset-bottom));display:grid;gap:14px}
+h1{font:600 28px/1.1 Fraunces,Georgia,serif;margin:0}p{margin:0}#say{color:#55604F;font-size:16px}
+#box{display:flex;justify-content:center}#box video,#box img{display:block;width:auto;max-width:100%;max-height:62vh;border-radius:12px;background:#C9BB9E}
+button,a.b{appearance:none;display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;padding:12px 18px;border-radius:12px;border:1.5px solid #24493A;background:none;color:#24493A;font:600 18px/1.2 "Libre Franklin",system-ui,Arial,sans-serif;text-decoration:none;cursor:pointer}
+#go{background:#F4B93E;border-color:#F4B93E;color:#1D2A22}#go[disabled]{opacity:.6}
+:focus-visible{outline:3px solid #24493A;outline-offset:3px}[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<h1 id="t">One moment</h1>
+<div id="box"></div>
+<button id="go" type="button" disabled>Loading</button>
+<a class="b" id="get" hidden>Download it</a>
+<p id="say" aria-live="polite"></p>
+</main>
+<script>
+(function(){var $=function(i){return document.getElementById(i)},f=new URLSearchParams(location.search).get('f')||'',m=/^([a-z0-9-]+)\/(kit|month)\/([a-z0-9-]+)\.(mp4|jpg)$/.exec(f);
+if(!m){$('t').textContent='Nothing here';$('go').hidden=true;$('say').textContent='Open this page from a button on the Porchlight page.';return}
+var v=m[4]==='mp4',u='/site-previews/'+f,name=m[1]+'-'+m[3]+'.'+m[4],what=v?'video':'picture',file=null,e=document.createElement(v?'video':'img');
+if(v){e.controls=true;e.playsInline=true;e.preload='metadata';e.src=u+'#t=0.1'}else{e.alt='The picture to send';e.src=u}$('box').append(e);$('t').textContent=v?'Your video':'Your picture';
+var get=function(){$('get').href=u;$('get').download=name;$('get').hidden=false;$('get').textContent='Download the '+what};
+fetch(u).then(function(r){if(!r.ok)throw 0;return r.blob()}).then(function(b){file=new File([b],name,{type:v?'video/mp4':'image/jpeg'});
+if(navigator.canShare&&navigator.canShare({files:[file]})){$('go').textContent='Save or send the '+what;$('go').disabled=false;$('say').textContent=v?'Then tap Save Video, or pick Messenger.':'Then tap Save Image, or pick Messenger.'}
+else{$('go').hidden=true;get();$('say').textContent='This browser cannot hand the file on. Download it, or hold the '+what+' and save it.'}}).catch(function(){$('go').hidden=true;get();$('say').textContent='The file did not load. Try the button, or open this page again.'});
+$('go').onclick=function(){navigator.share({files:[file]}).then(function(){$('say').textContent='Done. Back to the page for the words.'},function(x){if(x&&x.name==='AbortError')return;get();$('say').textContent='That did not work here. Use the button below.'})}})()
+</script>
+</body>
+</html>
