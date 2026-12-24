@@ -30,8 +30,10 @@ button,a.b{appearance:none;display:flex;align-items:center;justify-content:cente
 if(!m){$('t').textContent='Nothing here';$('go').hidden=true;$('say').textContent='Open this page from a button on the Porchlight page.';return}
 var v=m[4]==='mp4',u='/site-previews/'+f,name=m[1]+'-'+m[3]+'.'+m[4],what=v?'video':'picture',file=null,e=document.createElement(v?'video':'img');
 if(v){e.controls=true;e.playsInline=true;e.preload='metadata';e.src=u+'#t=0.1'}else{e.alt='The picture to send';e.src=u}$('box').append(e);$('t').textContent=v?'Your video':'Your picture';
-var get=function(){$('get').href=u;$('get').download=name;$('get').hidden=false;$('get').textContent='Download the '+what};
-fetch(u).then(function(r){if(!r.ok)throw 0;return r.blob()}).then(function(b){file=new File([b],name,{type:v?'video/mp4':'image/jpeg'});
+var full=v?'/site-previews/_send/hd/'+m[1]+'-'+m[3]+'.mp4':u,best=u;
+var take=function(r){if(!r.body||!r.body.getReader)return r.blob();var n=+r.headers.get('Content-Length')||0,got=0,P=[],k=r.body.getReader();return(function next(){return k.read().then(function(x){if(x.done)return new Blob(P);P.push(x.value);got+=x.value.length;if(n)$('go').textContent='Loading '+Math.min(99,Math.round(got/n*100))+'%';return next()})})()};
+var get=function(){$('get').href=best;$('get').download=name;$('get').hidden=false;$('get').textContent='Download the '+what};
+fetch(full).then(function(r){if(r.ok){best=full;return take(r)}if(full===u)throw 0;return fetch(u).then(function(q){if(!q.ok)throw 0;return take(q)})}).then(function(b){file=new File([b],name,{type:v?'video/mp4':'image/jpeg'});
 if(navigator.canShare&&navigator.canShare({files:[file]})){$('go').textContent='Save or send the '+what;$('go').disabled=false;$('say').textContent=v?'Then tap Save Video, or pick Messenger.':'Then tap Save Image, or pick Messenger.'}
 else{$('go').hidden=true;get();$('say').textContent='This browser cannot hand the file on. Download it, or hold the '+what+' and save it.'}}).catch(function(){$('go').hidden=true;get();$('say').textContent='The file did not load. Try the button, or open this page again.'});
 $('go').onclick=function(){navigator.share({files:[file]}).then(function(){$('say').textContent='Done. Back to the page for the words.'},function(x){if(x&&x.name==='AbortError')return;get();$('say').textContent='That did not work here. Use the button below.'})}})()
