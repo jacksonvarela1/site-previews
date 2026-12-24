@@ -7,7 +7,7 @@
 <title>Porchlight NWA | Social media for Northwest Arkansas businesses</title>
 <meta name="description" content="Short videos and posts for Northwest Arkansas businesses, made from your own photos. You approve every post. Founding price $249 a month for my first 3 shops.">
 <meta property="og:title" content="Porchlight NWA">
-<meta property="og:description" content="I find the story in the photos you already have, then post for you every week. You approve every one.">
+<meta property="og:description" content="I find the story in the photos you already have and make posts and short videos from it. You approve every one.">
 <meta property="og:image" content="https://jacksonvarela1.github.io/site-previews/porchlight/og.png">
 <meta property="og:url" content="https://jacksonvarela1.github.io/site-previews/porchlight/">
 <meta name="theme-color" content="#F5EEDF">
@@ -41,6 +41,17 @@
 .acts{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px 24px;margin-top:32px}
 .hero .fine{margin-top:22px}
 
+/* Press play: three sample films, one at a time, with sound */
+.reels{display:flex;gap:18px;list-style:none;margin:34px -20px 0;padding:4px 20px 20px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding:0 20px;scrollbar-width:thin;scrollbar-color:var(--rule) transparent}
+.reels li{flex:0 0 min(70%,290px);scroll-snap-align:start}
+.reel{position:relative;padding:8px;background:var(--print);box-shadow:var(--shadow-print)}
+.reel video{display:block;width:100%;height:auto;aspect-ratio:9/16;background:var(--paper-2);cursor:pointer}
+.reel button{position:absolute;left:50%;top:50%;width:76px;height:76px;margin:-38px 0 0 -38px;border:0;border-radius:50%;background:var(--green);color:var(--yellow);box-shadow:0 6px 20px rgba(29,42,34,.35);cursor:pointer;transition:scale .2s}
+.reel button:hover{scale:1.06}.reel button svg{display:block;width:100%;height:100%}.reel.on button{opacity:0;pointer-events:none}
+.reels h3{margin-top:18px}.reels li p{margin-top:4px;font:italic 400 16px/1.4 var(--serif);color:var(--muted)}
+.play .more{margin-top:22px}
+@media(min-width:900px){.reels{display:grid;grid-template-columns:repeat(3,minmax(0,300px));gap:44px;margin:54px 0 0;padding:0;overflow:visible}}
+@media(prefers-reduced-motion:reduce){.reel button{transition:none}}
 /* What I handle: a printed index line, no motion */
 .tick{border-top:1px solid var(--ink);padding:22px 0}
 .tick-in{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:6px 18px;text-align:center}
@@ -240,10 +251,10 @@
     <div class="hero-copy">
       <p class="kick-i rise">A small service for small shops</p>
       <h1 id="hero-h" class="rise" style="--d:.06s">Your posts,<br><span class="hl">handled.</span></h1>
-      <p class="lede rise" style="--d:.14s">I make short videos and posts for Northwest Arkansas businesses from the photos you already have, then post them for you every week. You approve every one.</p>
+      <p class="lede rise" style="--d:.14s">I make short videos and posts for Northwest Arkansas businesses from the photos you already have, new ones every week. You approve every one.</p>
       <div class="acts rise" style="--d:.22s">
         <a class="btn" href="https://m.me/61597113237614"><span class="dot" aria-hidden="true"></span>Message me for free samples</a>
-        <a class="tlink" href="#finds">or see three finds first</a>
+        <a class="tlink" href="#play">or press play first</a>
       </div>
       <p class="fine rise" style="--d:.3s">Nothing goes up until you OK it. Write cancel any day, no fee.</p>
     </div>
@@ -264,11 +275,41 @@
   <div class="wrap tick-in">
     <p class="tick-lab" id="tick-lab">What I handle</p>
     <ul class="tick-list" aria-labelledby="tick-lab">
-      <li>Short videos</li><li>Photo posts</li><li>Captions</li><li>Posting for you</li><li>Facebook</li><li>Instagram</li><li>A monthly report</li><li class="hi">Northwest Arkansas</li>
+      <li>Short videos</li><li>Photo posts</li><li>Captions</li><li>Posting, if you like</li><li>Facebook</li><li>Instagram</li><li>A monthly report</li><li class="hi">Northwest Arkansas</li>
     </ul>
   </div>
 </div>
 
+
+<section id="play" class="sec play" aria-labelledby="play-h">
+  <div class="wrap">
+    <div class="finds-head">
+      <div>
+        <p class="dept">Press play</p>
+        <h2 id="play-h">Ten seconds each. With sound.</h2>
+      </div>
+      <p class="lede">A barber, a coffee shop and a garage. I made all three up, so you can see the work before I make yours. Yours starts with your own photos.</p>
+    </div>
+    <ul class="reels" tabindex="0" aria-label="Three sample videos">
+      <li>
+        <div class="reel"><video playsinline preload="none" width="720" height="1280" poster="samples/barber.jpg" data-src="samples/barber.mp4" aria-label="A drawn man whose face is hidden under long hair. A clipper sets him free and he smiles."></video><button type="button" aria-label="Play the video: Has anyone seen Dave?"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M18 13 L36 24 L18 35 Z" fill="currentColor"/></svg></button></div>
+        <h3>Has anyone seen Dave?</h3>
+        <p>The barber</p>
+      </li>
+      <li>
+        <div class="reel"><video playsinline preload="none" width="720" height="1280" poster="samples/coffee.jpg" data-src="samples/coffee.mp4" aria-label="A bear in the milk foam of a coffee sleeps, wakes up when a spoon taps the cup, yawns and winks."></video><button type="button" aria-label="Play the video: Your coffee is still asleep."><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M18 13 L36 24 L18 35 Z" fill="currentColor"/></svg></button></div>
+        <h3>Your coffee is still asleep.</h3>
+        <p>The coffee shop</p>
+      </li>
+      <li>
+        <div class="reel"><video playsinline preload="none" width="720" height="1280" poster="samples/auto.jpg" data-src="samples/auto.mp4" aria-label="The engine light on a dashboard has eyes. It gets taped over all week, until it bursts out: Tape is not a repair."></video><button type="button" aria-label="Play the video: Tape is not a repair."><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M18 13 L36 24 L18 35 Z" fill="currentColor"/></svg></button></div>
+        <h3>Tape is not a repair.</h3>
+        <p>The garage</p>
+      </li>
+    </ul>
+    <p class="more"><a class="tlink" href="samples/">See the whole week for all three</a></p>
+  </div>
+</section>
 
 <section id="finds" class="sec alt finds" aria-labelledby="finds-h">
   <div class="wrap">
@@ -300,7 +341,6 @@
       </li>
     </ol>
     <p class="fine">Drawings of real finds, December 2026. I name a shop here, or show its posts, only with its written yes.</p>
-    <p class="more"><a class="tlink" href="samples/">See a week for three shops I made up</a></p>
   </div>
 </section>
 <section id="how" class="sec how" aria-labelledby="how-h">
@@ -399,7 +439,7 @@
       <div class="items">
         <article class="item">
           <h3 class="item-row"><span class="item-name">For my first 3 shops</span><span class="leader" aria-hidden="true"></span><span class="item-price">$249<small>a month for 3 months, then $399</small></span></h3>
-          <p>12 short videos and 4 posts a month, made from your own photos and posted for you on Facebook and Instagram. You OK every one first, and you get a report every month.</p>
+          <p>12 short videos and 4 posts a month, made from your own photos, for Facebook and Instagram. You OK every one first, and you get a report every month. Posting is your pick: you connect your Page once with your own login and I post for you, or each post comes to our chat and you put it up.</p>
           <p>Why $249 and not $399? I have no paying shop yet, so I have no client results to show you. The first 3 pay less for 3 months.</p>
         </article>
       </div>
@@ -428,7 +468,7 @@
     <div>
       <details class="qa"><summary>Have you done this for other shops?</summary><p>Not for a paying one yet. That is why nothing is due until your first posts are live, and why the first 3 shops pay less.</p></details>
       <details class="qa"><summary>Do I have to be on camera?</summary><p>No. It starts with the photos and videos you already have. When you have something new, send a few phone photos or clips and they come back as finished posts. You only need to be in one if you want to be.</p></details>
-      <details class="qa"><summary>Who owns my accounts?</summary><p>You do. You give me posting access and can take it back any time. Everything I make for you is yours to keep.</p></details>
+      <details class="qa"><summary>Who owns my accounts?</summary><p>You do. If I post for you, you connect your Page yourself, with your own Facebook login. I never see your password, and you can take it back any day. Everything I make for you is yours to keep.</p></details>
       <details class="qa"><summary>What if I do not like a post?</summary><p>It does not go up. Say no and you get a new one.</p></details>
       <details class="qa"><summary>Do you use AI?</summary><p>Yes. AI tools do most of the editing and write the captions. The photos are your own, nothing in them is made up, and nothing goes up until you OK it. I never buy followers or use bots on your account.</p></details>
       <details class="qa"><summary>How do I pay?</summary><p>You get an invoice by email after your first posts are live. Zelle, Venmo or a check, whichever is easiest. I never keep a card on file.</p></details>
@@ -524,6 +564,13 @@
   }, { threshold: 0.5 });
   io.observe(ph);
 })();
+</script>
+<script>
+/* press play: the film loads on the first tap, with sound; one plays at a time; at the end the picture is back */
+(function(){var all=[].slice.call(document.querySelectorAll('.reel'));all.forEach(function(r){var v=r.querySelector('video'),b=r.querySelector('button');
+var off=function(){r.classList.remove('on')};
+var go=function(){if(!v.paused){v.pause();return}all.forEach(function(o){if(o!==r)o.querySelector('video').pause()});if(!v.getAttribute('src'))v.src=v.getAttribute('data-src');v.muted=false;r.classList.add('on');var q=v.play();if(q&&q.catch)q.catch(off)};
+b.addEventListener('click',go);v.addEventListener('click',go);v.addEventListener('pause',off);v.addEventListener('ended',function(){off();v.load()})})})();
 </script>
 </body>
 </html>
